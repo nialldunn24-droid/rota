@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin marketing campaigns</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B;background:#F6F3EA}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.02em}
+p{margin:0}a{text-decoration:none;color:inherit}
+.sb a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#C9D8CF;font-size:15px;font-weight:500}
+.sb a.a{background:#E4F05A;color:#0E3B2E;font-weight:600}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:16px;padding:20px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63}
+.ch{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:#0E3B2E;color:#fff;font:600 14px 'Inter'}
+.btn.o{background:#fff;border:1.5px solid #0E3B2E;color:#0E3B2E}
+.r{display:grid;grid-template-columns:1.6fr .8fr .7fr .7fr .8fr .8fr;gap:8px;padding:13px 0;border-top:1px solid #DAD6C8;font-size:14px;align-items:center}
+.tg{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #DAD6C8;font-size:14px;font-weight:500;background:#fff}
+.tg.on{background:#0E3B2E;color:#fff;border-color:#0E3B2E}
+.lb{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+</style>
+</helmet>
+<div style="width:100%;min-width:1200px;display:flex;flex-wrap:wrap;min-height:1050px">
+<aside class="sb" style="flex:0 0 240px;background:#0E3B2E;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 20px 8px"><svg width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Rota"><rect width="48" height="48" rx="12" fill="#E4F05A"/><path d="M34 24A10 10 0 1 1 30.4 16.3" fill="none" stroke="#0E3B2E" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="17.5" r="3" fill="#0E3B2E"/></svg><span style="font:800 26px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#F6F3EA">rota <span style="font:600 12px 'Inter';letter-spacing:0;color:#C9D8CF">ops</span></span></div>
+<a href="#">Overview</a><a href="#">Coverage</a><a href="#">Routes</a><a href="#">Reschedule</a><a href="#">Customers</a><a href="#">Operators</a><a class="a" href="#">Campaigns</a><a href="#">Finance</a><a href="#">Settings</a></aside>
+
+<main style="flex:999 1 800px;min-width:0;padding:28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><span class="k">Marketing</span><h1 style="font-size:36px;font-weight:800;color:#0E3B2E;margin-top:2px">Campaigns</h1></div><span class="btn">New campaign</span></div>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div class="c" style="flex:999 1 560px;min-width:0"><h2 style="font-size:20px;margin-bottom:6px">Performance</h2>
+<div class="r" style="border:0;font-size:12px;font-weight:600;color:#5B6B63;padding:4px 0"><span>Campaign</span><span>Audience</span><span>Opened</span><span>Clicked</span><span>Orders</span><span>Revenue</span></div>
+<div class="r"><span><b>Autumn gutter clearing</b><br><span class="ch" style="background:#E4F05A;color:#0E3B2E;margin-top:4px">Live</span></span><span>1,284</span><span>61%</span><span>18%</span><span>80</span><span><b>£7,600</b></span></div>
+<div class="r"><span><b>Add a second bin</b><br><span class="ch" style="background:#E4F05A;color:#0E3B2E;margin-top:4px">Live</span></span><span>512</span><span>54%</span><span>11%</span><span>47</span><span><b>£376/mo</b></span></div>
+<div class="r"><span><b>Spring driveway clean</b><br><span class="ch" style="background:#E4E0D2;color:#3b4540;margin-top:4px">Draft</span></span><span>1,102</span><span>n/a</span><span>n/a</span><span>n/a</span><span>Est. £2,500</span></div>
+<div class="r"><span><b>DH6 waitlist launch</b><br><span class="ch" style="background:#D8EFE0;color:#14532D;margin-top:4px">Sent</span></span><span>38</span><span>77%</span><span>41%</span><span>22</span><span><b>£264/mo</b></span></div>
+<div style="margin-top:16px"><span class="k">Orders per day: autumn gutter clearing</span>
+<svg viewBox="0 0 560 120" width="100%" role="img" aria-label="Daily orders rising from 3 to 14 then settling" style="margin-top:6px"><g fill="#0E3B2E"><rect x="10" y="90" width="28" height="22" rx="4"/><rect x="50" y="68" width="28" height="44" rx="4"/><rect x="90" y="30" width="28" height="82" rx="4"/><rect x="130" y="12" width="28" height="100" rx="4" fill="#E4F05A" stroke="#0E3B2E" stroke-width="2"/><rect x="170" y="40" width="28" height="72" rx="4"/><rect x="210" y="52" width="28" height="60" rx="4"/><rect x="250" y="64" width="28" height="48" rx="4"/><rect x="290" y="72" width="28" height="40" rx="4"/><rect x="330" y="78" width="28" height="34" rx="4"/><rect x="370" y="80" width="28" height="32" rx="4"/><rect x="410" y="86" width="28" height="26" rx="4"/><rect x="450" y="88" width="28" height="24" rx="4"/></g></svg></div></div>
+
+<div class="c" style="flex:1 1 400px;min-width:340px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:20px">New campaign</h2>
+<div><label class="lb" for="cn">Name</label><input id="cn" value="Spring driveway clean" style="height:46px;box-sizing:border-box;width:100%;border:1.5px solid #B9B4A3;border-radius:12px;padding:0 14px;font:500 15px 'Inter'"></div>
+<div><span class="lb">Audience</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tg on">Active subscribers</span><span class="tg">Specific postcodes</span><span class="tg">Specific routes</span><span class="tg">Service category</span></div></div>
+<div><span class="lb">Postcodes</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tg on">DH1 ✕</span><span class="tg on">DH7 ✕</span><span class="tg">+ Add</span></div></div>
+<div><span class="lb">Offer</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tg on">Driveway cleaning £95</span><span class="tg">Gutter clearing</span><span class="tg">Extra bin</span></div></div>
+<div style="background:#E7F0EA;border-radius:12px;padding:14px;font-size:14px;line-height:1.5"><b>Estimated audience: 1,102 households.</b><br>Excluded: 182 with a failed payment or open complaint. Slots available: 96.</div>
+<div style="background:#fff;border:1.5px dashed #B9B4A3;border-radius:12px;padding:14px;font-size:14px;line-height:1.5"><b>Email preview.</b> "Sarah, make your drive look new again. £95, one tap to approve."</div>
+<div style="display:flex;gap:10px"><span class="btn">Schedule send</span><span class="btn o">Save draft</span></div></div>
+</div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

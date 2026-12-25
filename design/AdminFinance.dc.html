@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin financial dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B;background:#F6F3EA}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.02em}
+p{margin:0}a{text-decoration:none;color:inherit}
+.sb a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#C9D8CF;font-size:15px;font-weight:500}
+.sb a.a{background:#E4F05A;color:#0E3B2E;font-weight:600}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:16px;padding:20px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63}
+.v{font:800 32px/1.1 'Bricolage Grotesque';color:#0E3B2E;margin-top:6px}
+.ch{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1.5px solid #0E3B2E;color:#0E3B2E;font:600 14px 'Inter'}
+.r{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #DAD6C8;font-size:14px;align-items:center}
+</style>
+</helmet>
+<div style="width:100%;min-width:1200px;display:flex;flex-wrap:wrap;min-height:1050px">
+<aside class="sb" style="flex:0 0 240px;background:#0E3B2E;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 20px 8px"><svg width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Rota"><rect width="48" height="48" rx="12" fill="#E4F05A"/><path d="M34 24A10 10 0 1 1 30.4 16.3" fill="none" stroke="#0E3B2E" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="17.5" r="3" fill="#0E3B2E"/></svg><span style="font:800 26px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#F6F3EA">rota <span style="font:600 12px 'Inter';letter-spacing:0;color:#C9D8CF">ops</span></span></div>
+<a href="#">Overview</a><a href="#">Coverage</a><a href="#">Routes</a><a href="#">Reschedule</a><a href="#">Customers</a><a href="#">Operators</a><a href="#">Campaigns</a><a class="a" href="#">Finance</a><a href="#">Settings</a></aside>
+
+<main style="flex:999 1 800px;min-width:0;padding:28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><span class="k">August 2026 · GBP</span><h1 style="font-size:36px;font-weight:800;color:#0E3B2E;margin-top:2px">Finance</h1></div><div style="display:flex;gap:10px"><span class="btn">Export CSV</span><span class="btn" style="background:#0E3B2E;color:#fff">Run weekly payouts</span></div></div>
+
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px">
+<div class="c" style="padding:16px"><span class="k">Customer payments</span><div class="v">£18,420</div></div>
+<div class="c" style="padding:16px"><span class="k">Platform commission 25%</span><div class="v">£4,605</div></div>
+<div class="c" style="padding:16px"><span class="k">Operator earnings 75%</span><div class="v">£13,815</div></div>
+<div class="c" style="padding:16px"><span class="k">Refunds</span><div class="v">£120</div></div>
+<div class="c" style="padding:16px"><span class="k">Failed Direct Debits</span><div class="v" style="color:#B3261E">£312</div></div></div>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div class="c" style="flex:999 1 520px;min-width:0"><h2 style="font-size:20px;margin-bottom:4px">Operator payouts</h2><p style="font-size:13px;color:#5B6B63;margin-bottom:8px">Transfers settle every Friday for jobs completed by Sunday.</p>
+<div class="r" style="border:0;font-size:12px;font-weight:600;color:#5B6B63;padding:4px 0"><span>Operator</span><span>Earned</span><span>Paid</span><span>Pending</span><span>Account</span></div>
+<div class="r"><b>Dan Whitfield</b><span>£3,420</span><span>£2,880</span><span>£540</span><span class="ch" style="background:#D8EFE0;color:#14532D">Connected</span></div>
+<div class="r"><b>Priya Nair</b><span>£2,950</span><span>£2,490</span><span>£460</span><span class="ch" style="background:#D8EFE0;color:#14532D">Connected</span></div>
+<div class="r"><b>Sean Callaghan</b><span>£2,610</span><span>£2,210</span><span>£400</span><span class="ch" style="background:#D8EFE0;color:#14532D">Connected</span></div>
+<div class="r"><b>Lucy Barnes</b><span>£2,280</span><span>£1,930</span><span>£350</span><span class="ch" style="background:#D8EFE0;color:#14532D">Connected</span></div>
+<div class="r"><b>Ben Archer</b><span>£1,420</span><span>£1,420</span><span>£0</span><span class="ch" style="background:#FBE8C8;color:#7A4A00">Verify bank</span></div>
+<div class="r"><b>Others (2)</b><span>£1,135</span><span>£935</span><span>£200</span><span class="ch" style="background:#D8EFE0;color:#14532D">Connected</span></div></div>
+
+<div style="flex:1 1 400px;min-width:340px;display:flex;flex-direction:column;gap:16px">
+<div class="c"><h2 style="font-size:20px;margin-bottom:10px">Reconciliation</h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span>GoCardless payments → ledger</span><span class="ch" style="background:#D8EFE0;color:#14532D">✓ Matched</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span>Stripe card one-offs → ledger</span><span class="ch" style="background:#D8EFE0;color:#14532D">✓ Matched</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span>Stripe Connect transfers</span><span class="ch" style="background:#FBE8C8;color:#7A4A00">2 in transit</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span>Refunds vs operator reversals</span><span class="ch" style="background:#F9DEDC;color:#8C1D18">1 to review</span></div></div>
+<div style="margin-top:12px;padding:12px;background:#F6F3EA;border-radius:12px;font-size:13px;line-height:1.5"><b>1 item:</b> Refund £12.00 for S. Wright (job failed 21 Aug) not yet reversed from operator ledger.</div></div>
+<div class="c"><h2 style="font-size:20px;margin-bottom:10px">Money flow, August</h2>
+<div style="display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:12px;font-weight:700;color:#fff"><div style="width:75%;background:#0E3B2E;display:flex;align-items:center;padding-left:10px">Operators £13,815</div><div style="width:25%;background:#2F6B4F;display:flex;align-items:center;padding-left:10px">Rota £4,605</div></div>
+<div style="font-size:13px;color:#5B6B63;margin-top:8px">Before Stripe and GoCardless fees (est. 1.1%: £203).</div></div></div>
+</div>
+
+<div class="c"><h2 style="font-size:20px;margin-bottom:6px">Recent transfers and refunds</h2>
+<div class="r" style="border:0;font-size:12px;font-weight:600;color:#5B6B63;padding:4px 0"><span>Reference</span><span>Type</span><span>Amount</span><span>Date</span><span>Status</span></div>
+<div class="r"><span>TR-20418 · Dan W.</span><span>Payout</span><span>£423.00</span><span>Fri 29 Aug</span><span class="ch" style="background:#D8EFE0;color:#14532D">Paid</span></div>
+<div class="r"><span>TR-20419 · Priya N.</span><span>Payout</span><span>£381.00</span><span>Fri 29 Aug</span><span class="ch" style="background:#FBE8C8;color:#7A4A00">In transit</span></div>
+<div class="r"><span>RF-1182 · S. Wright</span><span>Refund</span><span>−£12.00</span><span>Sat 23 Aug</span><span class="ch" style="background:#F9DEDC;color:#8C1D18">Review</span></div></div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

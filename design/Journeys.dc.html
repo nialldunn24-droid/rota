@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sitemap, journeys, functionality and MVP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.02em}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:18px;padding:28px}
+.c h3{font-size:22px;margin-bottom:14px;color:#0E3B2E}
+.c ul{margin:0;padding-left:20px;font-size:15px;line-height:1.55}
+.c li{margin-bottom:6px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63}
+.n{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#F6F3EA;border:1px solid #DAD6C8;font-size:14px;font-weight:500}
+.n.g{background:#0E3B2E;color:#fff;border-color:#0E3B2E}
+.st{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.4}
+.st b{flex:none;width:28px;height:28px;border-radius:50%;background:#E4F05A;color:#0E3B2E;display:flex;align-items:center;justify-content:center;font-size:13px}
+</style>
+</helmet>
+<div style="width:1400px;box-sizing:border-box;padding:64px;background:#F6F3EA;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="k">Information architecture · journeys · specification</div>
+<h1 style="font-size:52px;line-height:1.05;color:#0E3B2E">How the three products fit together</h1>
+</div>
+<div class="c"><h3>Sitemap</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Consumer website</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="n g">Home</span><span class="n">How it works</span><span class="n">Pricing</span><span class="n">Services</span><span class="n">Coverage areas</span><span class="n">FAQ</span><span class="n">Contact</span><span class="n">Legal and DD Guarantee</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="n g">Booking funnel</span><span class="n">Postcode</span><span class="n">Address</span><span class="n">Bins</span><span class="n">Price</span><span class="n">Details</span><span class="n">Direct Debit</span><span class="n">Confirmed</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="n g">Account</span><span class="n">Overview</span><span class="n">Cleans</span><span class="n">Add services</span><span class="n">Payments</span><span class="n">Invoices</span><span class="n">Property</span><span class="n">Profile</span><span class="n">Cancel</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Operator PWA</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="n g">Today</span><span class="n">Route</span><span class="n">Job</span><span class="n">Proof: QR or photo</span><span class="n">Can't access</span><span class="n g">Earnings</span><span class="n">Payouts</span><span class="n g">Sync status</span><span class="n">Profile and availability</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Admin</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="n g">Overview</span><span class="n">Coverage</span><span class="n">Routes</span><span class="n">Reschedule</span><span class="n">Customers</span><span class="n">Operators</span><span class="n">Campaigns</span><span class="n">Finance</span><span class="n">Settings and pricing</span></div></div>
+</div></div>
+<div class="c"><h3>Key user journeys</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Customer: book in 60 seconds</span>
+<div class="st"><b>1</b>Enters DH1 postcode, sees "Available" instantly</div>
+<div class="st"><b>2</b>Picks address from lookup, confirms bin set-up</div>
+<div class="st"><b>3</b>Chooses 1, 2 or 3+ bins, sees one monthly price</div>
+<div class="st"><b>4</b>Name, email, mobile, access note</div>
+<div class="st"><b>5</b>Authorises Direct Debit, sees first clean date</div>
+<div class="st"><b>6</b>Gets text and a magic link to the portal</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Operator: a day's work</span>
+<div class="st"><b>1</b>Opens PWA: 18 jobs, £162 to earn, finish 13:40</div>
+<div class="st"><b>2</b>Taps Navigate to the first property</div>
+<div class="st"><b>3</b>Start job, scan QR on the bin (or take photo)</div>
+<div class="st"><b>4</b>Done: queued if offline, syncs on signal</div>
+<div class="st"><b>5</b>Customer gets "Cleaned" message automatically</div>
+<div class="st"><b>6</b>Friday payout lands, formula visible</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="k">Admin: bank holiday</span>
+<div class="st"><b>1</b>Council announces a delay for Tuesday's routes</div>
+<div class="st"><b>2</b>Admin filters affected routes and jobs</div>
+<div class="st"><b>3</b>Shifts by +48 hours, sees conflicts</div>
+<div class="st"><b>4</b>Previews customer and operator messages</div>
+<div class="st"><b>5</b>Confirms: jobs move, notices send</div>
+<div class="st"><b>6</b>Audit log records who, what and why</div></div>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="c"><h3>Functional specification (summary)</h3><ul>
+<li><b>Coverage engine:</b> postcode and street rules, operator territory, per-route weekly capacity. A postcode accepts subscriptions only if capacity is greater than booked jobs.</li>
+<li><b>Subscriptions:</b> plan = bins × cluster price. Statuses: active, skipped, paused, past due, cancelled.</li>
+<li><b>Scheduling:</b> 4-week cadence, auto-assigned to the territory's route; admin override; bulk shift with conflict checks.</li>
+<li><b>Proof:</b> job closes only with QR scan or photo; stores time, GPS, operator.</li>
+<li><b>Money:</b> DD collects monthly; job revenue split 25/75; payouts weekly after job completion; refunds reverse the split.</li>
+<li><b>One-offs:</b> customer approval required; priced from config; scheduled on next route visit.</li>
+<li><b>Comms:</b> email and SMS templates with variables; preview before bulk send.</li>
+<li><b>Roles:</b> customer, operator, admin, finance (read-only).</li>
+</ul></div>
+<div class="c"><h3>UX interaction specification</h3><ul>
+<li>Touch targets: 48px minimum on web, 64px on the operator PWA. Operator primary actions are full-width.</li>
+<li>Focus ring: 3px Zest outline with 2px green offset on every interactive element.</li>
+<li>Loading: skeleton blocks for lists; button spinner with label kept ("Checking…") so width does not jump.</li>
+<li>Errors: inline, in words, below the field; summary at top on submit; never colour alone.</li>
+<li>Success: single confirmation screen, one next action.</li>
+<li>Destructive actions: confirm modal naming the consequence; bulk changes require preview then explicit confirm.</li>
+<li>Offline: persistent banner, per-job pending badges, retry with last-attempt time.</li>
+<li>Motion: 150–200ms ease-out; none when reduced motion is set.</li>
+</ul></div>
+</div>
+<div class="c"><h3>MVP priorities</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div><span class="k">Must have (launch)</span><ul style="margin-top:8px"><li>Postcode check, waitlist</li><li>Booking funnel with Direct Debit</li><li>Customer portal: view, skip, update, cancel</li><li>Operator PWA with proof and offline queue</li><li>Admin: coverage, routes, reschedule, operators</li><li>Weekly payouts and reconciliation</li></ul></div>
+<div><span class="k">Should have (first 90 days)</span><ul style="margin-top:8px"><li>Seasonal one-off purchases</li><li>Campaign tool with targeting</li><li>Add a bin in portal</li><li>Finance dashboard with exports</li><li>Failed-job and dispute workflow</li></ul></div>
+<div><span class="k">Later</span><ul style="margin-top:8px"><li>Route optimisation</li><li>Council data integrations</li><li>Referrals and gift cards</li><li>Native apps</li><li>Customer ratings of operators</li></ul></div>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

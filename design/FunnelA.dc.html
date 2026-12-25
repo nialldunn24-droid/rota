@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking funnel screens 1 and 2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.025em}
+p{margin:0}
+.ph{width:390px;height:844px;background:#F6F3EA;border-radius:32px;border:1px solid #B9B4A3;overflow:hidden;display:flex;flex-direction:column;flex:none}
+.hd{display:flex;align-items:center;gap:8px;padding:8px 12px 0;height:56px;flex:none}
+.bk{width:48px;height:48px;border:0;background:transparent;font-size:24px;color:#14201B}
+.pr{display:flex;gap:5px;padding:0 20px;flex:none}.pr i{flex:1;height:6px;border-radius:3px;background:#DAD6C8}.pr i.on{background:#0E3B2E}
+.bd{flex:1;padding:24px 20px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.ft{padding:16px 20px 24px;flex:none;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:#0E3B2E;color:#fff;font:600 17px 'Inter',sans-serif;text-decoration:none;gap:10px}
+.z{background:#E4F05A;color:#0E3B2E}
+.in{height:56px;box-sizing:border-box;border:1.5px solid #B9B4A3;border-radius:14px;padding:0 16px;font:500 18px 'Inter';background:#fff;width:100%;color:#14201B}
+.cap{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63;margin-bottom:12px}
+.opt{background:#fff;border:1.5px solid #DAD6C8;border-radius:16px;padding:16px;font-size:16px}
+</style>
+</helmet>
+<div style="width:1760px;box-sizing:border-box;padding:48px 40px;background:#E9E5D8;display:flex;gap:40px;align-items:flex-start">
+
+<div><div class="cap">1a · Postcode: checking</div>
+<div class="ph"><div class="hd"><span class="bk" style="display:flex;align-items:center;justify-content:center">←</span><span style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#0E3B2E">rota</span></div>
+<div class="pr"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bd"><h1 style="font-size:38px;line-height:1.05;font-weight:800;color:#0E3B2E">Where are your bins?</h1><p style="font-size:17px;line-height:1.5">We'll check a local cleaner has space on your street.</p>
+<div><label for="p1" style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Postcode</label><input id="p1" class="in" value="DH1 4EL" style="text-transform:uppercase;letter-spacing:.04em"></div>
+<div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:16px;font-size:16px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Checking availability…</div></div>
+<div class="ft"><span class="btn" style="background:#EDE9DD;color:#6b7370">Checking…</span></div></div></div>
+
+<div><div class="cap">1b · Postcode: area available</div>
+<div class="ph"><div class="hd"><span class="bk" style="display:flex;align-items:center;justify-content:center">←</span><span style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#0E3B2E">rota</span></div>
+<div class="pr"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bd"><h1 style="font-size:38px;line-height:1.05;font-weight:800;color:#0E3B2E">Where are your bins?</h1>
+<div><label for="p2" style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Postcode</label><input id="p2" class="in" value="DH1 4EL" style="border-color:#1E7A46"></div>
+<div style="background:#E7F0EA;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:10px;align-items:center;font:700 22px 'Bricolage Grotesque';color:#0E3B2E"><span style="width:28px;height:28px;border-radius:50%;background:#1E7A46;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px">✓</span>Good news, we cover you</div><p style="font-size:15px;line-height:1.5">Next available clean: <b>Thu 4 Sep</b>. Cleaners in DH1 are booked for 62% of their routes.</p></div>
+<div class="opt" style="display:flex;gap:12px;align-items:center;font-size:15px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.7 3 6"/></svg>3 neighbours on Claypath already use Rota.</div></div>
+<div class="ft"><a class="btn z" href="#">Continue</a></div></div></div>
+
+<div><div class="cap">1c · Postcode: unavailable, waitlist</div>
+<div class="ph"><div class="hd"><span class="bk" style="display:flex;align-items:center;justify-content:center">←</span><span style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#0E3B2E">rota</span></div>
+<div class="pr"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bd"><h1 style="font-size:38px;line-height:1.05;font-weight:800;color:#0E3B2E">Not on your street yet.</h1>
+<div><label for="p3" style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Postcode</label><input id="p3" class="in" value="NE3 5QT"></div>
+<div style="background:#FBE8C8;border-radius:18px;padding:18px;font-size:15px;line-height:1.5"><b>We don't have a cleaner with space in NE3 yet.</b> We only open where we can promise a reliable service.</div>
+<div><label for="e3" style="font-size:14px;font-weight:600;display:block;margin-bottom:6px">Email me when you arrive</label><input id="e3" class="in" placeholder="name@example.com"></div>
+<p style="font-size:14px;color:#5B6B63;line-height:1.45">Each sign-up helps us bring a cleaner to your area sooner. 41 neighbours are waiting in NE3.</p></div>
+<div class="ft"><a class="btn" href="#">Join the waitlist</a><a href="#" style="text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#2F6B4F">I'm a cleaner and want to work here</a></div></div></div>
+
+<div><div class="cap">2 · Property address</div>
+<div class="ph"><div class="hd"><span class="bk" style="display:flex;align-items:center;justify-content:center">←</span><span style="font:800 24px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#0E3B2E">rota</span></div>
+<div class="pr"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bd"><h1 style="font-size:34px;line-height:1.05;font-weight:800;color:#0E3B2E">Which home is it?</h1>
+<div style="display:flex;flex-direction:column;gap:8px"><div class="opt" style="border-color:#0E3B2E;border-width:2px;background:#E7F0EA;font-weight:600">14 Claypath, Durham DH1 4EL</div><div class="opt">16 Claypath, Durham DH1 4EL</div><div class="opt">18 Claypath, Durham DH1 4EL</div><a href="#" style="font-weight:600;color:#2F6B4F;min-height:44px;display:flex;align-items:center">My address isn't listed</a></div>
+<div style="background:#fff;border:1px solid #DAD6C8;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Your bin collection</b><p style="font-size:14px;line-height:1.45;color:#5B6B63">We couldn't verify this from Durham County Council, so please confirm.</p>
+<div style="display:flex;gap:8px"><span style="flex:1;border:1.5px solid #0E3B2E;background:#E7F0EA;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600">Tuesday</span><span style="flex:1;border:1.5px solid #DAD6C8;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600">Other day</span><span style="flex:1;border:1.5px solid #DAD6C8;border-radius:12px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600">Not sure</span></div></div></div>
+<div class="ft"><a class="btn z" href="#">Continue</a></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

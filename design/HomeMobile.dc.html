@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rota homepage mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B;background:#F6F3EA}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.025em}
+p{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#0E3B2E;color:#fff;font:600 16px 'Inter',sans-serif;text-decoration:none}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:18px;padding:20px}
+</style>
+</helmet>
+<div style="width:390px;background:#F6F3EA">
+<div style="display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px">
+<div style="display:flex;align-items:center;gap:8px"><svg width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Rota"><rect width="48" height="48" rx="12" fill="#0E3B2E"/><path d="M34 24A10 10 0 1 1 30.4 16.3" fill="none" stroke="#E4F05A" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="17.5" r="3" fill="#E4F05A"/></svg><span style="font:800 28px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#0E3B2E">rota</span></div>
+<button aria-label="Menu" style="width:48px;height:48px;border:0;background:transparent;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center"><i style="display:block;width:24px;height:2.5px;background:#14201B"></i><i style="display:block;width:24px;height:2.5px;background:#14201B"></i></button></div>
+
+<div style="padding:20px 20px 32px;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2F6B4F">Now cleaning bins in Durham DH1</span>
+<h1 style="font-size:46px;line-height:1;font-weight:800;color:#0E3B2E">One less job to worry about.</h1>
+<p style="font-size:17px;line-height:1.5">Keep your bins fresh and clean with reliable, scheduled cleaning right outside your home.</p>
+<div style="background:#fff;border:2px solid #0E3B2E;border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:10px">
+<label for="m" style="position:absolute;left:-9999px">Your postcode</label>
+<input id="m" placeholder="Your postcode" style="height:52px;border:0;outline:0;font:500 18px 'Inter';padding:0 12px;background:transparent">
+<a class="btn" href="#" style="background:#E4F05A;color:#0E3B2E;min-height:56px">Check availability</a></div>
+<div style="font-size:14px;color:#5B6B63;display:flex;gap:14px;flex-wrap:wrap"><span>✓ From £12/month</span><span>✓ Cancel anytime</span></div>
+</div>
+
+<div style="margin:0 20px;height:220px;background:#0E3B2E;border-radius:24px;position:relative;overflow:hidden">
+<div style="position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:26px solid #E4F05A"></div>
+<div style="position:absolute;left:28px;bottom:0;display:flex;gap:14px;align-items:flex-end">
+<svg width="86" height="150" viewBox="0 0 150 270" aria-hidden="true"><rect x="10" y="20" width="130" height="30" rx="8" fill="#1F5E49"/><path d="M18 50h114l-10 210H28z" fill="#2F6B4F"/><rect x="50" y="90" width="50" height="50" rx="8" fill="#E4F05A"/></svg>
+<svg width="86" height="136" viewBox="0 0 150 270" aria-hidden="true"><rect x="10" y="20" width="130" height="30" rx="8" fill="#2d3b36"/><path d="M18 50h114l-10 210H28z" fill="#3d4a45"/></svg>
+<svg width="86" height="146" viewBox="0 0 150 270" aria-hidden="true"><rect x="10" y="20" width="130" height="30" rx="8" fill="#3a6b8c"/><path d="M18 50h114l-10 210H28z" fill="#4a7fa3"/></svg></div>
+<div style="position:absolute;left:16px;top:16px;background:#F6F3EA;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.3"><b>Cleaned today, 10:42</b><br><span style="color:#5B6B63">14 Claypath</span></div></div>
+
+<div style="padding:48px 20px 16px"><h2 style="font-size:32px;font-weight:800;color:#0E3B2E;margin-bottom:20px">Three steps. Then we handle it.</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="c" style="display:flex;gap:16px;align-items:flex-start"><span style="font:800 40px/1 'Bricolage Grotesque';color:#2F6B4F">1</span><div><h3 style="font-size:20px">Check your postcode</h3><p style="font-size:15px;line-height:1.45;margin-top:4px">We only open streets where a local cleaner has space.</p></div></div>
+<div class="c" style="display:flex;gap:16px;align-items:flex-start"><span style="font:800 40px/1 'Bricolage Grotesque';color:#2F6B4F">2</span><div><h3 style="font-size:20px">Pick your bins</h3><p style="font-size:15px;line-height:1.45;margin-top:4px">One simple price by Direct Debit.</p></div></div>
+<div class="c" style="display:flex;gap:16px;align-items:flex-start"><span style="font:800 40px/1 'Bricolage Grotesque';color:#2F6B4F">3</span><div><h3 style="font-size:20px">Forget about it</h3><p style="font-size:15px;line-height:1.45;margin-top:4px">Cleaned every 4 weeks, with a photo to prove it.</p></div></div></div></div>
+
+<div style="padding:40px 20px 16px"><h2 style="font-size:32px;font-weight:800;color:#0E3B2E;margin-bottom:20px">Simple pricing</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="c" style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="font-size:20px">One bin</h3><p style="font-size:14px;color:#5B6B63">Cleaned every 4 weeks</p></div><span style="font:800 34px 'Bricolage Grotesque';color:#0E3B2E">£12<span style="font:500 14px 'Inter';color:#5B6B63">/mo</span></span></div>
+<div class="c" style="border:2px solid #0E3B2E;display:flex;justify-content:space-between;align-items:center"><div><h3 style="font-size:20px">Two bins</h3><p style="font-size:14px;color:#2F6B4F;font-weight:600">Most popular · £10 a bin</p></div><span style="font:800 34px 'Bricolage Grotesque';color:#0E3B2E">£20<span style="font:500 14px 'Inter';color:#5B6B63">/mo</span></span></div>
+<div class="c" style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="font-size:20px">Three or more</h3><p style="font-size:14px;color:#5B6B63">£9 a bin</p></div><span style="font:800 34px 'Bricolage Grotesque';color:#0E3B2E">£27<span style="font:500 14px 'Inter';color:#5B6B63">/mo</span></span></div></div></div>
+
+<div style="margin-top:32px;background:#0E3B2E;padding:36px 20px;color:#E7F0EA"><h2 style="font-size:30px;color:#F6F3EA;font-weight:800;margin-bottom:16px">Fresh bins, without the faff</h2>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.45"><span><b style="color:#E4F05A">Reliable.</b> Same cleaner, same rhythm.</span><span><b style="color:#E4F05A">Proven.</b> A photo of every clean.</span><span><b style="color:#E4F05A">Local.</b> Insured, ID-checked.</span><span><b style="color:#E4F05A">Flexible.</b> Skip, add or cancel in taps.</span></div></div>
+
+<div style="padding:40px 20px 16px"><h2 style="font-size:32px;font-weight:800;color:#0E3B2E;margin-bottom:16px">Before and after</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div data-picture-slot style="aspect-ratio:3 / 4;background:#DAD6C8;border-radius:16px;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font-size:13px;font-weight:600;color:#14201B">Before</div>
+<div data-picture-slot style="aspect-ratio:3 / 4;background:#CFE0D6;border-radius:16px;display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;font-size:13px;font-weight:600;color:#0E3B2E">After</div></div></div>
+
+<div style="padding:24px 20px"><div class="c"><p style="font-size:17px;line-height:1.5">"I forgot we even had it, then got a photo of a spotless bin. Brilliant."</p><p style="margin-top:12px;font-weight:600;font-size:15px">Sarah M., Claypath</p></div></div>
+
+<div style="margin:0 20px;background:#E4F05A;border-radius:24px;padding:24px"><span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0E3B2E">Seasonal</span><h2 style="font-size:28px;font-weight:800;color:#0E3B2E;margin:6px 0 8px">Get your gutters ready for autumn.</h2><p style="font-size:15px">Gutter clearing from £80. Driveway cleaning from £80.</p></div>
+
+<div style="padding:32px 20px 8px"><h2 style="font-size:28px;font-weight:800;color:#0E3B2E;margin-bottom:8px">Questions</h2>
+<div style="border-top:1px solid #DAD6C8"><div style="padding:16px 0;border-bottom:1px solid #DAD6C8;font-weight:600;display:flex;justify-content:space-between;min-height:24px"><span>Do I need to be in?</span><span>+</span></div><div style="padding:16px 0;border-bottom:1px solid #DAD6C8;font-weight:600;display:flex;justify-content:space-between"><span>How do I cancel?</span><span>+</span></div><div style="padding:16px 0;border-bottom:1px solid #DAD6C8;font-weight:600;display:flex;justify-content:space-between"><span>Which streets do you cover?</span><span>+</span></div></div></div>
+
+<div style="padding:32px 20px 40px"><div style="background:#0E3B2E;border-radius:24px;padding:28px 22px;display:flex;flex-direction:column;gap:16px"><h2 style="font-size:32px;font-weight:800;color:#F6F3EA">Ready when you are.</h2><a class="btn" href="#" style="background:#E4F05A;color:#0E3B2E;min-height:56px">Check availability</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

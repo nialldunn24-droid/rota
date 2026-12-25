@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product strategy and decisions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.02em}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:18px;padding:28px}
+.c h3{font-size:22px;margin-bottom:14px;color:#0E3B2E}
+.c ul{margin:0;padding-left:20px;font-size:15px;line-height:1.55;color:#14201B}
+.c li{margin-bottom:7px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63}
+</style>
+</helmet>
+<div style="width:1400px;box-sizing:border-box;padding:64px;background:#F6F3EA;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="k">Product strategy · v1 · sample data throughout</div>
+<h1 style="font-size:60px;line-height:1.02;color:#0E3B2E">Rota: product decisions and assumptions</h1>
+<p style="margin:0;font-size:19px;line-height:1.5;max-width:900px;color:#14201B">A UK exterior home-services marketplace. We own the brand, billing, schedule and customer; vetted local operators do the work. Launch bin cleaning in tight postcode clusters, then layer gutters, driveways and exterior cleaning on the same route.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div class="c"><h3>Booking friction found</h3><ul>
+<li>Address lookup failures stop the funnel: always allow manual entry.</li>
+<li>Council bin data is patchy: never block on it. Ask, don't assume.</li>
+<li>Direct Debit feels unfamiliar: show the Guarantee, the exact first date and "cancel anytime" beside the button.</li>
+<li>Price shock from add-ons: show "nothing extra, ever" for the core clean.</li>
+<li>Account creation walls: create the account from the email at checkout, send a magic link.</li>
+</ul></div>
+<div class="c"><h3>Collect later, not at checkout</h3><ul>
+<li>Gate or side-access photo and detailed instructions (prompt after booking).</li>
+<li>Bin colours and collection day (ask in first-week SMS, or verify from council data).</li>
+<li>Marketing preferences beyond service messages.</li>
+<li>Second bin or bundle extras (offered in the portal).</li>
+<li>Referral code (shown on the confirmation, not the form).</li>
+</ul></div>
+<div class="c"><h3>Raise conversion</h3><ul>
+<li>Postcode first: value before any personal data.</li>
+<li>Waitlist with street-level demand voting: a "no" becomes a lead and tells us where to recruit.</li>
+<li>Live "3 neighbours on your street" proof where true.</li>
+<li>First clean guarantee: re-clean free within 48 hours.</li>
+<li>Abandoned-funnel email and SMS within 15 minutes, resuming at the step left.</li>
+</ul></div>
+<div class="c"><h3>Retention</h3><ul>
+<li>"Cleaned" notification with the proof photo: the service becomes visible.</li>
+<li>Skip, not cancel: one tap, up to 2 skips in 12 months, no penalty.</li>
+<li>Cancel flow offers pause (up to 3 months) and shows what is lost.</li>
+<li>Council delay messages sent proactively, so customers never chase us.</li>
+<li>Annual price lock for loyal subscribers.</li>
+</ul></div>
+<div class="c"><h3>Operator efficiency</h3><ul>
+<li>Routes pre-sorted by street, with the next job preloaded for offline use.</li>
+<li>One-thumb flow: Navigate, Start, Scan or Photo, Done.</li>
+<li>Photo or QR proof captured offline and queued, never blocked.</li>
+<li>Earnings formula visible per job (75% of job value).</li>
+<li>"Can't access" button with reason, raising the job to admin without a phone call.</li>
+</ul></div>
+<div class="c"><h3>Raise revenue per customer</h3><ul>
+<li>Second bin at a reduced bundle price: £8 extra per month.</li>
+<li>Seasonal one-off offers pushed by postcode: gutters (autumn), driveway (spring).</li>
+<li>Bundle "Exterior care": bins + two seasonal jobs, saving 10%.</li>
+<li>Neighbour referral credit: £10 each, applied to the next bill.</li>
+<li>Pricing is config-driven per cluster, so we can test.</li>
+</ul></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="c"><h3>Operational risks and mitigations</h3><ul>
+<li><b>Operator no-show or churn:</b> capacity buffer of 15% per route; backup operator per cluster; admin one-tap reassignment.</li>
+<li><b>Council delays and bank holidays:</b> bulk reschedule with notification preview (designed).</li>
+<li><b>Poor connectivity:</b> offline queue with visible sync state.</li>
+<li><b>Dispute over a clean:</b> time-stamped, geo-tagged photo or QR scan is the evidence.</li>
+<li><b>Failed Direct Debit:</b> retry and notify; pause jobs after 2 failures.</li>
+<li><b>Water and waste compliance:</b> operator must capture wastewater; checked at onboarding.</li>
+<li><b>Misclassification risk:</b> operators are self-employed; legal review of terms before launch.</li>
+</ul></div>
+<div class="c"><h3>Defer until after MVP</h3><ul>
+<li>Automated route optimisation (use street-sorted manual order first).</li>
+<li>Council data integrations (verified lookups only where an API exists).</li>
+<li>In-app operator chat and ratings from customers.</li>
+<li>Native iOS and Android apps (PWA only).</li>
+<li>Referral engine, gift cards, business accounts.</li>
+<li>Dynamic and demand-based pricing.</li>
+<li>Multi-operator auctions for jobs: assign by territory instead.</li>
+<li>Advanced finance (tax pack, VAT per operator): export CSV first.</li>
+</ul></div>
+</div>
+<div class="c" style="display:flex;gap:28px;flex-wrap:wrap">
+<div style="flex:1 1 420px"><h3>Assumptions</h3><ul>
+<li>Launch cluster: Durham DH1 (Claypath, Gilesgate, Nevilledale, Framwellgate Moor). All names, addresses and numbers in mockups are sample data.</li>
+<li>Pricing per cluster: 1 bin £12, 2 bins £20, 3+ bins £27 monthly. Platform 25%, operator 75%.</li>
+<li>Cadence is every 4 weeks with one 5-week gap a year (Christmas), so 12 cleans and 12 payments: operator earns £9.00 on a £12 job.</li>
+<li>Payments: GoCardless for Direct Debit; Stripe for card one-offs; Stripe Connect for operator payouts.</li>
+</ul></div>
+<div style="flex:1 1 420px"><h3 style="visibility:hidden">.</h3><ul>
+<li>Operators are self-employed, vetted (ID, insurance, right to work), paid weekly on Fridays for completed jobs.</li>
+<li>Customer must explicitly approve every one-off purchase. No pre-ticked add-ons.</li>
+<li>Only postcodes with confirmed operator capacity can accept subscriptions.</li>
+<li>Design target: WCAG 2.2 AA, mobile-first, Tailwind and shadcn/ui tokens.</li>
+</ul></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

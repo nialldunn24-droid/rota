@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seasonal upsell and approval</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.025em}
+p{margin:0}
+.ph{width:390px;height:844px;background:#F6F3EA;border-radius:32px;border:1px solid #B9B4A3;overflow:hidden;display:flex;flex-direction:column;flex:none;position:relative}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:#0E3B2E;color:#fff;font:600 17px 'Inter',sans-serif;text-decoration:none}
+.z{background:#E4F05A;color:#0E3B2E}
+.cap{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;font-size:15px;padding:10px 0;border-bottom:1px solid #DAD6C8}
+</style>
+</helmet>
+<div style="width:1000px;box-sizing:border-box;padding:48px 40px;background:#E9E5D8;display:flex;gap:40px;align-items:flex-start">
+
+<div><div class="cap">Seasonal offer</div>
+<div class="ph"><div style="height:56px;display:flex;align-items:center;padding:0 12px"><span style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:24px">←</span><b style="font-size:17px">Add services</b></div>
+<div style="padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px;flex:1;overflow:hidden">
+<div data-picture-slot style="width:100%;aspect-ratio:16 / 9;background:#CFE0D6;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#2F6B4F;font-weight:600">Gutter clearing photo</div>
+<div><span style="background:#E4F05A;color:#0E3B2E;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px">Autumn · 4 slots left</span><h1 style="font-size:34px;line-height:1.05;font-weight:800;color:#0E3B2E;margin-top:10px">Get your gutters ready for autumn.</h1></div>
+<p style="font-size:15px;line-height:1.5">Blocked gutters cause damp and overflow. We clear leaves and debris from front and rear gutters and check downpipes.</p>
+<div style="background:#fff;border-radius:16px;padding:4px 16px"><div class="ln"><span>✓ Front and rear gutters</span></div><div class="ln"><span>✓ Downpipe flow check</span></div><div class="ln" style="border:0"><span>✓ Before and after photos</span></div></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:13px;color:#5B6B63">Typical 3-bed semi</div><div style="font:800 40px/1 'Bricolage Grotesque';color:#0E3B2E">£95</div></div><div style="font-size:14px;color:#2F6B4F;font-weight:600;text-align:right">Next visit to Claypath<br>Tue 23 Sep</div></div></div>
+<div style="padding:12px 20px 24px"><a class="btn z" href="#">Review and approve</a></div></div></div>
+
+<div><div class="cap">Explicit approval</div>
+<div class="ph" style="background:#8a948f"><div style="position:absolute;inset:0;background:rgba(20,32,27,.55)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#F6F3EA;border-radius:28px 28px 0 0;padding:24px 20px 28px;display:flex;flex-direction:column;gap:14px">
+<span style="width:44px;height:5px;border-radius:3px;background:#B9B4A3;align-self:center"></span>
+<h2 style="font-size:28px;font-weight:800;color:#0E3B2E">Approve this one-off?</h2>
+<div style="background:#fff;border-radius:16px;padding:4px 16px"><div class="ln"><span>Gutter clearing</span><b>£95.00</b></div><div class="ln"><span>Where</span><b>14 Claypath</b></div><div class="ln"><span>When</span><b>Tue 23 Sep</b></div><div class="ln" style="border:0"><span>Charged</span><b>On completion</b></div></div>
+<p style="font-size:14px;line-height:1.5;color:#5B6B63">£95.00 will be taken by Direct Debit on Mon 6 Oct, separate from your monthly plan. Cancel free until 24 hours before.</p>
+<a class="btn z" href="#">Approve £95.00</a><a class="btn" href="#" style="background:transparent;color:#0E3B2E;border:1.5px solid #0E3B2E">Not now</a></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

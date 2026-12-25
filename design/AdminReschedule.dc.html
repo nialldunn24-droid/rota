@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin council delay bulk reschedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',sans-serif;color:#14201B;background:#F6F3EA}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-0.02em}
+p{margin:0}a{text-decoration:none;color:inherit}
+.sb a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:#C9D8CF;font-size:15px;font-weight:500}
+.sb a.a{background:#E4F05A;color:#0E3B2E;font-weight:600}
+.c{background:#fff;border:1px solid #DAD6C8;border-radius:16px;padding:20px}
+.k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5B6B63}
+.ch{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0E3B2E;color:#fff;font:600 15px 'Inter'}
+.btn.o{background:#fff;border:1.5px solid #0E3B2E;color:#0E3B2E}
+.t{display:grid;grid-template-columns:28px 1.4fr .9fr .9fr .8fr;gap:8px;padding:11px 0;border-top:1px solid #DAD6C8;font-size:14px;align-items:center}
+.cb{width:20px;height:20px;border-radius:5px;border:2px solid #0E3B2E;background:#0E3B2E;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.st b{width:28px;height:28px;border-radius:50%;background:#0E3B2E;color:#E4F05A;display:flex;align-items:center;justify-content:center;font-size:13px}
+</style>
+</helmet>
+<div style="width:100%;min-width:1200px;display:flex;flex-wrap:wrap;min-height:1050px">
+<aside class="sb" style="flex:0 0 240px;background:#0E3B2E;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 20px 8px"><svg width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Rota"><rect width="48" height="48" rx="12" fill="#E4F05A"/><path d="M34 24A10 10 0 1 1 30.4 16.3" fill="none" stroke="#0E3B2E" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="17.5" r="3" fill="#0E3B2E"/></svg><span style="font:800 26px 'Bricolage Grotesque';letter-spacing:-0.045em;color:#F6F3EA">rota <span style="font:600 12px 'Inter';letter-spacing:0;color:#C9D8CF">ops</span></span></div>
+<a href="#">Overview</a><a href="#">Coverage</a><a href="#">Routes</a><a class="a" href="#">Reschedule</a><a href="#">Customers</a><a href="#">Operators</a><a href="#">Campaigns</a><a href="#">Finance</a><a href="#">Settings</a></aside>
+
+<main style="flex:999 1 800px;min-width:0;padding:28px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div><span class="k">Bulk reschedule · council delay</span><h1 style="font-size:36px;font-weight:800;color:#0E3B2E;margin-top:2px">Shift Tuesday 9 Sep routes by 48 hours</h1></div>
+<div style="display:flex;gap:28px;flex-wrap:wrap"><div class="st"><b>1</b>Select jobs</div><div class="st"><b>2</b>Review conflicts</div><div class="st"><b>3</b>Preview messages</div><div class="st" style="color:#5B6B63"><b style="background:#DAD6C8;color:#14201B">4</b>Confirm</div></div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<div class="c" style="padding:14px"><span class="k">Reason</span><div style="font-weight:600;margin-top:6px;font-size:15px">Durham CC collections delayed 48h</div></div>
+<div class="c" style="padding:14px"><span class="k">Affected routes</span><div style="font:800 28px 'Bricolage Grotesque';margin-top:4px">4</div></div>
+<div class="c" style="padding:14px"><span class="k">Affected customers</span><div style="font:800 28px 'Bricolage Grotesque';margin-top:4px">62</div></div>
+<div class="c" style="padding:14px;border-color:#B76E00"><span class="k">Conflicts</span><div style="font:800 28px 'Bricolage Grotesque';margin-top:4px;color:#7A4A00">3</div></div></div>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div class="c" style="flex:999 1 620px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="font-size:20px">Jobs to move</h2><span style="font-size:13px;color:#5B6B63">59 selected, 3 held back</span></div>
+<div class="t" style="border:0;font-size:12px;font-weight:600;color:#5B6B63"><span></span><span>Customer · route</span><span>Original</span><span>Proposed</span><span>Status</span></div>
+<div class="t"><span class="cb">✓</span><span>S. Mitchell · DH1 north</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#D8EFE0;color:#14532D">Clear</span></div>
+<div class="t"><span class="cb">✓</span><span>A. Patel · DH1 north</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#D8EFE0;color:#14532D">Clear</span></div>
+<div class="t"><span class="cb">✓</span><span>M. Hughes · DH1 south</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#D8EFE0;color:#14532D">Clear</span></div>
+<div class="t" style="background:#FDF3E1"><span class="cb" style="background:#fff;color:#7A4A00;border-color:#B76E00">!</span><span>T. Wright · DH7 route 3</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#FBE8C8;color:#7A4A00">Operator off</span></div>
+<div class="t" style="background:#FDF3E1"><span class="cb" style="background:#fff;color:#7A4A00;border-color:#B76E00">!</span><span>E. Clarke · DH7 route 3</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#FBE8C8;color:#7A4A00">Over capacity</span></div>
+<div class="t" style="background:#FDF3E1"><span class="cb" style="background:#fff;color:#7A4A00;border-color:#B76E00">!</span><span>R. Evans · DH1 east</span><span>Tue 9 Sep</span><span><b>Thu 11 Sep</b></span><span class="ch" style="background:#FBE8C8;color:#7A4A00">Skip booked</span></div>
+<div style="margin-top:12px;font-size:13px;color:#5B6B63;line-height:1.5">Conflicts are held back until resolved: assign another operator, move to Fri 12 Sep, or exclude. Capacity on Thu 11 Sep: DH1 82%, DH7 106%.</div></div>
+
+<div class="c" style="flex:1 1 380px;min-width:320px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Message preview</h2>
+<div><span class="k">Customer SMS · 59 recipients</span><div style="background:#E7F0EA;border-radius:14px;padding:14px;font-size:14px;line-height:1.5;margin-top:6px">Hi Sarah, Durham Council has delayed collections in your area, so your Rota clean moves from Tue 9 Sep to Thu 11 Sep. Nothing to do. Reply HELP if that doesn't work. Rota</div></div>
+<div><span class="k">Operator notice · 4 recipients</span><div style="background:#E7F0EA;border-radius:14px;padding:14px;font-size:14px;line-height:1.5;margin-top:6px">Route change: 59 jobs on Tue 9 Sep have moved to Thu 11 Sep. Your updated route is in the app.</div></div>
+<div style="background:#FBE8C8;border-radius:12px;padding:12px;font-size:13px;line-height:1.45"><b>This changes 59 jobs and sends 63 messages.</b> You can undo within 30 minutes. It is logged to the audit trail.</div>
+<span class="btn">Confirm and send messages</span><span class="btn o">Back to conflicts</span></div>
+</div>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
