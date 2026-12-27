@@ -14,7 +14,7 @@ export const getCustomerHome = cache(async (userId: string) => {
   const [profile, subs, settings, names] = await Promise.all([
     must(db.from("profiles").select("id,full_name,email,phone").eq("id", userId).single()),
     must(db.from("subscriptions").select("*, properties(id,address_line1,address_line2,town,postcode,service_area_id)")
-      .neq("status", "cancelled").order("created_at", { ascending: true })),
+      .is("request_id", null).neq("status", "cancelled").order("created_at", { ascending: true })),
     must(db.from("platform_settings").select("skip_cutoff_hours,max_skips_per_year,service_interval_days,support_email,support_phone").single()),
     must(db.rpc("my_cleaner_names")),
   ]);

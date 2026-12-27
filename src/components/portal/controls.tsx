@@ -120,7 +120,7 @@ export function ProfileForm({ fullName, phone, email }: { fullName: string; phon
     <form action={action} className="flex flex-col gap-4">
       {state.message ? <Notice tone={state.ok ? "success" : "error"}>{state.message}</Notice> : null}
       <Field id="fullName" label="Full name"><Input name="fullName" defaultValue={fullName} autoComplete="name" required /></Field>
-      <Field id="phone" label="Mobile" hint="For texts the evening before each clean."><Input name="phone" type="tel" defaultValue={phone ?? ""} autoComplete="tel" required /></Field>
+      <Field id="phone" label="Mobile" hint="For reminders about your visits."><Input name="phone" type="tel" defaultValue={phone ?? ""} autoComplete="tel" required /></Field>
       <Field id="emailRO" label="Email" hint="To change your sign-in email, contact us."><Input defaultValue={email ?? ""} readOnly /></Field>
       <Button type="submit" disabled={pending} className="self-start">{pending ? "Saving…" : "Save details"}</Button>
     </form>

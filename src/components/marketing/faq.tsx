@@ -3,7 +3,21 @@ import { cn } from "@/lib/utils";
 
 export type FaqItem = { q: string; a: string };
 
-export function buildFaq(p: { intervalWeeks: number; skip_cutoff_hours: number; max_skips_per_year: number; one_off_cancel_cutoff_hours: number },
+export function buildFaq(): FaqItem[] {
+  return [
+    { q: "Who actually does the work?", a: "An independent local business that has joined ROTA as a partner. You'll see their name before the work goes ahead. ROTA is the marketplace: we handle the booking, the payment and any problems, but we don't employ the people who do the job." },
+    { q: "What does ROTA check about partners?", a: "It depends on the service. Everyone's identity and right to work are checked, and most services need public liability insurance. Home cleaning also needs a basic DBS check. Each service page lists what applies, and new work stops if a document expires." },
+    { q: "When do I pay?", a: "Not before a partner accepts. One-off jobs are paid by card, or by Direct Debit after the job if you already have one with us. Regular services are taken by Direct Debit after each completed visit. Bin rounds are one monthly Direct Debit." },
+    { q: "Can I have several services at once?", a: "Yes. Each has its own partner, dates and price, all in one account. Pausing or cancelling one doesn't affect the others." },
+    { q: "Can I pause, move or skip a visit?", a: "Yes, from your account up to the cut-off shown on the booking. Skipped visits on pay-per-visit services aren't charged." },
+    { q: "What if nobody accepts my request?", a: "We try other suitable partners. If no one can do it, we tell you and close the request. You won't have been charged." },
+    { q: "What if the partner doesn't turn up, or the job isn't right?", a: "Report it from the booking. Our team follows it up with the partner, and their pay for that visit is held while it's open. We can arrange for the job to be put right, another partner, or a refund." },
+    { q: "How do I cancel?", a: "In your account. Requests that haven't been paid for can be cancelled at any time. After that, each booking shows its cut-off. Regular services have no minimum term and no cancellation fee." },
+    { q: "Where does ROTA work?", a: "We're starting in the North East of England and opening more areas as partners join. Enter your postcode to see what's covered today, or ask to be told when a service arrives." },
+  ];
+}
+
+export function buildBinFaq(p: { intervalWeeks: number; skip_cutoff_hours: number; max_skips_per_year: number; one_off_cancel_cutoff_hours: number },
   price: { one: number; extraBin: number | null }): FaqItem[] {
   return [
     { q: "Do you take the bins away?", a: "No. We clean your bins where they are, usually right after your council collection, and leave them where we found them." },

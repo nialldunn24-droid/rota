@@ -3,7 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { homeFor, safeNext } from "@/lib/auth/redirects";
 import type { Role } from "@/lib/auth/session";
 
-/** Completes a magic-link sign-in (PKCE code or token hash) and sends the user to the right area. */
+const OTP_TYPES = ["magiclink", "signup", "recovery", "email"] as const;
+
+/** Completes an emailed link (sign-in, confirmation or password reset) and sends the user to the right area. */
 export async function GET(req: NextRequest) {
   const url = req.nextUrl;
   const supabase = await createClient();
@@ -12,7 +14,7 @@ export async function GET(req: NextRequest) {
   const { error } = code
     ? await supabase.auth.exchangeCodeForSession(code)
     : tokenHash
-      ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" })
+      ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type: OTP_TYPES.find((t) => t === url.searchParams.get("type")) ?? "magiclink" })
       : { error: new Error("missing code") };
   if (error) return NextResponse.redirect(new URL("/login?error=link", url));
   const { data: { user } } = await supabase.auth.getUser();

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CircleUser } from "lucide-react";
+import { CircleUser, LifeBuoy } from "lucide-react";
 import { Logo } from "@/components/shared/brand";
 import { PortalSidebar, PortalTabs } from "@/components/portal/portal-nav";
 import { requireUser } from "@/lib/auth/session";
@@ -24,7 +24,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
         <div className="min-w-0 pb-24 lg:pb-12">
           <header className="flex h-16 items-center justify-between px-5 lg:hidden">
             <Logo size={30} />
-            <Link href="/account/settings" className="grid size-12 place-items-center rounded-full hover:bg-mist" aria-label="Profile"><CircleUser /></Link>
+            <span className="flex"><Link href="/account/help" className="grid size-12 place-items-center rounded-full hover:bg-mist" aria-label="Help"><LifeBuoy /></Link><Link href="/account/settings" className="grid size-12 place-items-center rounded-full hover:bg-mist" aria-label="Profile"><CircleUser /></Link></span>
           </header>
           <main id="main" className="px-5 pt-2 lg:px-10 lg:pt-10">{children}</main>
         </div>

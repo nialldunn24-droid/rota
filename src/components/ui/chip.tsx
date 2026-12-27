@@ -1,3 +1,4 @@
+import { STAGE_LABEL, type Stage } from "@/lib/domain/services";
 import { cn } from "@/lib/utils";
 
 const TONES = {
@@ -23,7 +24,10 @@ const LABELS: Record<string, [string, ChipTone]> = {
   transferring: ["Paying", "in_progress"], reversed: ["Reversed", "failed"], created: ["Sent", "completed"], paid: ["Paid", "completed"],
   approved: ["Approved", "completed"], applicant: ["Applicant", "skipped"], suspended: ["Suspended", "failed"], draft: ["Draft", "neutral"],
   sending: ["Sending", "in_progress"], sent: ["Sent", "completed"], awaiting_payment: ["Awaiting payment", "skipped"],
-  in_transit: ["In transit", "in_progress"], succeeded: ["Refunded", "completed"], review: ["Review", "skipped"],
+  in_transit: ["In transit", "in_progress"], requested: ["Waiting for a partner", "skipped"], open: ["Open", "skipped"], unmatched: ["No partner yet", "failed"],
+  unfilled: ["No partner found", "cancelled"], accepted: ["Accepted", "completed"], offered: ["Offered", "in_progress"], declined: ["Declined", "cancelled"], expired: ["Expired", "cancelled"],
+  withdrawn: ["Withdrawn", "cancelled"], verified: ["Verified", "completed"], rejected: ["Not accepted", "failed"], resolved: ["Resolved", "completed"], published: ["Published", "completed"],
+  hidden: ["Hidden", "cancelled"], refunded: ["Refunded", "neutral"], new: ["New", "in_progress"], awaiting_customer: ["Customer to pay", "skipped"], closed: ["Closed", "cancelled"], succeeded: ["Refunded", "completed"], review: ["Review", "skipped"],
 };
 
 export function Chip({ tone = "neutral", children, className }: { tone?: ChipTone; children: React.ReactNode; className?: string }) {
@@ -35,3 +39,6 @@ export function StatusChip({ status, className }: { status: string; className?: 
   const [label, tone] = LABELS[status] ?? [status.replace(/_/g, " "), "neutral" as ChipTone];
   return <Chip tone={tone} className={className}>{label}</Chip>;
 }
+
+const STAGE_TONE: Record<Stage, ChipTone> = { finding: "skipped", action: "in_progress", confirmed: "completed", active: "completed", paused: "skipped", past_due: "failed", completed: "completed", cancelled: "cancelled", unfilled: "cancelled" };
+export function StageChip({ stage }: { stage: Stage }) { return <Chip tone={STAGE_TONE[stage]}>{STAGE_LABEL[stage]}</Chip>; }

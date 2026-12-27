@@ -16,7 +16,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   const user = await requireUser("/account/subscription");
   const home = await getCustomerHome(user.id);
   const sub = home.subscriptions.find((s) => s.id === sp.sub) ?? home.subscriptions[0];
-  if (!sub) return <EmptyState title="No active plan">You don&apos;t have a bin cleaning plan right now.</EmptyState>;
+  if (!sub) return <EmptyState title="No bin round">You don&apos;t have a bin cleaning round right now. Your other services are under My services.</EmptyState>;
   const prop = sub.properties as unknown as { id: string; address_line1: string; address_line2: string | null; town: string | null; postcode: string; service_area_id: string };
   const db = await createClient();
   const [detail, prices] = await Promise.all([
@@ -30,7 +30,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   const s = home.settings;
   return (
     <div className="flex max-w-[1040px] flex-col gap-8">
-      <div className="flex flex-wrap items-center gap-3"><h1 className="text-[36px] font-extrabold text-racing">Your plan</h1><StatusChip status={sub.status} /></div>
+      <div className="flex flex-wrap items-center gap-3"><h1 className="text-[36px] font-extrabold text-racing">Wheelie bin cleaning</h1><StatusChip status={sub.status} /></div>
       {sub.status === "pending_mandate" ? <Notice tone="info">We&apos;re waiting for your Direct Debit to be confirmed. This usually takes a minute.</Notice> : null}
       {sub.status === "past_due" ? <Notice tone="warning">Your last payment failed. Cleans continue while we retry; see Payments for details.</Notice> : null}
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">

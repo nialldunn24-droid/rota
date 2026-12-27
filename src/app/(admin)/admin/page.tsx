@@ -67,10 +67,12 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
     must(db.from("campaigns").select("id,name,status,offer_price_pence").in("status", ["sending", "sent", "scheduled"]).order("created_at", { ascending: false }).limit(3)),
     must(db.from("staff_service_areas").select("name,status,sector,route_template_id")) as Promise<Pick<Tables<"service_areas">, "name" | "status" | "sector" | "route_template_id">[]>,
   ]);
+  // Capacity helpers are internal functions, called with the service role after the admin check above.
+  const system = createAdminClient();
   const capacities = await Promise.all(routes.map(async (r) => {
     const [{ data: cap }, { data: booked }] = await Promise.all([
-      db.rpc("route_daily_capacity", { p_template: r.route_template_id, p_date: today }),
-      db.rpc("route_booked_jobs", { p_template: r.route_template_id, p_date: today }),
+      system.rpc("route_daily_capacity", { p_template: r.route_template_id, p_date: today }),
+      system.rpc("route_booked_jobs", { p_template: r.route_template_id, p_date: today }),
     ]);
     return cap ? Math.round((Number(booked ?? 0) / Number(cap)) * 100) : null;
   }));
@@ -79,7 +81,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
   const lookahead = await Promise.all(templates.map(async (t) => {
     const { data: r } = await db.from("routes").select("service_date").eq("route_template_id", t).gte("service_date", today).lte("service_date", addDays(today, 28)).order("service_date").limit(1).maybeSingle();
     if (!r) return null;
-    const [{ data: cap }, { data: booked }] = await Promise.all([db.rpc("route_daily_capacity", { p_template: t, p_date: r.service_date }), db.rpc("route_booked_jobs", { p_template: t, p_date: r.service_date })]);
+    const [{ data: cap }, { data: booked }] = await Promise.all([system.rpc("route_daily_capacity", { p_template: t, p_date: r.service_date }), system.rpc("route_booked_jobs", { p_template: t, p_date: r.service_date })]);
     return cap ? { template: t, pct: Math.round((Number(booked ?? 0) / Number(cap)) * 100), date: r.service_date } : null;
   }));
   const hot = lookahead.filter((x): x is NonNullable<typeof x> => !!x && x.pct >= 90);

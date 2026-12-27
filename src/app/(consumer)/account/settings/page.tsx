@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { SectionTitle } from "@/components/portal/bits";
 import { PreferencesForm, ProfileForm, type Prefs } from "@/components/portal/controls";
+import { PasswordForm } from "@/app/(auth)/auth-forms";
 import { requireUser } from "@/lib/auth/session";
 import { MARKETING_CONSENT_WORDING } from "@/lib/domain/consent";
 import { getCustomerHome } from "@/lib/services/portal";
@@ -20,6 +21,7 @@ export default async function SettingsPage() {
     <div className="flex max-w-[760px] flex-col gap-8">
       <h1 className="text-[36px] font-extrabold text-racing">Settings</h1>
       <Card><SectionTitle>Your details</SectionTitle><ProfileForm fullName={home.profile.full_name} phone={home.profile.phone} email={home.profile.email} /></Card>
+      <Card><SectionTitle>Password</SectionTitle><p className="mb-4 text-muted">Set or change the password for this account.</p><PasswordForm /></Card>
       <Card><SectionTitle>Messages</SectionTitle><PreferencesForm prefs={p} wording={MARKETING_CONSENT_WORDING} /></Card>
       <Card>
         <SectionTitle>Your data</SectionTitle>

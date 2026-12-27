@@ -4,6 +4,7 @@ import { adminAct, num, pence, str } from "@/lib/admin/act";
 import { assertRole } from "@/lib/auth/session";
 import { isISODate, londonLocalToIso } from "@/lib/domain/dates";
 import type { AudienceFilters } from "@/lib/services/campaigns";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import type { Enums, Json } from "@/types/database";
 
@@ -91,8 +92,8 @@ export async function moveStop(f: FormData) {
 
 export async function recalculateRoute(f: FormData) {
   await adminAct({ back: back(f, "/admin/routes"), ok: "Route order recalculated." }, async () => {
-    const db = await createClient();
-    return err((await db.rpc("recalculate_route", { p_route: str(f, "route") })).error);
+    // Internal function with no caller check of its own: adminAct has just confirmed the admin role.
+    return err((await createAdminClient().rpc("recalculate_route", { p_route: str(f, "route") })).error);
   });
 }
 

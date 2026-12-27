@@ -137,3 +137,23 @@ describe("immutable financial records", () => {
     await expect(sql(`select post_ledger('test', '[{"account":"customer_revenue","amount":-5}]')`)).rejects.toThrow(/does not balance/);
   });
 });
+
+describe("database function access", () => {
+  // Security-definer functions skip row-level security, so each one that signed-out visitors can call must be listed here on purpose.
+  const PUBLIC = ["check_availability", "has_role", "is_admin", "is_service_role", "is_staff", "normalise_postcode", "platform_share", "postcode_sector", "price_table",
+    "public_reviews", "quote_service", "require_admin", "required_checks", "service_dates", "services_for_postcode", "settings", "uk_today", "unsubscribe_by_token"];
+  it("only the listed functions can be called without signing in", async () => {
+    const rows = await sql<{ name: string }>(`select distinct p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute') order by 1`);
+    expect(rows.map((r) => r.name).filter((n) => !PUBLIC.includes(n))).toEqual([]);
+  });
+  it("money and matching internals are refused to signed-in customers", async () => {
+    const db = userDb(a.customerId);
+    const internal = ["record_payment", "record_refund", "confirm_partner", "send_offers", "start_subscription", "sweep_bookings", "deactivate_mandate", "active_mandate", "commission_for", "recalculate_route", "enqueue_task"];
+    const rows = await sql<{ name: string }>(`select distinct p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.proname = any($1) and has_function_privilege('authenticated', p.oid, 'execute')`, [internal]);
+    expect(rows).toEqual([]);
+    const { error } = await db.rpc("commission_for" as never, { p_product: a.subscriptionId, p_operator: a.customerId } as never);
+    expect(error?.code).toBe("42501");
+  });
+});

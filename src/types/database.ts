@@ -3883,6 +3883,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Json[];
       };
+      my_commissions: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json[];
+      };
       my_partner: {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Tables"]["operator_profiles"]["Row"];

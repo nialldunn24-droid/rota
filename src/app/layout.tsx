@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
-  title: { default: "Rota · Wheelie bin cleaning, every 4 weeks", template: "%s · Rota" },
-  description: "Keep your bins fresh and clean with reliable, scheduled cleaning right outside your home. From £12 a month, cancel anytime.",
+  title: { default: "ROTA · Your home, taken care of", template: "%s · ROTA" },
+  description: "One account for your household errands. Bin cleaning, windows, gardens, home cleaning and repairs, done by independent local businesses.",
   icons: { icon: "/icons/icon.svg" },
 };
 

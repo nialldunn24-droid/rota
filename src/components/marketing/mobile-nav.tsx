@@ -5,12 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 
-const NAV = [
-  { href: "/how-it-works", label: "How it works" }, { href: "/pricing", label: "Pricing" }, { href: "/services", label: "Services" },
-  { href: "/areas", label: "Coverage" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact" },
-];
-
-export function MobileNav({ signedIn }: { signedIn: boolean }) {
+export function MobileNav({ signedIn, items }: { signedIn: boolean; items: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   // Close the menu after navigating (state derived from the path, no effect needed).
@@ -25,10 +20,10 @@ export function MobileNav({ signedIn }: { signedIn: boolean }) {
       {open ? (
         <div id="mobile-menu" className="fixed inset-x-0 top-[72px] bottom-0 z-30 overflow-y-auto bg-chalk px-5 pb-8">
           <nav aria-label="Main" className="flex flex-col border-t border-line">
-            {NAV.map((n) => <Link key={n.href} href={n.href} className="flex min-h-14 items-center border-b border-line text-lg font-semibold">{n.label}</Link>)}
+            {items.map((n) => <Link key={n.href} href={n.href} className="flex min-h-14 items-center border-b border-line text-lg font-semibold">{n.label}</Link>)}
             <Link href={signedIn ? "/account" : "/login"} className="flex min-h-14 items-center border-b border-line text-lg font-semibold">{signedIn ? "My account" : "Log in"}</Link>
           </nav>
-          <Link href="/book" className={buttonVariants({ size: "lg", className: "mt-6 w-full" })}>Check availability</Link>
+          <Link href="/services" className={buttonVariants({ size: "lg", className: "mt-6 w-full" })}>Find services</Link>
         </div>
       ) : null}
     </div>
