@@ -38,7 +38,7 @@ export default async function PaymentsPage() {
               <p className="kicker !text-moss">Direct Debit</p>
               <p className="mt-2 font-display text-3xl font-extrabold text-racing">{formatPence(Number(s.monthly_price_pence))}<span className="text-base font-semibold text-muted"> a month</span></p>
               <p className="mt-1 text-muted">{(s.properties as unknown as { address_line1: string }).address_line1}{next ? ` · next on ${formatShortDate(next)}` : ""}</p>
-              <p className="mt-3 text-sm text-muted">Collected by GoCardless on behalf of Rota. Protected by the <Link className="underline" href="/legal/direct-debit-guarantee">Direct Debit Guarantee</Link>.</p>
+              <p className="mt-3 text-sm text-muted">Collected by GoCardless on behalf of ROTA. Protected by the <Link className="underline" href="/legal/direct-debit-guarantee">Direct Debit Guarantee</Link>.</p>
             </Card>
           );
         })}

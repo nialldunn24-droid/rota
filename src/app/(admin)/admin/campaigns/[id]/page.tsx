@@ -59,7 +59,7 @@ export default async function CampaignPage({ params, searchParams }: { params: P
   const excludedTotal = reasons.reduce((s, [, n]) => s + n, 0);
   const vars = { first_name: sampleName, unsubscribe_url: "https://…/unsubscribe" };
   const offerLine = c.offer_product_id ? (c.channel === "email" ? "\n\nSee the offer and approve it in one tap: https://…/c/…" : " https://…/c/…") : "";
-  const body = renderTemplate(c.channel === "email" ? `${c.body}${offerLine}\n\nYou are receiving this because you opted in to Rota offers. Unsubscribe: {{unsubscribe_url}}` : `${c.body}${offerLine} Opt out: {{unsubscribe_url}}`, vars);
+  const body = renderTemplate(c.channel === "email" ? `${c.body}${offerLine}\n\nYou are receiving this because you opted in to ROTA offers. Unsubscribe: {{unsubscribe_url}}` : `${c.body}${offerLine} Opt out: {{unsubscribe_url}}`, vars);
 
   return (
     <>

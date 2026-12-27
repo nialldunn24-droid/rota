@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { E2E_STRIPE_WEBHOOK_SECRET } from "./tests/e2e/stripe-event";
+
 /**
  * End-to-end tests against the local stack (scripts/local-stack.mjs) and a
  * production build of the app. See README "End-to-end tests".
@@ -15,6 +17,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3000",
     trace: "off",
+    actionTimeout: 10_000,
+    navigationTimeout: 15_000,
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
   projects: [
@@ -24,6 +28,8 @@ export default defineConfig({
   webServer: {
     command: "npm run start",
     url: "http://localhost:3000",
+    // Lets the tests post correctly signed webhooks. Not a real Stripe secret.
+    env: { STRIPE_WEBHOOK_SECRET: E2E_STRIPE_WEBHOOK_SECRET },
     reuseExistingServer: true,
     timeout: 60_000,
   },

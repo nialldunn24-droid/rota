@@ -36,7 +36,7 @@ export function renderPdf({ lines, rules = [], title }: { lines: PdfLine[]; rule
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
     `<< /Length ${Buffer.byteLength(content, "latin1")} >>\nstream\n${content}\nendstream`,
-    `<< /Title (${esc(title)}) /Producer (Rota) >>`,
+    `<< /Title (${esc(title)}) /Producer (ROTA) >>`,
   ];
   let body = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
   const offsets: number[] = [];

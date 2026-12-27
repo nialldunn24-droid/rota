@@ -15,7 +15,7 @@ export function LogoMark({ size = 38, inverted = false, className }: { size?: nu
 
 export function Logo({ href = "/", size = 38, tone = "light", suffix, className }: { href?: string; size?: number; tone?: "light" | "dark"; suffix?: string; className?: string }) {
   return (
-    <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label={suffix ? `Rota ${suffix}` : "Rota home"}>
+    <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label={suffix ? `ROTA ${suffix}` : "ROTA home"}>
       <LogoMark size={size} inverted={tone === "dark"} />
       <span className={cn("wordmark", tone === "dark" ? "text-chalk" : "text-racing")} style={{ fontSize: size * 0.84 }}>
         rota{suffix ? <span className="ml-1.5 font-sans text-[0.5em] font-semibold tracking-normal text-zest">{suffix}</span> : null}

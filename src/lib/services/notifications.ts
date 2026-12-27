@@ -98,7 +98,7 @@ export async function sendNotification(db: Db, deps: MessagingDeps, task: Notifi
     }
     try {
       const res = t.channel === "email"
-        ? await deps.sendEmail(address!, subject ?? "Rota", body, {
+        ? await deps.sendEmail(address!, subject ?? "ROTA", body, {
             headers: t.category === "marketing" && prefs ? { "List-Unsubscribe": `<${deps.appUrl}/api/unsubscribe?token=${prefs.unsubscribe_token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {},
           })
         : await deps.sendSms(address!, body, { whatsapp: t.channel === "whatsapp" });

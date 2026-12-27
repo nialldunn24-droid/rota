@@ -134,8 +134,8 @@ export function DocumentRow({ c }: { c: PartnerCheck }) {
       {c.expiresOn ? <p className="mt-1 text-sm">{c.status === "expired" ? "Expired" : "Valid until"} {formatShortDate(c.expiresOn)}</p> : null}
       {c.note ? <Notice tone="warning" className="mt-3">{c.note}</Notice> : null}
       <div className="mt-3 flex flex-wrap items-end gap-3">
-        <Field id={`f-${c.key}`} label={c.status === "missing" || c.status === "rejected" ? "File" : "Replace file"} className="min-w-0 flex-1"><input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full min-w-0 text-[15px] file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-mist file:px-4 file:font-semibold file:text-racing" /></Field>
-        {c.expires ? <Field id={`e-${c.key}`} label="Expires"><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></Field> : null}
+        <Field id={`f-${c.key}`} label={c.status === "missing" || c.status === "rejected" ? "File" : "Replace file"} className="min-w-0 basis-full sm:flex-1 sm:basis-0"><input type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full min-w-0 text-[15px] file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-mist file:px-4 file:font-semibold file:text-racing" /></Field>
+        {c.expires ? <Field id={`e-${c.key}`} label="Expires" className="min-w-0 flex-1 sm:flex-none"><Input type="date" value={expires} onChange={(e) => setExpires(e.target.value)} /></Field> : null}
         <Button onClick={send} disabled={pending || !file}>{pending ? "Uploading…" : "Upload"}</Button>
       </div>
       {result ? <div className="mt-3"><Result r={result} /></div> : null}

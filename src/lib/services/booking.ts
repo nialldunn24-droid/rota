@@ -38,7 +38,7 @@ async function findOrCreateCustomer(email: string, fullName: string, mobile: str
   const { data: existing } = await db.from("profiles").select("id,full_name,phone").eq("email", email).is("deleted_at", null).maybeSingle();
   // Never attach a booking to an existing account unless its owner is signed in.
   if (existing && existing.id !== signedInUserId) {
-    throw new BookingError("You already have a Rota account with this email. Log in to add this home.", "login_required");
+    throw new BookingError("You already have a ROTA account with this email. Log in to add this home.", "login_required");
   }
   if (!existing && signedInUserId) {
     throw new BookingError("Use the email address of the account you're logged in with.", "email_mismatch");
@@ -89,7 +89,7 @@ export async function startCheckout(state: FunnelState, signedInUserId: string |
     });
     if (error) {
       if (error.message.includes("subscriptions_one_live_per_service") || error.message.includes("properties_uprn_active")) {
-        throw new BookingError("This address already has a Rota subscription. Log in to manage it.", "duplicate");
+        throw new BookingError("This address already has a ROTA subscription. Log in to manage it.", "duplicate");
       }
       if (error.message.startsWith("not_available")) throw new BookingError("Sorry, that slot has just filled up. Please check your postcode again.", "unavailable");
       throw new BookingError("We couldn't save your booking. Please try again.", "db_error");

@@ -14,4 +14,10 @@ export default async function globalSetup() {
     return;
   }
   execFileSync("node", [path.resolve("scripts/local-stack.mjs"), "--reset-only"], { stdio: ["ignore", "ignore", "inherit"] });
+  // The reset drops the auth server's pooled connections. Wait until it answers from the new database.
+  for (let ok = 0, i = 0; ok < 5; i++) {
+    if (i > 100) throw new Error("The auth server did not reconnect after the reset");
+    const r = await fetch("http://localhost:54321/auth/v1/recover", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "nobody@rota.test" }) });
+    if (r.status < 500) ok++; else { ok = 0; await new Promise((done) => setTimeout(done, 100)); }
+  }
 }

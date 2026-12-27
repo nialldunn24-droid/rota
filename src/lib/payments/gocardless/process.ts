@@ -74,7 +74,7 @@ export async function ensureGcSubscription(db: Db, api: GoCardlessApi, subscript
   const day = billingDayFor(sub.anchor_date);
   const created = await api.createSubscription({
     amountPence: sub.monthly_price_pence, mandateId: sub.gocardless_mandate_id, dayOfMonth: day,
-    name: `Rota bin cleaning (${sub.bin_count} bin${sub.bin_count > 1 ? "s" : ""})`,
+    name: `ROTA bin cleaning (${sub.bin_count} bin${sub.bin_count > 1 ? "s" : ""})`,
     metadata: { subscription_id: sub.id },
   }, `rota-sub-${sub.id}`);
   await must(db.from("subscriptions").update({ gocardless_subscription_id: created.id, billing_day_of_month: day }).eq("id", sub.id));
@@ -106,7 +106,7 @@ async function handlePayment(db: Db, api: GoCardlessApi, ev: GcEvent): Promise<s
     const j = await must(db.from("jobs").select("id,customer_id,subscription_id").eq("id", p.metadata.job_id).maybeSingle());
     if (j) { jobId = j.id; subscriptionId = j.subscription_id; customerId = j.customer_id; }
   }
-  if (!subscriptionId && !orderId) throw new Error(`payment ${p.id} does not match a Rota subscription or order`);
+  if (!subscriptionId && !orderId) throw new Error(`payment ${p.id} does not match a ROTA subscription or order`);
   await must(db.rpc("record_payment", {
     p_provider: "gocardless", p_provider_id: p.id, p_status: status, p_amount: p.amount,
     p_customer: customerId, p_subscription: subscriptionId, p_order: orderId,

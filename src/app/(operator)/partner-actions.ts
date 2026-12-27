@@ -76,7 +76,7 @@ export async function saveCoverage(_: ActionResult, form: FormData): Promise<Act
     if (radius && place.lat === null) return { ok: false, message: "Postcode lookup isn't answering, so we can't use a radius yet. List postcode areas instead, or try again shortly." };
   } else if (radius) return { ok: false, message: "Enter the postcode to measure from." };
   const p = place?.ok ? place : null;
-  return nextStep(form, await run("Coverage saved.", (db) => db.rpc("partner_save_coverage", { p_codes: codes, p_radius: (radius ? Number(radius) : null) as number, p_base_postcode: (p?.postcode ?? null) as string, p_lat: p?.lat as number, p_lng: p?.lng as number })));
+  return nextStep(form, await run("Coverage saved.", (db) => db.rpc("partner_save_coverage", { p_codes: codes, p_radius: (radius ? Number(radius) : null) as number, p_base_postcode: (p?.postcode ?? null) as string, p_lat: (p?.lat ?? null) as number, p_lng: (p?.lng ?? null) as number })));
 }
 
 export async function saveAvailability(_: ActionResult, form: FormData): Promise<ActionResult> {

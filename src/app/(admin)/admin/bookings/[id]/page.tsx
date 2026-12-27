@@ -20,10 +20,10 @@ export default async function AdminBooking({ params, searchParams }: { params: P
   await requireRole("admin", "/admin/bookings");
   if (!uuidSchema.safeParse(id).success) notFound();
   const db = await createClient();
-  const b = await must(db.from("booking_requests").select("*, service_products(id,name), profiles!booking_requests_customer_id_fkey(id,full_name,email,phone), properties(address_line1,town,postcode), service_orders(id,status,payment_method), subscriptions(id,status,visit_price_pence,service_interval_days)").eq("id", id).maybeSingle());
+  const b = await must(db.from("booking_requests").select("*, service_products(id,name), customer_profiles(profiles(id,full_name,email,phone)), properties(address_line1,town,postcode), service_orders(id,status,payment_method), subscriptions(id,status,visit_price_pence,service_interval_days)").eq("id", id).maybeSingle());
   if (!b) notFound();
   const one = <T,>(v: unknown) => (Array.isArray(v) ? v[0] ?? null : v) as T | null;
-  const service = b.service_products as unknown as { id: string; name: string }, customer = b.profiles as unknown as { id: string; full_name: string; email: string; phone: string | null }, home = b.properties as unknown as { address_line1: string; town: string; postcode: string };
+  const service = b.service_products as unknown as { id: string; name: string }, customer = (b.customer_profiles as unknown as { profiles: { id: string; full_name: string; email: string; phone: string | null } }).profiles, home = b.properties as unknown as { address_line1: string; town: string; postcode: string };
   const order = one<{ id: string; status: string; payment_method: string | null }>(b.service_orders), plan = one<{ id: string; status: string; visit_price_pence: number; service_interval_days: number }>(b.subscriptions);
   const [offers, visits, messages, tickets, payments, candidates] = await Promise.all([
     must(db.from("booking_offers").select("id,status,offered_at,responded_at,expires_at,decline_reason, operator_profiles(user_id,business_name,display_name)").eq("request_id", id).order("offered_at")),

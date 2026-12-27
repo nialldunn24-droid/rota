@@ -7,7 +7,7 @@ export function normalisePostcode(input: string | null | undefined): string | nu
   return `${s.slice(0, -3)} ${s.slice(-3)}`;
 }
 
-/** "DH1 4EL" -> "DH1 4" (postcode sector, the unit Rota opens coverage in). */
+/** "DH1 4EL" -> "DH1 4" (postcode sector, the unit ROTA opens coverage in). */
 export function postcodeSector(input: string): string | null {
   const pc = normalisePostcode(input);
   return pc ? pc.slice(0, -2) : null;

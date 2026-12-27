@@ -2,7 +2,7 @@
 title: Privacy notice
 reviewed: false
 ---
-ROTA Home Services Ltd is the controller of the personal data described here.
+Rota Home Services Ltd is the controller of the personal data described here.
 
 ## What we collect and why
 - **Account and contact details** (name, email, mobile): to provide the service and send service messages. Lawful basis: contract.

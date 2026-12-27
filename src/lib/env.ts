@@ -26,7 +26,7 @@ const schema = z.object({
   GOOGLE_MAPS_API_KEY: z.string().optional(),
   GOOGLE_ROUTES_API_KEY: z.string().optional(),
   EMAIL_PROVIDER_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().default("Rota <hello@rota.co.uk>"),
+  EMAIL_FROM: z.string().default("ROTA <hello@rota.co.uk>"),
   ADDRESS_PROVIDER_API_KEY: z.string().optional(),
   CRON_SECRET: z.string().optional(),
 });

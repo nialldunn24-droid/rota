@@ -6,6 +6,6 @@ let client: Stripe | null = null;
 
 export function stripe(): Stripe {
   requireIntegration("stripeConnect");
-  if (!client) client = new Stripe(env().STRIPE_SECRET_KEY!, { appInfo: { name: "Rota" }, maxNetworkRetries: 2 });
+  if (!client) client = new Stripe(env().STRIPE_SECRET_KEY!, { appInfo: { name: "ROTA" }, maxNetworkRetries: 2 });
   return client;
 }

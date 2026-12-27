@@ -31,9 +31,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHead title="Customers" actions={
-        <form action="/admin/customers" className="flex gap-2" role="search">
+        <form action="/admin/customers" className="flex max-w-full gap-2" role="search">
           <label className="sr-only" htmlFor="q">Search customers</label>
-          <input id="q" name="q" defaultValue={q} placeholder="Name, email, phone or postcode" className={`${inputCls} w-72`} />
+          <input id="q" name="q" defaultValue={q} placeholder="Name, email, phone or postcode" className={`${inputCls} w-72 min-w-0`} />
           <button className={btnSecondary}>Search</button>
         </form>} />
       <Panel>

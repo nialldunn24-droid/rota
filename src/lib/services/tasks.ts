@@ -71,7 +71,7 @@ export async function runTask(db: Db, deps: TaskDeps, task: { id: string; task_t
       const mandate = await must(db.rpc("active_mandate", { p_customer: j.customer_id }));
       if (!mandate) throw new Error("No active Direct Debit mandate for this customer");
       const prod = await must(db.from("service_products").select("name").eq("id", j.product_id).single());
-      const pay = await needGc(deps).createPayment({ amountPence: j.gross_value_pence, mandateId: String(mandate), description: `Rota: ${prod.name}`, metadata: { job_id: j.id } }, `visit-${j.id}`);
+      const pay = await needGc(deps).createPayment({ amountPence: j.gross_value_pence, mandateId: String(mandate), description: `ROTA: ${prod.name}`, metadata: { job_id: j.id } }, `visit-${j.id}`);
       await must(db.rpc("record_payment", { p_provider: "gocardless", p_provider_id: pay.id, p_status: "pending", p_amount: j.gross_value_pence,
         p_customer: j.customer_id, p_subscription: j.subscription_id, p_order: null, p_charge_date: pay.chargeDate, p_failure_reason: null, p_description: prod.name, p_job: j.id }));
       return `payment ${pay.id}`;
@@ -96,7 +96,7 @@ export async function runTask(db: Db, deps: TaskDeps, task: { id: string; task_t
       const mandate = await must(db.rpc("active_mandate", { p_customer: o.customer_id }));
       if (!mandate) throw new Error("No active Direct Debit mandate for this customer");
       const prod = await must(db.from("service_products").select("name").eq("id", o.product_id).single());
-      const pay = await needGc(deps).createPayment({ amountPence: o.price_pence, mandateId: String(mandate), description: `Rota: ${prod.name}`, metadata: { service_order_id: o.id } }, `one-off-${o.id}`);
+      const pay = await needGc(deps).createPayment({ amountPence: o.price_pence, mandateId: String(mandate), description: `ROTA: ${prod.name}`, metadata: { service_order_id: o.id } }, `one-off-${o.id}`);
       await must(db.rpc("record_payment", { p_provider: "gocardless", p_provider_id: pay.id, p_status: "pending", p_amount: o.price_pence,
         p_customer: o.customer_id, p_subscription: null, p_order: o.id, p_charge_date: pay.chargeDate, p_failure_reason: null, p_description: prod.name }));
       return `payment ${pay.id}`;

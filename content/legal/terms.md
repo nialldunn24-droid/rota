@@ -2,7 +2,7 @@
 title: Customer terms
 reviewed: false
 ---
-These terms apply when you book through ROTA. ROTA Home Services Ltd ("ROTA", "we") runs a marketplace that connects you with independent local businesses ("partners").
+These terms apply when you book through ROTA. Rota Home Services Ltd ("ROTA", "we") runs a marketplace that connects you with independent local businesses ("partners").
 
 ## Who does what
 - ROTA takes your booking, passes it to a partner, collects your payment and helps if something goes wrong.

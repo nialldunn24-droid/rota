@@ -7,12 +7,12 @@ export type ReceiptInput = {
   refundedPence: number; supportEmail: string;
 };
 
-/** A payment receipt. Rota is not VAT-registered in this configuration, so no VAT lines are shown. */
+/** A payment receipt. ROTA is not VAT-registered in this configuration, so no VAT lines are shown. */
 export function receiptPdf(r: ReceiptInput): Uint8Array {
   const green: [number, number, number] = [0.055, 0.231, 0.18];
   const muted: [number, number, number] = [0.357, 0.42, 0.388];
   const lines: PdfLine[] = [
-    { text: "Rota", x: 56, y: 780, size: 26, bold: true, color: green },
+    { text: "ROTA", x: 56, y: 780, size: 26, bold: true, color: green },
     { text: "Payment receipt", x: 56, y: 752, size: 12, color: muted },
     { text: `Reference  ${r.reference}`, x: 360, y: 784, size: 10 },
     { text: `Issued  ${r.issuedOn}`, x: 360, y: 768, size: 10 },
@@ -35,5 +35,5 @@ export function receiptPdf(r: ReceiptInput): Uint8Array {
     { text: `Paid by ${r.method}${r.paidOn ? ` on ${r.paidOn}` : ""}. Status: ${r.status}.`, x: 56, y: y - 48, size: 10 },
     { text: `Questions about this payment? Email ${r.supportEmail}.`, x: 56, y: 80, size: 9, color: muted },
   );
-  return renderPdf({ title: `Rota receipt ${r.reference}`, lines, rules: [{ x1: 56, y1: 570, x2: 539, y2: 570 }, { x1: 56, y1: y + 10, x2: 539, y2: y + 10 }] });
+  return renderPdf({ title: `ROTA receipt ${r.reference}`, lines, rules: [{ x1: 56, y1: 570, x2: 539, y2: 570 }, { x1: 56, y1: y + 10, x2: 539, y2: y + 10 }] });
 }

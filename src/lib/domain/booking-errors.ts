@@ -25,5 +25,7 @@ export function bookingError(message: string): string {
   const hit = table.find(([re]) => re.test(m));
   if (hit) return hit[1];
   const coded = /^[a-z]+_[a-z_]+:\s*(.+)$/.exec(m.split("\n")[0]!);
-  return coded ? coded[1]!.replace(/^./, (c) => c.toUpperCase()) + (/[.!?]$/.test(coded[1]!) ? "" : ".") : "Something went wrong. Please try again.";
+  if (coded) return coded[1]!.replace(/^./, (c) => c.toUpperCase()) + (/[.!?]$/.test(coded[1]!) ? "" : ".");
+  console.error("unexpected booking error:", m);
+  return "Something went wrong. Please try again.";
 }

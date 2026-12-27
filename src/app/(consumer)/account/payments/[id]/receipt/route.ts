@@ -24,9 +24,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
   const pdf = receiptPdf({
     reference: p.id.slice(0, 8).toUpperCase(),
     issuedOn: formatShortDate(new Date().toISOString().slice(0, 10)),
-    customerName: profile?.full_name || "Rota customer",
+    customerName: profile?.full_name || "ROTA customer",
     address: prop ? [prop.address_line1, prop.address_line2, prop.town, prop.postcode].filter(Boolean) as string[] : [],
-    description: p.description ?? "Rota service",
+    description: p.description ?? "ROTA service",
     amountPence: Number(p.amount_pence),
     paidOn: p.charge_date ? formatShortDate(p.charge_date) : p.confirmed_at ? formatShortDate(p.confirmed_at.slice(0, 10)) : null,
     method: p.provider === "gocardless" ? "Direct Debit" : "card",

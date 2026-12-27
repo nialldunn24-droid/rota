@@ -15,6 +15,41 @@ export async function one<T = Record<string, unknown>>(q: string, params: unknow
 
 const mailDir = path.resolve("tmp/mail");
 
+/** The newest auth link emailed to an address since a moment in time. */
+export async function mailLink(page: Page, email: string, since: number): Promise<string> {
+  for (let i = 0; i < 60; i++) {
+    for (const f of fs.readdirSync(mailDir).filter((n) => Number(n.split("-")[0]) >= since).sort().reverse()) {
+      const m = JSON.parse(fs.readFileSync(path.join(mailDir, f), "utf8")) as { to: string[]; text: string };
+      const link = m.to.includes(email) ? /(http:\/\/localhost:54321\/auth\/v1\/verify[^\s\]"]+)/.exec(m.text)?.[1] : undefined;
+      if (link) return link.replace(/&amp;/g, "&");
+    }
+    await page.waitForTimeout(250);
+  }
+  throw new Error(`no email for ${email}`);
+}
+
+/** Registers a new account and confirms the email address. */
+export async function register(page: Page, name: string, email: string, password: string) {
+  const since = Date.now();
+  await page.getByLabel("Full name").fill(name);
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.locator("#password").fill(password);
+  await page.locator("#terms").check();
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByText("Check your email")).toBeVisible();
+  await page.goto(await mailLink(page, email, since));
+}
+
+/** Seeded accounts share a local-only password. */
+export async function passwordLogin(page: Page, email: string, next: string, password = "rota-local-demo") {
+  await page.goto(`/login?next=${encodeURIComponent(next)}`);
+  if (!(await page.locator("#password").count())) await page.getByRole("button", { name: /password/i }).first().click();
+  await page.locator("form:has(#password) input[type=email]").fill(email);
+  await page.locator("#password").fill(password);
+  await page.locator("form:has(#password) button[type=submit]").first().click();
+  await page.waitForURL(`**${next}**`);
+}
+
 /** Real passwordless sign-in: requests a magic link and follows it from the local mail sink. */
 export async function login(page: Page, email: string, next = "") {
   const since = Date.now();
@@ -22,16 +57,7 @@ export async function login(page: Page, email: string, next = "") {
   await page.locator("#email").fill(email);
   await page.getByRole("button", { name: "Email me a sign-in link" }).click();
   await expect(page.getByText("Check your email")).toBeVisible();
-  let link: string | undefined;
-  for (let i = 0; i < 60 && !link; i++) {
-    for (const f of fs.readdirSync(mailDir).filter((n) => Number(n.split("-")[0]) >= since).sort().reverse()) {
-      const m = JSON.parse(fs.readFileSync(path.join(mailDir, f), "utf8")) as { to: string[]; text: string };
-      if (m.to.includes(email)) { link = /(http:\/\/localhost:54321\/auth\/v1\/verify[^\s\]"]+)/.exec(m.text)?.[1]; break; }
-    }
-    if (!link) await page.waitForTimeout(250);
-  }
-  if (!link) throw new Error(`no sign-in email for ${email}`);
-  await page.goto(link.replace(/&amp;/g, "&"));
+  await page.goto(await mailLink(page, email, since));
   await page.waitForLoadState("networkidle");
 }
 

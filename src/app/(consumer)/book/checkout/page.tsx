@@ -19,9 +19,9 @@ export const metadata = { title: "Checkout" };
 export const dynamic = "force-dynamic";
 
 const ERRORS: Record<string, React.ReactNode> = {
-  login_required: <>You already have a Rota account with this email. <Link className="underline" href="/login?next=/book/checkout">Log in</Link> to add this home.</>,
+  login_required: <>You already have a ROTA account with this email. <Link className="underline" href="/login?next=/book/checkout">Log in</Link> to add this home.</>,
   email_mismatch: "Use the email address of the account you're logged in with.",
-  duplicate: <>This address already has a Rota plan. <Link className="underline" href="/login?next=/account">Log in</Link> to manage it.</>,
+  duplicate: <>This address already has a ROTA plan. <Link className="underline" href="/login?next=/account">Log in</Link> to manage it.</>,
   unavailable: <>Sorry, that slot has just filled up. <Link className="underline" href="/book">Check your postcode again</Link>.</>,
   gocardless_not_configured: "Direct Debit setup isn't available right now. Nothing has been charged. Please try again shortly.",
 };

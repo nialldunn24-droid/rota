@@ -73,7 +73,7 @@ export default async function BookPostcodePage({ searchParams }: { searchParams:
           </div>
           {stats && stats.neighbours > 0 ? (
             <p className="flex items-center gap-2 text-[15px] text-muted"><MapPin className="size-5 text-moss" aria-hidden />
-              {stats.neighbours} {stats.neighbours === 1 ? "neighbour" : "neighbours"} in {pc} already {stats.neighbours === 1 ? "uses" : "use"} Rota.</p>
+              {stats.neighbours} {stats.neighbours === 1 ? "neighbour" : "neighbours"} in {pc} already {stats.neighbours === 1 ? "uses" : "use"} ROTA.</p>
           ) : null}
           <SubmitBar><PendingButton size="lg" className="w-full" pendingText="Checking…">Continue</PendingButton></SubmitBar>
         </form>

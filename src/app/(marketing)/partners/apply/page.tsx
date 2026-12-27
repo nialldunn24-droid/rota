@@ -28,7 +28,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
     <section className="wrap grid gap-8 pb-20 pt-6 md:pt-10 lg:grid-cols-[260px_1fr] lg:gap-14">
       <div>
         <h1 className="text-[36px] font-extrabold leading-none text-racing">Partner application</h1>
-        <nav aria-label="Application steps" className="mt-5"><ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1">{STEPS.map(([k, l], i) => {
+        <nav aria-label="Application steps" className="mt-5"><ol className="relative flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1">{STEPS.map(([k, l], i) => {
           const inner = <><span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold", done[k] ? "bg-racing text-white" : "border-2 border-line-strong")}>{done[k] ? <Check className="size-4" /> : i + 1}</span>{l}{done[k] ? <span className="sr-only">, done</span> : null}</>;
           const cls = cn("flex min-h-12 shrink-0 items-center gap-3 rounded-full px-3 pr-5 font-semibold", step === k ? "bg-mist text-racing" : "text-ink/80");
           return <li key={k}>{op ? <Link href={next(k)} aria-current={step === k ? "step" : undefined} className={cls}>{inner}</Link> : <span className={cls} aria-current={step === k ? "step" : undefined}>{inner}</span>}</li>;

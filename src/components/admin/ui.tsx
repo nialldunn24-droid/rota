@@ -5,7 +5,7 @@ export function PageHead({ kicker, title, actions }: { kicker?: React.ReactNode;
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>{kicker ? <span className="kicker">{kicker}</span> : null}<h1 className="mt-0.5 text-[30px] font-extrabold leading-tight text-racing lg:text-[36px]">{title}</h1></div>
-      {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
+      {actions ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2.5">{actions}</div> : null}
     </div>
   );
 }

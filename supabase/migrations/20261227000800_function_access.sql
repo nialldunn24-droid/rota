@@ -20,4 +20,12 @@ $$;
 
 revoke execute on all functions in schema public from public;
 grant execute on function public.my_commissions() to authenticated;
+-- Helpers used by indexes and column defaults run with the caller's rights, so signed-in users need them.
+grant execute on function public.e164_uk(text) to authenticated;
+do $$ begin
+  -- pgcrypto is in "extensions" on Supabase and in "public" on a plain Postgres.
+  if to_regprocedure('public.gen_random_bytes(integer)') is not null then
+    grant execute on function public.gen_random_bytes(integer) to authenticated;
+  end if;
+end $$;
 grant execute on all functions in schema public to service_role;

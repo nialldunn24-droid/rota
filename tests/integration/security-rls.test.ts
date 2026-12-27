@@ -147,6 +147,14 @@ describe("database function access", () => {
       where n.nspname = 'public' and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute') order by 1`);
     expect(rows.map((r) => r.name).filter((n) => !PUBLIC.includes(n))).toEqual([]);
   });
+  it("signed-in users can run every helper that a table's indexes, checks, defaults and policies rely on", async () => {
+    const rows = await sql<{ fn: string }>(`select distinct p.oid::regprocedure::text as fn from pg_depend d join pg_proc p on p.oid = d.refobjid and d.refclassid = 'pg_proc'::regclass
+      where p.pronamespace = 'public'::regnamespace and d.classid in ('pg_class'::regclass, 'pg_constraint'::regclass, 'pg_attrdef'::regclass, 'pg_policy'::regclass)
+        and not has_function_privilege('authenticated', p.oid, 'execute')`);
+    expect(rows).toEqual([]);
+    const { error } = await userDb(a.customerId).from("profiles").update({ phone: "07700 900888" }).eq("id", a.customerId);
+    expect(error).toBeNull();
+  });
   it("money and matching internals are refused to signed-in customers", async () => {
     const db = userDb(a.customerId);
     const internal = ["record_payment", "record_refund", "confirm_partner", "send_offers", "start_subscription", "sweep_bookings", "deactivate_mandate", "active_mandate", "commission_for", "recalculate_route", "enqueue_task"];

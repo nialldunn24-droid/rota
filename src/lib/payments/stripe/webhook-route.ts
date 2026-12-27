@@ -1,7 +1,6 @@
 import "server-only";
 import { NextResponse } from "next/server";
-import type Stripe from "stripe";
-import { stripe } from "./client";
+import Stripe from "stripe";
 import { processStripeEvent } from "./process";
 import { handleOnce, type WebhookProvider } from "@/lib/services/webhook-events";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -16,7 +15,7 @@ export async function handleStripeWebhook(req: Request, secret: string | undefin
   const raw = await req.text();
   let ev: Stripe.Event;
   try {
-    ev = stripe().webhooks.constructEvent(raw, req.headers.get("stripe-signature") ?? "", secret);
+    ev = Stripe.webhooks.constructEvent(raw, req.headers.get("stripe-signature") ?? "", secret);
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }

@@ -42,7 +42,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
       {sp.paid ? <Notice tone="success" title="Payment received.">We&apos;ll confirm your booking by email in a moment.</Notice> : null}
       {sp.cancelled ? <Notice tone="info">Payment cancelled. Nothing was booked or charged.</Notice> : null}
 
-      {!prop ? <EmptyState title="Add a bin cleaning plan first">One-off services are for Rota members. <Link href="/book" className="underline">Check availability</Link>.</EmptyState> : (
+      {!prop ? <EmptyState title="Add a bin cleaning plan first">One-off services are for ROTA members. <Link href="/book" className="underline">Check availability</Link>.</EmptyState> : (
         <div className="grid gap-6 md:grid-cols-2">
           {(products ?? []).map((p) => {
             const q = quoteBy.get(p.id);

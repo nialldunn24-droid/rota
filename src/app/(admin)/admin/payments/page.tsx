@@ -94,9 +94,9 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
             ) : null}
           </Panel>
           <Panel title={`Money flow, ${f.label.split(" ")[0]}`}>
-            <div className="flex h-10 overflow-hidden rounded-[10px] text-sm font-semibold" role="img" aria-label={`Operators ${formatPence(f.totals.operatorEarnings)}, Rota ${formatPence(f.totals.commission)}`}>
+            <div className="flex h-10 overflow-hidden rounded-[10px] text-sm font-semibold" role="img" aria-label={`Operators ${formatPence(f.totals.operatorEarnings)}, ROTA ${formatPence(f.totals.commission)}`}>
               <div className="flex items-center bg-racing px-3 text-white" style={{ width: `${opsShare}%` }}>Partners {formatPence(f.totals.operatorEarnings, { compact: true })}</div>
-              <div className="flex flex-1 items-center justify-end bg-zest px-3 text-racing">Rota {formatPence(f.totals.commission, { compact: true })}</div>
+              <div className="flex flex-1 items-center justify-end bg-zest px-3 text-racing">ROTA {formatPence(f.totals.commission, { compact: true })}</div>
             </div>
             <p className="mt-2 text-xs text-muted">Before Stripe and GoCardless fees, which are charged by the providers and not shown here.</p>
           </Panel>
