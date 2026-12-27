@@ -1,7 +1,7 @@
 {
-  "name": "Rota Operator",
-  "short_name": "Rota Ops",
-  "description": "Routes, jobs and earnings for Rota operators.",
+  "name": "ROTA Partner",
+  "short_name": "ROTA Partner",
+  "description": "Requests, jobs and earnings for ROTA partners.",
   "id": "/operator",
   "start_url": "/operator",
   "scope": "/operator",

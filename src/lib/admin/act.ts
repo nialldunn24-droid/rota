@@ -8,8 +8,8 @@ import { assertRole, ForbiddenError, type Role } from "@/lib/auth/session";
 export function friendlyDbError(message: string): string {
   const m = message.replace(/^(ERROR:\s*)/, "");
   if (/forbidden/.test(m)) return "You don't have permission to do that.";
-  if (/vetting_incomplete/.test(m)) return "Verify insurance, identity and right to work before approving.";
-  if (/coverage_not_confirmed/.test(m)) return "An approved operator must confirm coverage of this area before it can open.";
+  if (/vetting_incomplete/.test(m)) return m.includes("still needs") ? m.replace(/^.*?still needs/, "This service still needs").replace(/_/g, " ").split("\n")[0]! : "Verify identity and right to work before approving.";
+  if (/coverage_not_confirmed/.test(m)) return "An approved partner must confirm coverage of this area before it can open.";
   if (/duplicate key/.test(m)) return "That already exists.";
   if (/violates check constraint/.test(m)) return "That value isn't allowed.";
   return m.split("\n")[0]!.replace(/^[a-z_]+: /, (s) => (s.includes(" ") ? s : "")).slice(0, 200);

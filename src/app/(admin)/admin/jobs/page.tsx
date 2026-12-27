@@ -21,7 +21,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
   const from = sp.from && isISODate(sp.from) ? sp.from : status === "failed" ? addDays(today, -14) : today;
   const to = sp.to && isISODate(sp.to) ? sp.to : status === "failed" ? today : addDays(from, 6);
   const db = await createClient();
-  let q = db.from("jobs").select("id,service_date,status,job_type,bin_count,gross_value_pence,completed_at,completion_method,failure_reason,customer_id,operator_id,service_order_id, properties(address_line1,postcode), operator_profiles(display_name), service_products(name), job_proof_photos(storage_path)")
+  let q = db.from("jobs").select("id,service_date,status,job_type,bin_count,gross_value_pence,completed_at,completion_method,failure_reason,customer_id,operator_id,request_id,service_order_id, properties(address_line1,postcode), operator_profiles(display_name), service_products(name), job_proof_photos(storage_path)")
     .gte("service_date", from).lte("service_date", to).order("service_date").order("created_at").limit(300);
   if (status !== "all") q = q.eq("status", status as "scheduled");
   const jobs = await must(q);
@@ -32,7 +32,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
   const backTo = qs({});
   return (
     <>
-      <PageHead title="Jobs" kicker={`${formatDay(from)} to ${formatDay(to)} · ${jobs.length} jobs`} actions={
+      <PageHead title="Visits" kicker={`${formatDay(from)} to ${formatDay(to)} · ${jobs.length} visits`} actions={
         <form action="/admin/jobs" className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="status" value={status} />
           <input type="date" name="from" defaultValue={from} aria-label="From" className={inputCls} />
@@ -42,7 +42,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
       <Tabs items={STATUSES.map((s) => ({ href: qs({ status: s }), label: s === "all" ? "All" : s.replace("_", " "), active: s === status }))} />
       <Flash ok={sp.ok} error={sp.error} />
       <Panel>
-        <Table head={["Date", "Address", "Service", "Customer", "Operator", "Value", "Status", "Proof", ""]} empty="No jobs match.">
+        <Table head={["Date", "Address", "Service", "Customer", "Partner", "Value", "Status", "Proof", ""]} empty="No jobs match.">
           {jobs.map((j) => {
             const p = j.properties as unknown as { address_line1: string; postcode: string } | null;
             const photo = photos.get((j.job_proof_photos as { storage_path: string }[])[0]?.storage_path ?? "");
@@ -50,7 +50,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
               <tr key={j.id}>
                 <td className={`${td} whitespace-nowrap`}>{formatDay(j.service_date)}</td>
                 <td className={td}>{p?.address_line1}<br /><span className="text-xs text-muted">{p?.postcode}</span></td>
-                <td className={td}>{j.job_type === "one_off" ? (j.service_products as unknown as { name: string } | null)?.name : `${j.bin_count} bin${j.bin_count === 1 ? "" : "s"}`}</td>
+                <td className={td}>{j.job_type === "one_off" || j.request_id ? (j.service_products as unknown as { name: string } | null)?.name : `${j.bin_count} bin${j.bin_count === 1 ? "" : "s"}`}</td>
                 <td className={td}><Link className="hover:underline" href={`/admin/customers/${j.customer_id}`}>{nameBy.get(j.customer_id) ?? "–"}</Link></td>
                 <td className={td}>{(j.operator_profiles as unknown as { display_name: string } | null)?.display_name ?? <span className="text-error">None</span>}</td>
                 <td className={td}>{formatPence(Number(j.gross_value_pence))}</td>
@@ -68,7 +68,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
                       </form>
                     </details>
                   ) : null}
-                  {j.job_type === "one_off" && j.status === "scheduled" && j.service_order_id ? (
+                  {j.request_id ? <Link className="mt-1 inline-block text-sm font-semibold underline" href={`/admin/bookings/${j.request_id}`}>Booking</Link> : j.job_type === "one_off" && j.status === "scheduled" && j.service_order_id ? (
                     <form action={adminCancelOrder} className="mt-1"><input type="hidden" name="order" value={j.service_order_id} /><input type="hidden" name="back" value={backTo} /><button className="text-sm font-semibold text-error underline">Cancel one-off</button></form>
                   ) : null}
                 </td>

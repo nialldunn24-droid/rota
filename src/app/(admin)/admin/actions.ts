@@ -76,7 +76,7 @@ export async function createRouteTemplate(f: FormData) {
 
 // Routes and jobs --------------------------------------------------------------
 export async function reassignRoute(f: FormData) {
-  await adminAct({ back: back(f, "/admin/routes"), ok: "Route reassigned. The operator has been told." }, async () => {
+  await adminAct({ back: back(f, "/admin/routes"), ok: "Route reassigned. The partner has been told." }, async () => {
     if (!str(f, "reason")) return "Give a reason.";
     const db = await createClient();
     return err((await db.rpc("reassign_route", { p_route: str(f, "route"), p_operator: str(f, "operator"), p_reason: str(f, "reason") })).error);
@@ -180,19 +180,11 @@ export async function adminCancelOrder(f: FormData) {
   });
 }
 
-// Operators --------------------------------------------------------------------
-export async function setOperatorCheck(f: FormData) {
-  const id = str(f, "operator");
-  await adminAct({ back: `/admin/operators/${id}`, ok: "Check updated.", revalidate: ["/admin/operators"] }, async () => {
-    const db = await createClient();
-    return err((await db.rpc("admin_set_operator_check", { p_operator: id, p_check: str(f, "check"), p_verified: str(f, "verified") === "true" })).error);
-  });
-}
-
+// Partners ---------------------------------------------------------------------
 export async function setOperatorStatus(f: FormData) {
   const id = str(f, "operator");
   const status = str(f, "status") as Enums<"operator_status">;
-  await adminAct({ back: `/admin/operators/${id}`, ok: `Operator ${status}.`, revalidate: ["/admin/operators"] }, async () => {
+  await adminAct({ back: `/admin/operators/${id}`, ok: `Partner ${status}.`, revalidate: ["/admin/operators"] }, async () => {
     if (!["approved", "suspended", "offboarded"].includes(status)) return "Unknown status.";
     const db = await createClient();
     return err((await db.rpc("admin_set_operator_status", { p_operator: id, p_status: status, p_reason: str(f, "reason") || undefined })).error);

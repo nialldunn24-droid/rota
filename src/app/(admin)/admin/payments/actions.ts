@@ -89,3 +89,17 @@ export async function requestRefund(f: FormData) {
     return null;
   });
 }
+
+/** Asks GoCardless to collect a failed payment again. Its status here changes only when the webhook says so. */
+export async function retryFailedPayment(f: FormData) {
+  await adminAct({ role: [...FINANCE], back: "/admin/payments", ok: "Retry requested. The status changes when GoCardless confirms it.", revalidate: ["/admin/payments"] }, async () => {
+    const actor = await assertRole([...FINANCE]), id = str(f, "payment");
+    if (!UUID.test(id)) return "That payment could not be found.";
+    const p = await must((await createClient()).from("payment_transactions").select("id,provider,provider_payment_id,status").eq("id", id).maybeSingle());
+    if (!p || p.provider !== "gocardless" || p.status !== "failed") return "Only a failed Direct Debit can be retried.";
+    if (!isConfigured("gocardless")) return "GoCardless is not configured.";
+    await liveGoCardlessApi.retryPayment(p.provider_payment_id);
+    await must(createAdminClient().from("audit_logs").insert({ actor_id: actor.id, action: "finance.payment_retried", entity_type: "payment", entity_id: p.id }));
+    return null;
+  });
+}

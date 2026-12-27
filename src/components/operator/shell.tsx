@@ -2,29 +2,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { CalendarCheck, Map, PoundSterling, User, WifiOff, Check, AlertTriangle, RefreshCw } from "lucide-react";
+import { Briefcase, CalendarCheck, Inbox, PoundSterling, User, WifiOff, Check, AlertTriangle, RefreshCw } from "lucide-react";
 import { formatPence } from "@/lib/domain/money";
 import { listQueue, onQueueChange, syncQueue, type QueueItem } from "@/lib/operator/queue";
 import { cn } from "@/lib/utils";
 
 const TABS = [
   { href: "/operator", label: "Today", icon: CalendarCheck },
-  { href: "/operator/routes", label: "Route", icon: Map },
+  { href: "/operator/requests", label: "Requests", icon: Inbox },
+  { href: "/operator/jobs", label: "Jobs", icon: Briefcase },
   { href: "/operator/earnings", label: "Earnings", icon: PoundSterling },
   { href: "/operator/profile", label: "Me", icon: User },
 ];
 
-export function OpTabs() {
+export function OpTabs({ requests = 0 }: { requests?: number }) {
   const path = usePathname();
-  const active = (href: string) => (href === "/operator" ? path === href : path.startsWith(href) || (href === "/operator/routes" && path.startsWith("/operator/jobs")));
+  const active = (href: string) => (href === "/operator" ? path === href : path.startsWith(href) || (href === "/operator/jobs" && path.startsWith("/operator/routes")) || (href === "/operator/profile" && /^\/operator\/(services|coverage|documents|help|business)/.test(path)));
   return (
-    <nav aria-label="Operator" className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-moss bg-op-bg pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Partner" className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-moss bg-op-bg pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto flex max-w-xl">
         {TABS.map(({ href, label, icon: Icon }) => (
           <li key={href} className="flex-1">
             <Link href={href} aria-current={active(href) ? "page" : undefined}
               className={cn("flex min-h-[72px] flex-col items-center justify-center gap-1 text-sm font-bold", active(href) ? "bg-zest text-racing-dark" : "text-[#C9D8CF]")}>
-              <Icon className="size-6" aria-hidden />{label}
+              <span className="relative"><Icon className="size-6" aria-hidden />{href === "/operator/requests" && requests ? <span className="absolute -right-3.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-white px-1 text-xs font-bold text-racing-dark"><span className="sr-only">New: </span>{requests}</span> : null}</span>{label}
             </Link>
           </li>
         ))}

@@ -18,7 +18,7 @@ export function ContactForm() {
       <Field id="topic" label="What's it about?">
         <Select name="topic" defaultValue="other">
           <option value="booking">Booking</option><option value="my_cleans">My cleans</option><option value="payments">Payments</option>
-          <option value="operator">Working with Rota</option><option value="other">Something else</option>
+          <option value="operator">Becoming a partner</option><option value="other">Something else</option>
         </Select>
       </Field>
       <Field id="message" label="Message" error={e.message}><Textarea name="message" required /></Field>

@@ -55,7 +55,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <form action={saveSettings} className="grid gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className={label}>Platform commission (%)<input name="commission_percent" inputMode="decimal" required defaultValue={s.commission_bps / 100} className={inputCls} />
-                <span className="text-xs font-normal text-muted">Applies to jobs created from now on. Operators get the rest.</span></label>
+                <span className="text-xs font-normal text-muted">The default. Service and partner rates override it. Applies to bookings accepted from now on.</span></label>
               <label className={label}>Route capacity buffer (%)<input name="capacity_buffer_percent" inputMode="decimal" required defaultValue={s.capacity_buffer_bps / 100} className={inputCls} /></label>
               {NUMBERS.map(([k, l, hint]) => (
                 <label key={k} className={label}>{l}<input name={k} type="number" min={0} required defaultValue={(s as unknown as Record<string, number>)[k]} className={inputCls} /><span className="text-xs font-normal text-muted">{hint}</span></label>

@@ -287,7 +287,10 @@ begin
   from ds cross join lateral (
     select count(distinct ps.operator_id) as partners, count(distinct ps.product_id) as services from public.partner_services ps join live on live.user_id = ps.operator_id
     where ps.status = 'approved' and ps.active and exists (select 1 from public.partner_areas a where a.operator_id = ps.operator_id
-      and (split_part(a.code, ' ', 1) = ds.d or a.code = substring(ds.d from '^[A-Z]+')))) cov;
+      and (split_part(a.code, ' ', 1) = ds.d or a.code = substring(ds.d from '^[A-Z]+')))
+      -- Partners who work by radius count where they reach an address we know in the district.
+      or ps.status = 'approved' and ps.active and exists (select 1 from public.properties p where split_part(p.postcode, ' ', 1) = ds.d and p.deleted_at is null
+        and public.partner_covers(ps.operator_id, p.postcode, p.lat, p.lng))) cov;
 end $$;
 
 grant execute on function public.admin_save_category(uuid, jsonb), public.admin_save_product(uuid, jsonb), public.admin_set_product_active(uuid, boolean),

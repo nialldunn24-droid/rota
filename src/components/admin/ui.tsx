@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function PageHead({ kicker, title, actions }: { kicker?: React.ReactNode; title: string; actions?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <div>{kicker ? <span className="kicker">{kicker}</span> : null}<h1 className="mt-0.5 text-[36px] font-extrabold text-racing">{title}</h1></div>
+      <div>{kicker ? <span className="kicker">{kicker}</span> : null}<h1 className="mt-0.5 text-[30px] font-extrabold leading-tight text-racing lg:text-[36px]">{title}</h1></div>
       {actions ? <div className="flex flex-wrap items-center gap-2.5">{actions}</div> : null}
     </div>
   );
@@ -64,3 +64,9 @@ export const btnPrimary = "inline-flex min-h-11 items-center justify-center roun
 export const btnSecondary = "inline-flex min-h-11 items-center justify-center rounded-full border border-racing bg-white px-5 text-sm font-semibold text-racing hover:bg-mist disabled:opacity-50";
 export const btnDanger = "inline-flex min-h-11 items-center justify-center rounded-full border border-error bg-white px-5 text-sm font-semibold text-error hover:bg-[#FBEAE9]";
 export const btnLink = "font-semibold text-racing underline-offset-4 hover:underline";
+
+export const lab = "flex flex-col gap-1 text-sm font-semibold";
+export const areaCls = `${inputCls} min-h-24 py-2`;
+export function Tick({ name, label, checked }: { name: string; label: string; checked?: boolean }) {
+  return <label className="flex min-h-11 items-center gap-2.5 text-[15px]"><input type="checkbox" name={name} defaultChecked={checked} className="size-5 accent-[#0E3B2E]" />{label}</label>;
+}

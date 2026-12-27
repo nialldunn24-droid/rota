@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flash, PageHead, Panel, Table, btnPrimary, inputCls, td } from "@/components/admin/ui";
-import { StatusChip } from "@/components/ui/chip";
+import { StageChip, StatusChip } from "@/components/ui/chip";
 import { requireRole } from "@/lib/auth/session";
 import { formatDay, formatShortDate } from "@/lib/domain/dates";
 import { formatPence } from "@/lib/domain/money";
+import { bookingStage } from "@/lib/domain/services";
 import { createClient } from "@/lib/supabase/server";
 import { must } from "@/lib/supabase/must";
 import { addCustomerNote } from "../../actions";
@@ -21,9 +22,11 @@ export default async function CustomerPage({ params, searchParams }: { params: P
   const db = await createClient();
   const { data: profile } = await db.from("profiles").select("*").eq("id", id).maybeSingle();
   if (!profile) notFound();
-  const [subs, jobs, payments, orders, notes, consent, messages, prefs, support] = await Promise.all([
-    must(db.from("subscriptions").select("id,status,bin_count,monthly_price_pence,billing_day_of_month,activated_at,cancelled_at,cancel_reason, properties(address_line1,town,postcode, property_access_instructions(instructions,gate_code,hazards))").eq("customer_id", id).order("created_at")),
-    must(db.from("jobs").select("id,service_date,status,job_type,bin_count,failure_reason, operator_profiles(display_name)").eq("customer_id", id).order("service_date", { ascending: false }).limit(12)),
+  const [requests, tickets, subs, jobs, payments, orders, notes, consent, messages, prefs, support] = await Promise.all([
+    must(db.from("booking_requests").select("id,reference,status,kind,requested_date,price_pence,partner_snapshot, service_products(name), service_orders(status), subscriptions(status)").eq("customer_id", id).order("created_at", { ascending: false }).limit(50)),
+    must(db.from("support_tickets").select("id,reference,kind,status").eq("opened_by", id).order("created_at", { ascending: false }).limit(20)),
+    must(db.from("subscriptions").select("id,request_id,status,bin_count,monthly_price_pence,visit_price_pence,billing_day_of_month,activated_at,cancelled_at,cancel_reason, service_products(name), properties(address_line1,town,postcode, property_access_instructions(instructions,gate_code,hazards))").eq("customer_id", id).order("created_at")),
+    must(db.from("jobs").select("id,service_date,status,job_type,bin_count,failure_reason, service_products(name), operator_profiles(display_name)").eq("customer_id", id).order("service_date", { ascending: false }).limit(12)),
     must(db.from("payment_transactions").select("id,provider,amount_pence,status,charge_date,created_at,description,failure_reason").eq("customer_id", id).order("created_at", { ascending: false }).limit(12)),
     must(db.from("service_orders").select("id,status,price_pence,scheduled_date,approval_text,approved_at, service_products(name)").eq("customer_id", id).order("created_at", { ascending: false })),
     must(db.from("customer_notes").select("id,body,created_at, profiles!customer_notes_author_id_fkey(full_name)").eq("customer_id", id).order("created_at", { ascending: false })),
@@ -64,13 +67,17 @@ export default async function CustomerPage({ params, searchParams }: { params: P
           <ul className="mt-3 space-y-2 text-sm">{notes.map((n) => <li key={n.id} className="rounded-[10px] bg-sand/60 p-2.5"><p>{n.body}</p><p className="mt-1 text-xs text-muted">{(n.profiles as unknown as { full_name: string } | null)?.full_name} · {when(n.created_at)}</p></li>)}</ul>
         </Panel>
       </div>
+      <div className="grid items-start gap-5 xl:grid-cols-[2fr_1fr]">
+        <Panel title="Bookings"><Table head={["Reference", "Service", "Date", "Price", "Partner", "Status"]} empty="No bookings.">{requests.map((r) => { const one = (v: unknown) => (Array.isArray(v) ? v[0] : v) as { status: string } | null; return <tr key={r.id}><td className={td}><Link className="font-semibold text-racing hover:underline" href={`/admin/bookings/${r.id}`}>{r.reference}</Link></td><td className={td}>{(r.service_products as unknown as { name: string }).name}</td><td className={td}>{formatDay(r.requested_date)}</td><td className={td}>{formatPence(Number(r.price_pence))}</td><td className={td}>{(r.partner_snapshot as { business_name?: string } | null)?.business_name ?? "–"}</td><td className={td}><StageChip stage={bookingStage({ status: r.status, order: one(r.service_orders)?.status, plan: one(r.subscriptions)?.status })} /></td></tr>; })}</Table></Panel>
+        <Panel title="Cases">{tickets.length ? tickets.map((t) => <Link key={t.id} href={`/admin/tickets/${t.id}`} className="flex min-h-11 items-center justify-between font-semibold text-racing underline">{t.reference} <StatusChip status={t.status} /></Link>) : <p className="text-muted">None.</p>}</Panel>
+      </div>
       <Panel title="Subscriptions">
-        <Table head={["Address", "Bins", "Price", "Status", "Access notes"]} empty="No subscriptions.">
+        <Table head={["Service", "Address", "Price", "Status", "Access notes"]} empty="No subscriptions.">
           {subs.map((s) => {
             const p = s.properties as unknown as { address_line1: string; town: string; postcode: string; property_access_instructions: { instructions: string | null; gate_code: string | null; hazards: string | null } | null } | null;
             return (
               <tr key={s.id}>
-                <td className={td}>{p?.address_line1}, {p?.town} {p?.postcode}</td><td className={td}>{s.bin_count}</td><td className={td}>{formatPence(Number(s.monthly_price_pence))}</td>
+                <td className={td}>{(s.service_products as unknown as { name: string }).name}{s.request_id ? "" : `, ${s.bin_count} bins`}</td><td className={td}>{p?.address_line1}, {p?.town} {p?.postcode}</td><td className={td}>{s.request_id ? `${formatPence(Number(s.visit_price_pence))} a visit` : `${formatPence(Number(s.monthly_price_pence))} a month`}</td>
                 <td className={td}><StatusChip status={s.status} />{s.cancel_reason ? <span className="block text-xs text-muted">{s.cancel_reason}</span> : null}</td>
                 <td className={`${td} text-xs`}>{p?.property_access_instructions?.instructions ?? "–"}{p?.property_access_instructions?.gate_code ? " · gate code on file" : ""}{p?.property_access_instructions?.hazards ? ` · ⚠ ${p.property_access_instructions.hazards}` : ""}</td>
               </tr>
@@ -79,9 +86,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         </Table>
       </Panel>
       <div className="grid gap-5 xl:grid-cols-2">
-        <Panel title="Recent jobs" actions={<Link className="text-sm font-semibold text-racing underline" href="/admin/jobs">All jobs</Link>}>
-          <Table head={["Date", "Service", "Operator", "Status"]} empty="No jobs.">
-            {jobs.map((j) => <tr key={j.id}><td className={td}>{formatDay(j.service_date)}</td><td className={td}>{j.job_type === "one_off" ? "One-off" : `${j.bin_count} bins`}</td><td className={td}>{(j.operator_profiles as unknown as { display_name: string } | null)?.display_name ?? "–"}</td><td className={td}><StatusChip status={j.status} />{j.failure_reason ? <span className="block text-xs text-error">{j.failure_reason}</span> : null}</td></tr>)}
+        <Panel title="Recent visits" actions={<Link className="text-sm font-semibold text-racing underline" href="/admin/jobs">All visits</Link>}>
+          <Table head={["Date", "Service", "Partner", "Status"]} empty="No jobs.">
+            {jobs.map((j) => <tr key={j.id}><td className={td}>{formatDay(j.service_date)}</td><td className={td}>{(j.service_products as unknown as { name: string }).name}</td><td className={td}>{(j.operator_profiles as unknown as { display_name: string } | null)?.display_name ?? "–"}</td><td className={td}><StatusChip status={j.status} />{j.failure_reason ? <span className="block text-xs text-error">{j.failure_reason}</span> : null}</td></tr>)}
           </Table>
         </Panel>
         <Panel title="Payments">

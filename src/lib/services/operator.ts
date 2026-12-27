@@ -12,27 +12,27 @@ import { must } from "@/lib/supabase/must";
 export type Stop = {
   jobId: string; position: number; status: string; jobType: string; binCount: number; earnPence: number;
   address: string; postcode: string; town: string; lat: number | null; lng: number | null;
-  instructions: string | null; hazards: string | null; gateCode: string | null; completedAt: string | null; productName: string | null;
+  instructions: string | null; hazards: string | null; gateCode: string | null; completedAt: string | null; productName: string | null; requestId: string | null; requiresPhoto: boolean;
 };
 export type RouteDay = { routeId: string; name: string; date: string; status: string; stops: Stop[]; estimatedMinutes: number | null };
 
 type JobRow = {
-  id: string; status: string; job_type: string; bin_count: number; gross_value_pence: number; commission_bps: number; completed_at: string | null;
+  id: string; status: string; job_type: string; request_id: string | null; bin_count: number; gross_value_pence: number; commission_bps: number; completed_at: string | null;
   properties: { id: string; address_line1: string; postcode: string; town: string; lat: number | null; lng: number | null; property_access_instructions: { instructions: string | null; hazards: string | null; gate_code: string | null } | null } | null;
-  service_products: { name: string } | null;
+  service_products: { name: string; requires_photo: boolean } | null;
 };
 
-const JOB_SELECT = "id,status,job_type,bin_count,gross_value_pence,commission_bps,completed_at, service_products(name), properties(id,address_line1,postcode,town,lat,lng, property_access_instructions(instructions,hazards,gate_code))";
+const JOB_SELECT = "id,status,job_type,request_id,bin_count,gross_value_pence,commission_bps,completed_at, service_products(name,requires_photo), properties(id,address_line1,postcode,town,lat,lng, property_access_instructions(instructions,hazards,gate_code))";
 
 function toStop(j: JobRow, position: number): Stop {
   const p = j.properties;
   const a = p?.property_access_instructions;
   return {
-    jobId: j.id, position, status: j.status, jobType: j.job_type, binCount: j.bin_count,
+    jobId: j.id, position, status: j.status, jobType: j.job_type, binCount: j.request_id ? 0 : j.bin_count,
     earnPence: splitCommission(Number(j.gross_value_pence), j.commission_bps).operator,
     address: p?.address_line1 ?? "", postcode: p?.postcode ?? "", town: p?.town ?? "", lat: p?.lat ?? null, lng: p?.lng ?? null,
     instructions: a?.instructions ?? null, hazards: a?.hazards ?? null, gateCode: a?.gate_code ?? null,
-    completedAt: j.completed_at, productName: j.job_type === "one_off" ? j.service_products?.name ?? null : null,
+    completedAt: j.completed_at, productName: j.job_type === "one_off" || j.request_id ? j.service_products?.name ?? null : null, requestId: j.request_id, requiresPhoto: j.service_products?.requires_photo ?? true,
   };
 }
 
@@ -79,13 +79,13 @@ export async function getEarnings(operatorId: string) {
   const today = ukToday();
   const { start } = weekBounds(today);
   const [earnings, payouts, account, settings] = await Promise.all([
-    must(db.from("operator_earnings").select("operator_share_pence,platform_share_pence,gross_pence,commission_bps,status,created_at, jobs(service_date,bin_count,job_type)")
+    must(db.from("operator_earnings").select("operator_share_pence,platform_share_pence,gross_pence,commission_bps,status,created_at, jobs(service_date,bin_count,job_type,request_id,service_products(name))")
       .eq("operator_id", operatorId).gte("created_at", addDays(start, -60)).order("created_at", { ascending: false })),
     must(db.from("operator_payouts").select("amount_pence,status,arrival_date,bank_last4,created_at").eq("operator_id", operatorId).order("created_at", { ascending: false }).limit(5)),
     must(db.from("operator_payout_accounts").select("payouts_enabled,details_submitted,bank_last4,requirements_due").eq("operator_id", operatorId).maybeSingle()),
     must(db.from("platform_settings").select("commission_bps").single()),
   ]);
-  type E = { operator_share_pence: number; gross_pence: number; commission_bps: number; status: string; jobs: { service_date: string; bin_count: number; job_type: string } | null };
+  type E = { operator_share_pence: number; gross_pence: number; commission_bps: number; status: string; jobs: { service_date: string; bin_count: number; job_type: string; request_id: string | null; service_products: { name: string } | null } | null };
   const rows = earnings as unknown as E[];
   const live = rows.filter((e) => e.status !== "reversed");
   const sum = (xs: E[]) => xs.reduce((s, e) => s + Number(e.operator_share_pence), 0);
@@ -94,7 +94,7 @@ export async function getEarnings(operatorId: string) {
     week: sum(inWeek), today: sum(live.filter((e) => e.jobs?.service_date === today)), jobsThisWeek: inWeek.length,
     pending: sum(live.filter((e) => e.status === "pending" || e.status === "available")),
     paid: sum(inWeek.filter((e) => e.status === "transferred" || e.status === "transferring")),
-    example: rows.find((e) => e.jobs?.job_type === "subscription_clean") ?? null,
+    example: rows.find((e) => e.jobs?.job_type === "subscription_clean" && !e.jobs.request_id) ?? null, transactions: rows.slice(0, 50),
     commissionBps: settings.commission_bps, payouts, account, weekStart: start,
   };
 }

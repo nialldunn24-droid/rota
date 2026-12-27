@@ -10,7 +10,7 @@ import { getFinanceSummary, isMonth } from "@/lib/services/finance";
 import { createClient } from "@/lib/supabase/server";
 import { must } from "@/lib/supabase/must";
 import { cn } from "@/lib/utils";
-import { requestRefund, runWeeklyPayouts } from "./actions";
+import { requestRefund, retryFailedPayment, runWeeklyPayouts } from "./actions";
 
 export const metadata = { title: "Finance" };
 export const dynamic = "force-dynamic";
@@ -28,7 +28,8 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
   const thisMonth = ukToday().slice(0, 7);
   const month = isMonth(sp.month) ? sp.month : thisMonth;
   const db = await createClient();
-  const [f, settings] = await Promise.all([getFinanceSummary(db, month), must(db.from("platform_settings").select("commission_bps").single())]);
+  const [f, failedDd, settings] = await Promise.all([getFinanceSummary(db, month),
+    must(db.from("payment_transactions").select("id,amount_pence,created_at,description,failure_reason,customer_id, customer_profiles(profiles(full_name))").eq("provider", "gocardless").eq("status", "failed").order("created_at", { ascending: false }).limit(20)), must(db.from("platform_settings").select("commission_bps").single())]);
   const pct = settings.commission_bps / 100;
   const stripeReady = isConfigured("stripeConnect");
   const flowTotal = f.totals.operatorEarnings + f.totals.commission;
@@ -53,8 +54,8 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Kpi label="Customer payments" value={formatPence(f.totals.payments, { compact: true })} note={`${f.totals.paymentCount} collected`} />
-        <Kpi label={`Platform commission ${pct}%`} value={formatPence(f.totals.commission, { compact: true })} note="On completed jobs" />
-        <Kpi label={`Operator earnings ${100 - pct}%`} value={formatPence(f.totals.operatorEarnings, { compact: true })} note="On completed jobs" />
+        <Kpi label={"ROTA commission"} value={formatPence(f.totals.commission, { compact: true })} note="On completed jobs" />
+        <Kpi label={"Partner earnings"} value={formatPence(f.totals.operatorEarnings, { compact: true })} note="On completed jobs" />
         <Kpi label="Refunds" value={formatPence(f.totals.refunds, { compact: true })} tone={f.totals.refunds ? "warn" : "muted"} />
         <Kpi label="Failed Direct Debits" value={formatPence(f.totals.failedDd, { compact: true })} note={f.totals.failedDdCount ? `${f.totals.failedDdCount} payment${f.totals.failedDdCount === 1 ? "" : "s"}` : "None"} tone={f.totals.failedDdCount ? "bad" : "good"} />
       </div>
@@ -62,7 +63,7 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
       <div className="grid gap-5 xl:grid-cols-[1.6fr_1fr]">
         <Panel title="Operator payouts">
           <p className="-mt-2 mb-3 text-sm text-muted">Transfers settle weekly for jobs completed by Sunday. Pending is everything not yet transferred, from any month.</p>
-          <Table head={["Operator", "Earned", "Paid", "Pending", "Account"]} empty="No operator earnings this month.">
+          <Table head={["Partner", "Earned", "Paid", "Pending", "Account"]} empty="No partner earnings this month.">
             {f.operators.map((o) => (
               <tr key={o.id}>
                 <td className={td}><Link href={`/admin/operators/${o.id}`} className="font-semibold text-racing hover:underline">{o.name}</Link></td>
@@ -94,13 +95,19 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
           </Panel>
           <Panel title={`Money flow, ${f.label.split(" ")[0]}`}>
             <div className="flex h-10 overflow-hidden rounded-[10px] text-sm font-semibold" role="img" aria-label={`Operators ${formatPence(f.totals.operatorEarnings)}, Rota ${formatPence(f.totals.commission)}`}>
-              <div className="flex items-center bg-racing px-3 text-white" style={{ width: `${opsShare}%` }}>Operators {formatPence(f.totals.operatorEarnings, { compact: true })}</div>
+              <div className="flex items-center bg-racing px-3 text-white" style={{ width: `${opsShare}%` }}>Partners {formatPence(f.totals.operatorEarnings, { compact: true })}</div>
               <div className="flex flex-1 items-center justify-end bg-zest px-3 text-racing">Rota {formatPence(f.totals.commission, { compact: true })}</div>
             </div>
             <p className="mt-2 text-xs text-muted">Before Stripe and GoCardless fees, which are charged by the providers and not shown here.</p>
           </Panel>
         </div>
       </div>
+
+      {failedDd.length ? (
+        <Panel title="Failed Direct Debits"><Table head={["Customer", "For", "Amount", "Reason", ""]}>
+          {failedDd.map((p) => <tr key={p.id}><td className={td}><Link className={btnLink} href={`/admin/customers/${p.customer_id}`}>{(p.customer_profiles as unknown as { profiles: { full_name: string } | null } | null)?.profiles?.full_name}</Link></td><td className={td}>{p.description ?? "Payment"}, {shortDate(p.created_at)}</td><td className={td}>{formatPence(Number(p.amount_pence))}</td><td className={td}>{p.failure_reason?.replace(/_/g, " ") ?? "–"}</td><td className={td}><form action={retryFailedPayment}><input type="hidden" name="payment" value={p.id} /><button className={btnLink}>Retry</button></form></td></tr>)}
+        </Table></Panel>
+      ) : null}
 
       <Panel title="Recent transfers and refunds">
         <Table head={["Reference", "Type", "Amount", "Date", "Status"]} empty="No transfers or refunds this month.">
@@ -120,8 +127,8 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
         <div id="payouts" className="scroll-mt-6">
         <Panel title="Run weekly payouts" className="h-full">
           <p className="text-sm text-muted">
-            Pays every connected operator their available earnings for jobs completed up to Sunday {lastSundayOnOrBefore(ukToday())},
-            once the customer payment behind each job has been confirmed. Each operator gets one Stripe transfer; running it twice
+            Pays every connected partner their available earnings for jobs completed up to Sunday {lastSundayOnOrBefore(ukToday())},
+            once the customer payment behind each job has been confirmed. Each partner gets one Stripe transfer; running it twice
             cannot pay anyone twice.
           </p>
           {stripeReady ? (
@@ -137,7 +144,7 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
         </div>
 
         <Panel title="Refund a payment">
-          <p className="-mt-2 mb-3 text-sm text-muted">The refund is sent to Stripe or GoCardless. It is booked, and the operator&apos;s share reversed, when the provider confirms it.</p>
+          <p className="-mt-2 mb-3 text-sm text-muted">The refund is sent to Stripe or GoCardless. It is booked, and the partner&apos;s share reversed, when the provider confirms it.</p>
           {f.refundable.length ? (
             <form action={requestRefund} className="grid gap-3 text-sm">
               <input type="hidden" name="month" value={month} />

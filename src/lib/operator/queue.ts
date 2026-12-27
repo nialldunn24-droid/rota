@@ -18,7 +18,7 @@ export type QueueItem = {
   attempts: number;
   lastTriedAt?: number;
   error?: { code: string; message: string; permanent: boolean };
-  method?: "photo" | "qr";
+  method?: "photo" | "qr" | "partner_confirmed";
   photo?: Blob;
   contentType?: string;
   photoPath?: string;

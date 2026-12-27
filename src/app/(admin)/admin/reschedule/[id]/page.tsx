@@ -85,7 +85,7 @@ export default async function BatchPage({ params, searchParams }: { params: Prom
             </tr>
           ))}
         </Table>
-        {held.length ? <p className="mt-3 text-sm text-muted">Conflicts are held back: reassign the route&apos;s operator, raise capacity on <Link className="underline" href="/admin/coverage">Coverage</Link>, or move those jobs one by one from <Link className="underline" href="/admin/jobs">Jobs</Link>.</p> : null}
+        {held.length ? <p className="mt-3 text-sm text-muted">Conflicts are held back: reassign the round&apos;s partner, raise capacity on <Link className="underline" href="/admin/coverage">Coverage</Link>, or move those jobs one by one from <Link className="underline" href="/admin/jobs">Jobs</Link>.</p> : null}
       </Panel>
 
       {b.status === "previewed" ? (
@@ -96,9 +96,9 @@ export default async function BatchPage({ params, searchParams }: { params: Prom
               <textarea name="customer_message" defaultValue={defaultCust} maxLength={300} rows={3} className={`${inputCls} py-2`} /></label>
             <p className="mt-3 kicker">Customer SMS · {customers} recipients</p>
             <p className="mt-1 rounded-[12px] bg-mist p-3 text-sm">{sample ? preview(custTpl, { message: defaultCust }, firstName(nameBy.get(sample.jobs?.customer_id ?? "") ?? "")) : "No recipients."}</p>
-            <label className="mt-4 flex flex-col gap-1 text-sm font-semibold">Operator note (optional)
+            <label className="mt-4 flex flex-col gap-1 text-sm font-semibold">Partner note (optional)
               <input name="operator_message" defaultValue={defaultOp} maxLength={200} className={inputCls} /></label>
-            <p className="mt-3 kicker">Operator notice · {operatorsAffected} recipients</p>
+            <p className="mt-3 kicker">Partner notice · {operatorsAffected} recipients</p>
             <p className="mt-1 rounded-[12px] bg-mist p-3 text-sm">{preview(opTpl, { count: included.length, message: defaultOp }, "")}</p>
             <p className="mt-2 text-xs text-muted">Previews use the first customer&apos;s name. Messages respect each customer&apos;s channel preferences.</p>
           </Panel>

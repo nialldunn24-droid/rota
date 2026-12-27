@@ -12,7 +12,7 @@ import { createClient } from "@/lib/supabase/server";
  */
 const uuid = z.string().uuid();
 const completeBody = z.object({
-  method: z.enum(["photo", "qr"]),
+  method: z.enum(["photo", "qr", "partner_confirmed"]),
   submissionId: uuid,
   photoPath: z.string().max(300).optional(),
   qrTokens: z.array(z.string().regex(/^[0-9a-f]{32}$/)).max(20).optional(),
@@ -31,8 +31,9 @@ function fromDb(message: string) {
   if (/job not found/.test(message)) return fail(404, "not_found", "This job isn't assigned to you any more.");
   if (/qr_mismatch/.test(message)) return fail(422, "qr_mismatch", "Those stickers don't match this address. Scan again or take a photo.");
   if (/already_completed/.test(message)) return fail(409, "already_completed", "This job was already completed.");
-  if (/not due yet/.test(message)) return fail(422, "not_due", "This job isn't due until its route day.");
+  if (/not due yet/.test(message)) return fail(422, "not_due", "This job isn't due yet.");
   if (/proof photo not uploaded/.test(message)) return fail(409, "photo_missing", "The photo didn't arrive. It will be uploaded again.", true);
+  if (/photo_required/.test(message)) return fail(422, "photo_required", "This job needs a photo of the finished work.");
   if (/operator not approved/.test(message)) return fail(403, "not_approved", "Your account isn't approved for jobs yet.");
   if (/cannot be (completed|started) from|cannot fail from/.test(message)) return fail(409, "wrong_state", "This job has been changed by the office. Pull down to refresh.");
   return fail(500, "server_error", "Something went wrong. We'll keep trying.", true);

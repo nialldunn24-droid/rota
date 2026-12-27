@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const LEGAL_SLUGS = ["terms", "privacy", "cookies", "direct-debit-guarantee"] as const;
+export const LEGAL_SLUGS = ["terms", "privacy", "cookies", "direct-debit-guarantee", "partner-terms"] as const;
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 
 export type Block = { type: "h2"; text: string } | { type: "p"; text: string } | { type: "ul"; items: string[] };
