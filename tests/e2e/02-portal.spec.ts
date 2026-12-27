@@ -8,7 +8,8 @@ test.describe("customer portal", () => {
     await login(page, SARAH, "/account/subscription");
     await page.goto("/account/subscription");
     const before = await one<{ n: string }>(`select count(*)::text as n from jobs j join profiles p on p.id = j.customer_id where p.email = $1 and j.status = 'skipped'`, [SARAH]);
-    await page.getByRole("button", { name: "Skip this clean" }).first().click();
+    // Close to a service day the first clean is past its 48-hour cut-off, so take the first one still open.
+    await page.getByRole("button", { name: "Skip this clean", disabled: false }).first().click();
     await page.getByRole("button", { name: "Yes, skip this clean" }).click();
     await expect(page.getByRole("button", { name: "Done" })).toBeVisible();
     const after = await one<{ n: string }>(`select count(*)::text as n from jobs j join profiles p on p.id = j.customer_id where p.email = $1 and j.status = 'skipped'`, [SARAH]);

@@ -28,6 +28,9 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
   const today = ukToday();
   const next = nextBillingDate(sub.billing_day_of_month, today);
   const s = home.settings;
+  // Offer the skip on the first clean that is still open; if none is, the next one says why.
+  const now = new Date(), skippable = (j: (typeof detail.upcoming)[number]) => canSkip({ jobStatus: j.status, jobType: j.job_type, serviceDate: j.service_date, now, cutoffHours: s.skip_cutoff_hours, maxSkipsPerYear: s.max_skips_per_year, skipsUsedLast12Months: detail.skipsUsed });
+  const skipAt = Math.max(0, detail.upcoming.findIndex((j) => skippable(j).allowed));
   return (
     <div className="flex max-w-[1040px] flex-col gap-8">
       <div className="flex flex-wrap items-center gap-3"><h1 className="text-[36px] font-extrabold text-racing">Wheelie bin cleaning</h1><StatusChip status={sub.status} /></div>
@@ -50,11 +53,11 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
           {detail.upcoming.length ? (
             <ul className="divide-y divide-line">
               {detail.upcoming.map((j, i) => {
-                const verdict = canSkip({ jobStatus: j.status, jobType: j.job_type, serviceDate: j.service_date, now: new Date(), cutoffHours: s.skip_cutoff_hours, maxSkipsPerYear: s.max_skips_per_year, skipsUsedLast12Months: detail.skipsUsed });
+                const verdict = skippable(j);
                 return (
                   <li key={j.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div><p className="font-semibold">{formatDay(j.service_date)}</p><p className="text-sm text-muted">{j.bin_count} {j.bin_count === 1 ? "bin" : "bins"}{j.operator_id && home.cleaners.get(j.operator_id) ? ` · with ${home.cleaners.get(j.operator_id)}` : ""}</p></div>
-                    {i === 0 && j.job_type === "subscription_clean" ? <SkipButton jobId={j.id} dateLabel={formatDay(j.service_date)} disabledReason={verdict.allowed ? undefined : verdict.message} /> : null}
+                    {i === skipAt && j.job_type === "subscription_clean" ? <SkipButton jobId={j.id} dateLabel={formatDay(j.service_date)} disabledReason={verdict.allowed ? undefined : verdict.message} /> : null}
                   </li>
                 );
               })}

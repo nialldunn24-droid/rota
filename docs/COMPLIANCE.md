@@ -76,7 +76,7 @@ These statements appear on the website or in messages. Each must be true in prac
 
 | Claim | Where | Check |
 |---|---|---|
-| "We use biodegradable cleaning products and collect our waste water rather than leaving it in the street." | FAQ | Operators must have the equipment, and follow the waste-water rules in section 5. |
+| "We use biodegradable cleaning products and collect our waste water rather than leaving it in the street." | FAQ | Operators must have the equipment, and follow the waste-water rules in section 6. |
 | "No contract and no cancellation fee." | FAQ | Must match the terms. |
 | "We text you the evening before." | FAQ | Day-before reminders are queued by the daily job. Anyone who replied STOP or turned off texts gets no SMS, so check the wording is still true for them. |
 | "We tell you at least 10 working days before any change to the amount or date." | FAQ, Guarantee | Needs the manual price-change process in section 3. |
@@ -85,7 +85,25 @@ These statements appear on the website or in messages. Each must be true in prac
 
 Prices, skip limits, the service interval and cutoffs shown on the site come from the database, so they always match what the system enforces.
 
-## 5. Operators: waste, water and working arrangements
+## 5. Marketplace responsibilities
+
+**What the software does**
+
+- Shows the business that accepted a booking, its legal form and company number, and the checks staff marked as verified.
+- Requires different documents for different services. When a document that a service needs expires, new requests for it stop.
+- Records the price and wording each customer approved, and the version of the partner terms each partner accepted.
+- Holds a partner's pay for a disputed visit while its case is open.
+
+**Action**
+
+- [ ] **Checks are only as good as the person doing them.** The software stores a document and a decision. It doesn't confirm anything with an insurer, Companies House, the DBS or the Home Office. Write down how staff check each type.
+- [ ] **Principal or agent.** Confirm ROTA's legal role with a solicitor and an accountant. It decides who the customer's contract is with, who accounts for VAT, and what receipts must say.
+- [ ] **Holding customer money.** Get advice on whether collecting payments for partners falls under the Payment Services Regulations 2017, and whether the current Stripe Connect set-up covers it.
+- [ ] **Partner terms** (`content/legal/partner-terms.md`, `reviewed: false`) need a solicitor. Platforms that rank or restrict business users also have duties to explain how they do it.
+- [ ] **Regulated trades.** Gas, electrical and similar work isn't in the launch list. Before adding it, set up a qualification requirement and take advice.
+- [ ] **Work in people's homes.** Decide which services need a DBS check, and confirm which level you may lawfully ask for.
+
+## 6. Operators: waste, water and working arrangements
 
 **What the software does**
 
@@ -106,14 +124,14 @@ Prices, skip limits, the service interval and cutoffs shown on the site come fro
   
   Get guidance from the Environment Agency (England) or Natural Resources Wales, and from the local water company.
 - [ ] **Employment status.** The operator agreement treats operators as self-employed contractors who are paid per completed job. Employment status is decided by the reality of the working relationship (control, substitution, mutuality of obligation), not by the label. Take advice before setting route assignments, rules or penalties that look like employment.
-- [ ] **Insurance.** Make public liability cover (and employer's liability, where operators take on staff) a condition of activation, and check expiry dates. The software stores each document's expiry date and shows it on the operator's admin page, but it does not alert you or deactivate anyone when a document expires.
+- [ ] **Insurance.** Make public liability cover (and employer's liability, where operators take on staff) a condition of activation, and check expiry dates. New requests that need an expired document stop by themselves, but nobody is alerted, and jobs already booked and bin rounds carry on. Check expiry dates regularly.
 - [ ] **Right to work.** Check it as part of onboarding (activation already requires verified identity and insurance) and keep the evidence. If operators really are self-employed, this is good practice rather than a legal duty, but it protects the business.
 - [ ] **Operator payouts and tax.** Operators are paid through Stripe Connect Express, and are responsible for their own tax. Decide whether HMRC's digital platform reporting rules apply to Rota, and register if they do.
 
-## 6. Cookies
+## 7. Cookies
 
 Only strictly necessary cookies are set: the Supabase session cookies and short-lived booking-funnel state. There is therefore no consent banner. **If analytics or marketing tags are ever added, a consent mechanism must come first.** The cookie notice in `content/legal/cookies.md` is marked `reviewed: false`.
 
-## 7. Accessibility
+## 8. Accessibility
 
-Pages use semantic HTML, labelled form controls, visible focus states and brand colours with AA contrast. No formal WCAG audit has been done. **Action:** run one before launch.
+Pages use semantic HTML, labelled form controls, visible focus states and brand colours with AA contrast. An automated axe scan (WCAG 2.1 A and AA) has been run on the main pages at phone width. Automated tools find only some problems, and no formal WCAG audit has been done. **Action:** run one before launch.

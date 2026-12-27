@@ -33,7 +33,7 @@ export function Kpi({ label, value, note, tone = "muted" }: { label: string; val
 export function Table({ head, children, empty, className }: { head: React.ReactNode[]; children: React.ReactNode; empty?: string; className?: string }) {
   const hasRows = Array.isArray(children) ? children.flat().filter(Boolean).length > 0 : Boolean(children);
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    <div className={cn("relative overflow-x-auto", className)} tabIndex={0} role="region" aria-label={`Table: ${head[0]}`}>
       <table className="w-full min-w-[640px] text-left text-sm">
         <thead><tr className="border-b border-line">{head.map((h, i) => <th key={i} scope="col" className="py-2.5 pr-3 text-xs font-semibold uppercase tracking-[.06em] text-muted">{h}</th>)}</tr></thead>
         <tbody className="divide-y divide-line">{hasRows ? children : <tr><td colSpan={head.length} className="py-8 text-center text-muted">{empty ?? "Nothing here yet."}</td></tr>}</tbody>

@@ -1,14 +1,17 @@
-# Rota
+# ROTA
 
-Rota is a UK marketplace for exterior home services. The first service is recurring wheelie bin cleaning every 28 days, paid monthly by Direct Debit. Customers also approve one-off services such as gutter clearing in one tap. Local operators do the work from a mobile app and are paid weekly, keeping 75% of each job.
+ROTA is a UK marketplace for household services. A customer enters a postcode, sees only what approved local partners cover there, and books one-off or regular jobs under one account. Independent businesses ("partners") accept and do the work, and ROTA takes the payment and keeps a commission. The first area is the North East of England.
+
+The code says "operator" where the screens say "partner". The audit behind the marketplace, and what is and isn't built, are in [docs/MARKETPLACE.md](docs/MARKETPLACE.md).
 
 The app has four surfaces:
 
 | Surface | Paths | Who uses it |
 |---|---|---|
-| Marketing site and booking funnel | `/`, `/how-it-works`, `/pricing`, `/services`, `/areas`, `/faq`, `/contact`, `/book/*` | The public |
+| Marketing site and booking | `/`, `/services`, `/services/[slug]/book`, `/how-it-works`, `/pricing`, `/areas`, `/faq`, `/contact`, `/partners`, and `/book/*` for bin rounds | The public |
 | Customer portal | `/account/*` | Customers |
-| Operator app (installable PWA) | `/operator/*` | Operators |
+| Partner application | `/partners/apply` | Businesses applying |
+| Partner app (installable PWA) | `/operator/*` | Partners |
 | Operations console | `/admin/*` | Admin and finance staff |
 
 ## Stack
@@ -26,9 +29,18 @@ The app has four surfaces:
 
 ## How the important parts work
 
+**Marketplace**
+- Categories, services, questions, frequencies, prices, commission and partner requirements are rows an admin edits at `/admin/services`.
+- `services_for_postcode()` decides what a postcode can book: an approved, unpaused partner, with the documents that service needs in date, whose sector, district, area or radius covers it.
+- A booking request goes to partners by the service's own rule: first to accept, one at a time, or assigned by staff. `respond_to_offer()` locks the request, so only one can win.
+- Price and commission are fixed on the booking when it is accepted. Later changes affect new bookings only.
+- Partners see the postcode district and town first. The address appears on a confirmed job, from 14 days before the visit until 7 days after.
+
 **Money**
 - Amounts are integer pence everywhere.
-- Prices come from `pricing_rules`, resolved per postcode sector by `price_table()`. Nothing is hard-coded in the UI.
+- Bin round prices come from `pricing_rules` through `price_table()`. Every other price comes from `quote_service()`. Nothing is hard-coded in the UI.
+- Commission comes from `commission_for()`: the partner and service rate, then the partner rate, then the service rate, then the default. Only admins can change rates.
+- Regular marketplace visits are charged one at a time by Direct Debit after completion. Bin rounds are charged monthly.
 - Every movement is written to a double-entry ledger, `ledger_entries`. A deferred trigger refuses any posting that does not balance.
 - Payments, earnings, transfers and refunds are append-only and guarded by triggers.
 - Each job creates at most one operator earning (unique index).
@@ -119,13 +131,14 @@ cp tmp/local-stack.env .env.local
 npm run dev
 ```
 
-Seeded sign-ins are passwordless. Request a link at `/login` and open it from the newest file in `tmp/mail`.
+Sign in with a link from the newest file in `tmp/mail`, or with the local-only password `rota-local-demo`.
 
 | Email | Role |
 |---|---|
 | `ops@rota.test` | Admin |
-| `dan@rota.test` and `priya@rota.test` | Operators |
-| `sarah@rota.test` and `arjun@rota.test` | Customers |
+| `dan@rota.test`, `priya@rota.test`, `sean@rota.test` and `lucy@rota.test` | Approved partners |
+| `mo@rota.test` | Partner waiting for approval |
+| `sarah@rota.test`, `arjun@rota.test`, `margaret@rota.test` and `tom@rota.test` | Customers |
 
 If you change the schema, regenerate the TypeScript types:
 
@@ -141,7 +154,7 @@ DATABASE_URL=postgres://postgres@localhost:54322/rota_dev node scripts/gen-types
 | `npm run lint` | ESLint (Next.js core-web-vitals and TypeScript rules) | – |
 | `npm run test:unit` | Pure logic: money split, pricing, schedule and skips, consent, PDF, reconciliation, webhook signatures, cron guard | – |
 | `npm run test:db` | Integration and security tests against a fresh `rota_test` database, through PostgREST with real JWTs. Covers RLS isolation, payments and refunds, payouts, completion, rescheduling, campaigns and consent | Postgres on :54322 and `postgrest` on `PATH` |
-| `npm run test:e2e` | 12 Playwright tests over the 8 key journeys (list below) | Local stack and `npm run build` |
+| `npm run test:e2e` | 17 Playwright tests over the journeys below | Local stack and `npm run build` |
 
 The end-to-end journeys:
 1. Booking funnel.
@@ -152,6 +165,13 @@ The end-to-end journeys:
 6. Operator photo completion, offline completion with sync, and cross-operator isolation.
 7. Admin access control and bulk bank-holiday reschedule with undo.
 8. Finance reconciliation and CSV export.
+9. Marketplace: a new customer books three services under one account.
+10. Marketplace: a partner applies, is approved, accepts and completes a job.
+11. Marketplace: a request goes to every suitable partner and one wins, with the right earnings.
+12. Marketplace: an admin changes a commission, answers a case and sees revenue.
+13. Marketplace: regular visits repeat without duplicates, are paid once, and can be skipped or cancelled.
+
+No payment provider is contacted in these tests. Stripe is stood in for by a correctly signed webhook, and GoCardless by its database effect.
 
 Run the end-to-end tests against the local stack. With `AUTH_BIN` set, the database is reset to the seed before the run:
 
@@ -173,6 +193,8 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Compliance notes and open legal qu
 
 - **GoCardless hosted pages.** The design shows bank details entered inside Rota. The app instead redirects to GoCardless's hosted Billing Request flow, so Rota never handles account numbers. A subscription activates only on the verified `billing_requests.fulfilled` webhook.
 - **13 cleans, 12 payments.** A 28-day cadence gives 13 cleans a year, while Direct Debit collects 12 equal monthly payments. The monthly price is set to cover 13 cleans, and the portal says so. Skipped cleans are not refunded separately. Confirm this wording with legal review (see COMPLIANCE).
+- **Quotes after a description.** Every service has a price before booking. Partners can't yet send a custom quote for an unusual job.
+- **Cancellation charges.** Cancelling before the cut-off is free. After it the customer has to contact ROTA, and no fee is ever taken automatically.
 - **Updating payment details.** Customers cannot change their bank account in the portal. A new mandate means contacting support, and staff cancel and re-create the subscription. A self-serve flow would need a second GoCardless Billing Request.
 - **GoCardless refunds** must be enabled on the GoCardless account. Until then the API returns an error and the Finance page shows it. Stripe refunds work as soon as Stripe is configured.
 - **Maps.** The admin route view draws stops as an SVG plot from real coordinates. No map tiles are loaded, which avoids a further third-party data processor and API key.

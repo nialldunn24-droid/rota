@@ -31,10 +31,20 @@ The migrations, in order:
 | `20261221001000_staff_views.sql` | Staff-only view of service areas |
 | `20261221001100_daily_maintenance.sql` | The daily job |
 | `20261221001200_sms_keywords.sql` | Inbound SMS STOP and START |
+| `20261227000100_marketplace_enums.sql` | New enum values. Must be committed before the next file, so keep it separate |
+| `20261227000200_catalogue.sql` | Categories, service settings, questions, frequencies, commission rules and regions |
+| `20261227000300_partners.sql` | Partner details, coverage, availability, services, checks and postcode matching |
+| `20261227000400_bookings.sql` | Quotes, booking requests, offers, acceptance and the private `booking-photos` bucket |
+| `20261227000500_lifecycle.sql` | Payment, regular visits, pauses, moves, cancellation, messages, reviews and cases |
+| `20261227000600_catalogue_data.sql` | Launch categories, services, questions, requirements, regions and messages |
+| `20261227000700_marketplace_admin.sql` | Marketplace admin functions and reports |
+| `20261227000800_function_access.sql` | Stops signed-in and signed-out users calling internal functions. **Security fix: don't skip it** |
+
+If this project already has the first twelve migrations, take a backup and try the new ones on a branch or staging copy first. They extend existing tables and keep existing subscriptions, jobs and payments.
 
 3. Do **not** run `supabase/seed.sql` in production. It creates test users and data. Never run `tests/db/supabase-shim.sql` against Supabase either: it only exists to imitate Supabase on plain Postgres.
 4. Configure Auth:
-   - Turn on the email provider with magic links.
+   - Turn on the email provider with magic links, passwords and email confirmation. Set a minimum password length of 10.
    - Set the Site URL to `https://<your-domain>` and add `https://<your-domain>/auth/callback` to the redirect URLs.
    - Configure custom SMTP, so sign-in emails come from your domain.
 5. Create the first admin. Sign up once through `/login`, then run this in the SQL editor:
@@ -44,7 +54,7 @@ insert into public.user_roles (user_id, role) select id, 'admin' from auth.users
 ```
 
    Roles are only ever granted this way, or by another admin. The app never reads roles from user metadata.
-6. Set up the launch areas and routes in **Admin, Coverage**. Activating an area requires a confirmed, vetted operator.
+6. Set up the launch areas and routes in **Admin, Coverage**. Activating an area requires a confirmed partner. This is only for bin rounds: other services open by themselves wherever an approved partner covers the postcode. Edit services, prices and commission in **Admin, Services**.
 
 ## 2. Vercel
 
@@ -62,7 +72,7 @@ insert into public.user_roles (user_id, role) select id, 'admin' from auth.users
 | `/api/cron/payouts` | 09:23 on Fridays | Weekly Stripe Connect transfers |
 
    Set `CRON_SECRET` to a random string of at least 16 characters, for example from `openssl rand -hex 32`. Vercel sends it as a bearer token. Without it, every cron call is refused.
-4. `vercel.json` runs `/api/cron/tasks` once a day because Vercel Hobby allows only daily crons. Messages, Direct Debit changes and one-off charges therefore wait up to a day. Before launch, either move to Vercel Pro and set the schedule back to `*/5 * * * *`, or call `/api/cron/tasks` every 5 minutes from another scheduler with the same bearer token.
+4. `vercel.json` runs `/api/cron/tasks` once a day because Vercel Hobby allows only daily crons. Messages, Direct Debit changes, charges, and passing an unanswered request to the next partner therefore wait up to a day. Before launch, either move to Vercel Pro and set the schedule back to `*/5 * * * *`, or call `/api/cron/tasks` every 5 minutes from another scheduler with the same bearer token.
 
 ## 3. GoCardless (Direct Debit)
 
@@ -94,7 +104,7 @@ insert into public.user_roles (user_id, role) select id, 'admin' from auth.users
    - `payout.paid`
    - `payout.failed`
    - `payout.canceled`
-5. Operators onboard from **Operator app, Profile, Set up payouts** (`/operator/profile`).
+5. Partners onboard from **Partner app, Me, Set up payouts** (`/operator/profile`).
 
 ## 5. Twilio (SMS and WhatsApp)
 
@@ -121,5 +131,6 @@ insert into public.user_roles (user_id, role) select id, 'admin' from auth.users
 
 ## Rollback
 
-- Each migration only adds objects. A failed deploy can be rolled back in Vercel without touching the database.
+- The marketplace migrations also change existing functions and constraints. An older build has not been tested against the new database, so restore the backup if you need to go back past them.
+- The original migrations only add objects. A failed deploy can be rolled back in Vercel without touching the database.
 - Never edit an applied migration. Add a new one instead.

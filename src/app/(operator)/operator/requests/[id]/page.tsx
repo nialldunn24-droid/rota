@@ -4,7 +4,7 @@ import { OpBar } from "@/components/operator/bar";
 import { JobRow, opCard, Panel } from "@/components/operator/cards";
 import { OfferButtons, PartnerReportForm } from "@/components/operator/partner-forms";
 import { MessageForm } from "@/components/portal/booking-controls";
-import { StatusChip } from "@/components/ui/chip";
+import { PartnerStageChip } from "@/components/ui/chip";
 import { requireRole } from "@/lib/auth/session";
 import { addDays, formatDay, formatShortDate, formatTime, ukToday } from "@/lib/domain/dates";
 import { formatPence } from "@/lib/domain/money";
@@ -30,7 +30,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   const per = r.kind === "recurring" ? " a visit" : "";
   return (
     <>
-      <OpBar back={{ href: "/operator/requests", label: "Requests" }} title={r.service} right={<StatusChip status={r.stage} />} />
+      <OpBar back={{ href: "/operator/requests", label: "Requests" }} title={r.service} right={<PartnerStageChip stage={r.stage} />} />
       <div className="flex flex-col gap-3 p-4">
         {STAGE_TEXT[r.stage] ? <p className={`${opCard} text-lg`}>{STAGE_TEXT[r.stage]}</p> : <p className="text-[17px]">Answer by {formatDay(r.expires_at.slice(0, 10))}, {formatTime(r.expires_at)}. After that it goes to someone else.</p>}
         <dl className={`${opCard} text-lg`}>

@@ -50,7 +50,7 @@ export default async function PaymentsPage() {
       <section>
         <h2 className="mb-4 text-2xl font-extrabold text-racing">History</h2>
         {payments?.length ? (
-          <div className="overflow-x-auto rounded-[16px] border border-line bg-white">
+          <div tabIndex={0} role="region" aria-label="Payment history" className="relative overflow-x-auto rounded-[16px] border border-line bg-white">
             <table className="w-full min-w-[560px] text-left">
               <thead className="text-sm text-muted"><tr className="border-b border-line"><th className="px-5 py-3 font-semibold">Date</th><th className="px-5 py-3 font-semibold">Description</th><th className="px-5 py-3 font-semibold">Amount</th><th className="px-5 py-3 font-semibold">Status</th><th className="px-5 py-3"><span className="sr-only">Receipt</span></th></tr></thead>
               <tbody className="divide-y divide-line">

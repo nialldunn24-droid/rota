@@ -40,10 +40,10 @@ export default async function AdminBooking({ params, searchParams }: { params: P
       <PageHead kicker={<Link className="underline" href="/admin/bookings">Bookings</Link>} title={`${service.name}, ${b.reference}`} actions={<StageChip stage={stage} />} />
       <Flash ok={sp.ok} error={sp.error} />
       <div className="grid items-start gap-5 xl:grid-cols-3">
-        <Panel title="Booking"><dl className="space-y-1.5 text-[15px]">
+        <Panel title="Booking"><div className="space-y-1.5 break-words text-[15px]">
           <div><b>{formatDay(b.requested_date)}</b>, {b.kind === "recurring" ? every(plan?.service_interval_days ?? b.interval_days ?? 0).toLowerCase() : "one-off"}</div>
           <div><Link className="font-semibold underline" href={`/admin/customers/${customer.id}`}>{customer.full_name}</Link>, {customer.email}{customer.phone ? `, ${customer.phone}` : ""}</div><div>{home.address_line1}, {home.town} {home.postcode}</div>
-          {(b.answers as unknown as StoredAnswer[]).map((a) => <div key={a.key}><span className="text-muted">{a.label}:</span> {a.display}</div>)}</dl></Panel>
+          {(b.answers as unknown as StoredAnswer[]).map((a) => <div key={a.key}><span className="text-muted">{a.label}:</span> {a.display}</div>)}</div></Panel>
         <Panel title="Money"><dl className="divide-y divide-line text-[15px]"><div className="flex justify-between py-2"><dt>Customer pays{b.kind === "recurring" ? " a visit" : ""}</dt><dd>{formatPence(price)}</dd></div>{split ? <><div className="flex justify-between py-2"><dt>ROTA, {b.commission_bps! / 100}%</dt><dd>{formatPence(split.platform)}</dd></div><div className="flex justify-between py-2"><dt>Partner earns</dt><dd>{formatPence(split.operator)}</dd></div></> : <div className="py-2 text-muted">Commission is fixed when a partner accepts.</div>}</dl>
           {payments.map((p) => <p key={p.id} className="mt-2 flex items-center justify-between gap-2 text-sm"><span>{formatPence(Number(p.amount_pence))}, {when(p.created_at)}</span><StatusChip status={p.status} /></p>)}
           <Link className="mt-3 inline-block text-sm font-semibold underline" href="/admin/payments">Refunds are under Finance</Link></Panel>

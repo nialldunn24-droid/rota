@@ -42,3 +42,7 @@ export function StatusChip({ status, className }: { status: string; className?: 
 
 const STAGE_TONE: Record<Stage, ChipTone> = { finding: "skipped", action: "in_progress", confirmed: "completed", active: "completed", paused: "skipped", past_due: "failed", completed: "completed", cancelled: "cancelled", unfilled: "cancelled" };
 export function StageChip({ stage }: { stage: Stage }) { return <Chip tone={STAGE_TONE[stage]}>{STAGE_LABEL[stage]}</Chip>; }
+
+/** A request as its partner sees it. "Confirmed" here means the booking, so it must not reuse the payment labels. */
+const PARTNER_STAGE = { new: ["New", "in_progress"], awaiting_customer: ["Waiting for customer", "skipped"], confirmed: ["Confirmed", "completed"], completed: ["Completed", "completed"], cancelled: ["Cancelled", "cancelled"], closed: ["Closed", "cancelled"] } as const satisfies Record<string, readonly [string, ChipTone]>;
+export function PartnerStageChip({ stage }: { stage: keyof typeof PARTNER_STAGE }) { const [label, tone] = PARTNER_STAGE[stage]; return <Chip tone={tone}>{label}</Chip>; }

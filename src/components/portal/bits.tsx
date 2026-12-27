@@ -22,7 +22,7 @@ export function CleanCard({ c, cleaner }: { c: CleanRow; cleaner?: string }) {
     <article className="overflow-hidden rounded-[16px] border border-line bg-white">
       <div className="relative aspect-[4/3] bg-sand">
         {c.photo ? <Image src={c.photo} alt={`${c.service ?? "Your bins"} after the visit on ${formatDay(c.service_date)}`} fill unoptimized className="object-cover" sizes="(min-width: 1024px) 280px, 50vw" />
-          : <div className="grid h-full place-items-center text-[15px] font-semibold text-muted">{c.status === "completed" ? c.service ? "No photo" : "Scanned, no photo" : c.status === "skipped" ? "Skipped" : "Not done"}</div>}
+          : <div className="grid h-full place-items-center text-[15px] font-semibold text-ink">{c.status === "completed" ? c.service ? "No photo" : "Scanned, no photo" : c.status === "skipped" ? "Skipped" : "Not done"}</div>}
       </div>
       <div className="flex items-start justify-between gap-2 p-4">
         <div>

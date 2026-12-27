@@ -20,14 +20,14 @@ export async function processStripeEvent(db: Db, ev: Stripe.Event): Promise<stri
       const orderId = s.metadata?.service_order_id;
       if (!orderId) return "ignored";
       if (s.payment_status !== "paid") return "awaiting_payment";
-      const order = await must(db.from("service_orders").select("id,customer_id").eq("id", orderId).single());
+      const order = await must(db.from("service_orders").select("id,customer_id, service_products(name)").eq("id", orderId).single());
       if (typeof s.customer === "string") {
         await must(db.from("customer_profiles").update({ stripe_customer_id: s.customer }).eq("user_id", order.customer_id).is("stripe_customer_id", null));
       }
       await must(db.rpc("record_payment", {
         p_provider: "stripe", p_provider_id: String(s.payment_intent), p_status: "confirmed", p_amount: s.amount_total ?? 0,
         p_customer: order.customer_id, p_subscription: null, p_order: order.id,
-        p_charge_date: new Date(ev.created * 1000).toISOString().slice(0, 10), p_failure_reason: null, p_description: "One-off service",
+        p_charge_date: new Date(ev.created * 1000).toISOString().slice(0, 10), p_failure_reason: null, p_description: (order.service_products as unknown as { name: string } | null)?.name ?? "One-off service",
       }));
       return "one_off_paid";
     }
