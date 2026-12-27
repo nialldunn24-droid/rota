@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
 import { getCatalogue } from "@/lib/services/catalogue";
 
-export const revalidate = 3600;
+// Built on request: a build must not depend on the database being reachable or already migrated.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env().NEXT_PUBLIC_APP_URL;
