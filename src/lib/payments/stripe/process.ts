@@ -34,7 +34,9 @@ export async function processStripeEvent(db: Db, ev: Stripe.Event): Promise<stri
     case "checkout.session.async_payment_failed":
     case "checkout.session.expired": {
       const orderId = ev.data.object.metadata?.service_order_id;
-      if (orderId) await must(db.from("service_orders").update({ status: "cancelled", cancelled_at: new Date().toISOString() }).eq("id", orderId).eq("status", "awaiting_payment"));
+      if (orderId) await must(db.from("service_orders").update({ status: "cancelled", cancelled_at: new Date().toISOString() }).eq("id", orderId).eq("status", "awaiting_payment")
+        // A marketplace booking holds its slot until pay_by; the customer can reopen checkout until then.
+        .is("request_id", null));
       return "checkout_not_completed";
     }
     case "charge.refunded": {

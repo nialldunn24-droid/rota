@@ -103,6 +103,54 @@ insert into public.waitlist_entries (email, postcode, sector, district) select
 insert into public.waitlist_entries (email, postcode, sector, district) select
   'demand' || g || '@example.com', 'DH5 0AB', 'DH5 0', 'DH5' from generate_series(1, 52) g on conflict do nothing;
 
+-- Marketplace partners ---------------------------------------------------------
+-- All seeded accounts share the local-only password "rota-local-demo".
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'auth' and table_name = 'users' and column_name = 'encrypted_password') then
+    execute $q$update auth.users set encrypted_password = crypt('rota-local-demo', gen_salt('bf')) where email like '%@rota.test'$q$;
+  end if;
+end $$;
+insert into public.partner_checks (operator_id, requirement_key, status, verified_at, expires_on)
+select o.user_id, k.key, 'verified', now(), case when k.expires then current_date + 300 end
+from public.operator_profiles o cross join public.verification_requirements k
+where o.status = 'approved' and k.key in ('identity', 'right_to_work', 'public_liability', 'waste_carrier')
+on conflict do nothing;
+insert into public.partner_checks (operator_id, requirement_key, status, verified_at) values
+  ('00000000-0000-4000-a000-000000000012', 'dbs_basic', 'verified', now()),
+  ('00000000-0000-4000-a000-000000000015', 'public_liability', 'pending', null),
+  ('00000000-0000-4000-a000-000000000015', 'identity', 'pending', null),
+  ('00000000-0000-4000-a000-000000000015', 'right_to_work', 'pending', null)
+on conflict do nothing;
+update public.operator_profiles o set business_name = v.name, legal_form = v.form, company_number = v.num, contact_name = v.contact, contact_email = v.email,
+  contact_phone = '07700 900200', address_line1 = v.line1, town = 'Durham', description = v.descr, years_experience = v.yrs, home_lat = 54.7782, home_lng = -1.5686,
+  working_days = '{1,2,3,4,5,6}', submitted_at = now(), terms_version = 'seed', terms_accepted_at = now()
+from (values
+  ('00000000-0000-4000-a000-000000000011'::uuid, 'Whitfield Exterior Cleaning', 'sole_trader', null, 'Dan Whitfield', 'dan@rota.test', '4 Claypath', 'Exterior cleaning around Durham: bins, gutters, windows and driveways.', 9),
+  ('00000000-0000-4000-a000-000000000012', 'Bright House Cleaning', 'limited_company', '12345678', 'Priya Nair', 'priya@rota.test', '8 Elvet Bridge', 'A small team cleaning homes across Durham and Newcastle.', 6),
+  ('00000000-0000-4000-a000-000000000013', 'Callaghan Gardens', 'sole_trader', null, 'Sean Callaghan', 'sean@rota.test', '2 Front Street', 'Lawns, hedges and borders, all year round.', 14),
+  ('00000000-0000-4000-a000-000000000014', 'Barnes Home and Garden', 'sole_trader', null, 'Lucy Barnes', 'lucy@rota.test', '41 Gilesgate', 'Windows, gutters and grass in Durham and Sunderland.', 4),
+  ('00000000-0000-4000-a000-000000000015', 'Rahman Repairs', 'sole_trader', null, 'Mo Rahman', 'mo@rota.test', '6 Station Road', 'Handyman and furniture assembly.', 11)
+) v(id, name, form, num, contact, email, line1, descr, yrs) where o.user_id = v.id;
+insert into public.partner_services (operator_id, product_id, status, base_price_pence, unit_price_pence)
+select v.op::uuid, p.id, v.st, v.base, v.unit from (values
+  ('00000000-0000-4000-a000-000000000011', 'gutter-clearing', 'approved', null, 0), ('00000000-0000-4000-a000-000000000011', 'driveway-cleaning', 'approved', null, 0),
+  ('00000000-0000-4000-a000-000000000011', 'window-cleaning', 'approved', 1800, 0), ('00000000-0000-4000-a000-000000000011', 'patio-cleaning', 'approved', 8500, 0),
+  ('00000000-0000-4000-a000-000000000012', 'domestic-cleaning', 'approved', 3600, 1700), ('00000000-0000-4000-a000-000000000012', 'oven-cleaning', 'approved', 6000, 0),
+  ('00000000-0000-4000-a000-000000000012', 'deep-cleaning', 'approved', 8000, 1900),
+  ('00000000-0000-4000-a000-000000000013', 'lawn-mowing', 'approved', null, 0), ('00000000-0000-4000-a000-000000000013', 'hedge-trimming', 'approved', 4500, 0),
+  ('00000000-0000-4000-a000-000000000013', 'garden-tidy-up', 'approved', 7000, 3000),
+  ('00000000-0000-4000-a000-000000000014', 'window-cleaning', 'approved', 1600, 0), ('00000000-0000-4000-a000-000000000014', 'gutter-clearing', 'approved', null, 0),
+  ('00000000-0000-4000-a000-000000000014', 'lawn-mowing', 'approved', null, 0), ('00000000-0000-4000-a000-000000000014', 'wheelie-bin-clean', 'approved', 900, 400),
+  ('00000000-0000-4000-a000-000000000015', 'handyman', 'pending', 3500, 3000), ('00000000-0000-4000-a000-000000000015', 'furniture-assembly', 'pending', 3000, 2000)
+) v(op, slug, st, base, unit) join public.service_products p on p.slug = v.slug on conflict do nothing;
+insert into public.partner_areas (operator_id, code) values
+  ('00000000-0000-4000-a000-000000000011', 'DH1'), ('00000000-0000-4000-a000-000000000011', 'DH7'),
+  ('00000000-0000-4000-a000-000000000012', 'DH1'), ('00000000-0000-4000-a000-000000000012', 'NE1'), ('00000000-0000-4000-a000-000000000012', 'NE2'),
+  ('00000000-0000-4000-a000-000000000013', 'DH1'), ('00000000-0000-4000-a000-000000000013', 'DH7'),
+  ('00000000-0000-4000-a000-000000000014', 'DH1'), ('00000000-0000-4000-a000-000000000014', 'SR1'), ('00000000-0000-4000-a000-000000000014', 'SR2'),
+  ('00000000-0000-4000-a000-000000000015', 'DH6')
+on conflict do nothing;
+
 -- Sample subscriptions, created through the same functions as real bookings.
 do $$
 declare r record; s record;

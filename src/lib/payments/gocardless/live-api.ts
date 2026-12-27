@@ -35,6 +35,15 @@ export const liveGoCardlessApi: GoCardlessApi = {
   async cancelSubscription(id) {
     await gc().subscriptions.cancel(id);
   },
+  async pauseSubscription(id) {
+    await gc().subscriptions.pause(id, {} as never);
+  },
+  async resumeSubscription(id) {
+    await gc().subscriptions.resume(id, {} as never);
+  },
+  async retryPayment(id) {
+    await gc().payments.retry(id, {} as never);
+  },
   async createPayment(input, key) {
     const p = await gc().payments.create({
       amount: input.amountPence, currency: "GBP" as never, description: input.description,

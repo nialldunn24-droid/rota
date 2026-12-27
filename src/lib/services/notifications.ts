@@ -37,6 +37,8 @@ export function buildVars(raw: Record<string, unknown>, extra: Record<string, st
       out[`${k}_date_long`] = formatDayLong(v);
     } else if (k.endsWith("_pence") && typeof v === "number") {
       out[k.replace(/_pence$/, "")] = formatPence(v, { compact: true });
+    } else if (k === "link" && String(v).startsWith("/")) {
+      out[k] = `${extra.app_url ?? ""}${String(v)}`;
     } else {
       out[k] = String(v);
     }
@@ -57,7 +59,8 @@ export async function sendNotification(db: Db, deps: MessagingDeps, task: Notifi
   const { data: templates } = await db.from("notification_templates").select("*").eq("key", task.template).eq("active", true);
   const vars = buildVars(task.vars ?? {}, {
     first_name: firstName(profile.full_name),
-    portal_url: `${deps.appUrl}/account`,
+    app_url: deps.appUrl,
+    portal_url: `${deps.appUrl}${task.template.startsWith("partner_") ? "/operator" : "/account"}`,
     unsubscribe_url: prefs ? `${deps.appUrl}/unsubscribe?token=${prefs.unsubscribe_token}` : `${deps.appUrl}/account/settings`,
   });
   // Staff-written campaign copy is passed in as {{subject}}/{{body}} and may

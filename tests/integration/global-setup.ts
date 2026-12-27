@@ -20,7 +20,7 @@ async function waitFor(url: string, ms = 15000) {
 export async function setup() {
   const root = path.resolve(__dirname, "../..");
   execSync("bash scripts/db-reset.sh --seed", { cwd: root, env: { ...process.env, DATABASE_URL: DB_URL }, stdio: "pipe" });
-  const conf = path.join(root, "tests/.postgrest.conf");
+  const conf = path.join(root, process.env.TEST_PGRST_PORT ? `tests/.postgrest.${PGRST_PORT}.conf` : "tests/.postgrest.conf");
   fs.writeFileSync(conf, [
     `db-uri = "${DB_URL.replace("postgres@", "authenticator@")}"`, `db-schemas = "public"`, `db-anon-role = "anon"`,
     `jwt-secret = "${JWT_SECRET}"`, `server-port = ${PGRST_PORT}`, `server-host = "127.0.0.1"`, `db-pool = 5`,

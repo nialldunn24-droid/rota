@@ -11,6 +11,9 @@ export const maxDuration = 60;
 export async function GET(req: Request) {
   if (!isAuthorisedCron(req)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const db = createAdminClient(), deps = liveTaskDeps();
+  // Expires unanswered offers, moves requests on and frees unpaid slots before sending what that queues.
+  const { data: swept, error } = await db.rpc("sweep_bookings");
+  if (error) console.error("sweep_bookings failed", error.message);
   const results = [];
   const started = Date.now();
   // Drain in batches while there is time left in the invocation.
@@ -19,5 +22,5 @@ export async function GET(req: Request) {
     results.push(...batch);
     if (batch.length < 25) break;
   }
-  return NextResponse.json({ ran: results.length, failed: results.filter((r) => !r.ok).length });
+  return NextResponse.json({ ran: results.length, failed: results.filter((r) => !r.ok).length, bookings: swept ?? null });
 }

@@ -9,7 +9,7 @@ import { env } from "@/lib/env";
  * tells us, by verified webhook, that the mandate has been set up.
  */
 export async function startMandateSetup(input: {
-  subscriptionId: string; email: string; fullName: string; gcCustomerId: string | null;
+  subscriptionId: string; email: string; fullName: string; gcCustomerId: string | null; returnPath?: string; exitPath?: string;
 }): Promise<{ billingRequestId: string; authorisationUrl: string }> {
   const appUrl = env().NEXT_PUBLIC_APP_URL;
   const [given, ...rest] = input.fullName.trim().split(/\s+/);
@@ -19,8 +19,8 @@ export async function startMandateSetup(input: {
     ...(input.gcCustomerId ? { links: { customer: input.gcCustomerId } } : {}),
   }, `br-${input.subscriptionId}`);
   const flow = await gc().billingRequestFlows.create({
-    redirect_uri: `${appUrl}/book/confirmation?subscription=${input.subscriptionId}`,
-    exit_uri: `${appUrl}/book/checkout?cancelled=1`,
+    redirect_uri: `${appUrl}${input.returnPath ?? `/book/confirmation?subscription=${input.subscriptionId}`}`,
+    exit_uri: `${appUrl}${input.exitPath ?? "/book/checkout?cancelled=1"}`,
     links: { billing_request: br.id! },
     prefilled_customer: { given_name: given ?? "", family_name: rest.join(" "), email: input.email } as never,
     lock_customer_details: false,

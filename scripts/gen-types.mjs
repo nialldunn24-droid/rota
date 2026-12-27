@@ -89,7 +89,7 @@ const seen = new Set();
 for (const f of fns) {
   if (seen.has(f.name)) continue;
   seen.add(f.name);
-  const args = f.args ? f.args.split(/,(?![^(]*\))/).map((a) => a.trim()).filter(Boolean).map((a) => {
+  const args = f.args ? f.args.split(/,(?![^(]*\))/).map((a) => a.trim()).filter((a) => a && !a.startsWith("OUT ")).map((a) => {
     const hasDefault = / default /i.test(a);
     const clean = a.replace(/ default .*/i, "");
     const [argName, ...rest] = clean.split(" ");

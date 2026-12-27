@@ -103,6 +103,166 @@ export type Database = {
         };
         Relationships: [];
       };
+      booking_messages: {
+        Row: {
+          id: string;
+          request_id: string;
+          sender_id: string;
+          sender_role: string;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          request_id: string;
+          sender_id: string;
+          sender_role: string;
+          body: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          request_id?: string;
+          sender_id?: string;
+          sender_role?: string;
+          body?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "booking_messages_request_id_fkey"; columns: ["request_id"]; isOneToOne: false; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "booking_messages_sender_id_fkey"; columns: ["sender_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      booking_offers: {
+        Row: {
+          id: string;
+          request_id: string;
+          operator_id: string;
+          status: string;
+          decline_reason: string | null;
+          offered_at: string;
+          expires_at: string;
+          responded_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          request_id: string;
+          operator_id: string;
+          status?: string;
+          decline_reason?: string | null;
+          offered_at?: string;
+          expires_at: string;
+          responded_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          request_id?: string;
+          operator_id?: string;
+          status?: string;
+          decline_reason?: string | null;
+          offered_at?: string;
+          expires_at?: string;
+          responded_at?: string | null;
+        };
+        Relationships: [
+          { foreignKeyName: "booking_offers_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "booking_offers_request_id_fkey"; columns: ["request_id"]; isOneToOne: false; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
+        ];
+      };
+      booking_requests: {
+        Row: {
+          id: string;
+          reference: string;
+          customer_id: string;
+          property_id: string;
+          product_id: string;
+          kind: string;
+          frequency_id: string | null;
+          interval_days: number | null;
+          requested_date: string;
+          answers: Json;
+          photo_paths: string[];
+          price_pence: number;
+          pricing_source: string;
+          distribution: string;
+          approval_text: string;
+          payment_method: string;
+          chosen_operator_id: string | null;
+          status: string;
+          operator_id: string | null;
+          accepted_at: string | null;
+          commission_bps: number | null;
+          partner_snapshot: Json | null;
+          pay_by: string | null;
+          unmatched_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          reference?: string;
+          customer_id: string;
+          property_id: string;
+          product_id: string;
+          kind: string;
+          frequency_id?: string | null;
+          interval_days?: number | null;
+          requested_date: string;
+          answers?: Json;
+          photo_paths?: string[];
+          price_pence: number;
+          pricing_source: string;
+          distribution: string;
+          approval_text: string;
+          payment_method: string;
+          chosen_operator_id?: string | null;
+          status?: string;
+          operator_id?: string | null;
+          accepted_at?: string | null;
+          commission_bps?: number | null;
+          partner_snapshot?: Json | null;
+          pay_by?: string | null;
+          unmatched_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          reference?: string;
+          customer_id?: string;
+          property_id?: string;
+          product_id?: string;
+          kind?: string;
+          frequency_id?: string | null;
+          interval_days?: number | null;
+          requested_date?: string;
+          answers?: Json;
+          photo_paths?: string[];
+          price_pence?: number;
+          pricing_source?: string;
+          distribution?: string;
+          approval_text?: string;
+          payment_method?: string;
+          chosen_operator_id?: string | null;
+          status?: string;
+          operator_id?: string | null;
+          accepted_at?: string | null;
+          commission_bps?: number | null;
+          partner_snapshot?: Json | null;
+          pay_by?: string | null;
+          unmatched_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "booking_requests_chosen_operator_id_fkey"; columns: ["chosen_operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "booking_requests_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "booking_requests_frequency_id_fkey"; columns: ["frequency_id"]; isOneToOne: false; referencedRelation: "service_frequencies"; referencedColumns: ["id"] },
+          { foreignKeyName: "booking_requests_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "booking_requests_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+          { foreignKeyName: "booking_requests_property_id_fkey"; columns: ["property_id"]; isOneToOne: false; referencedRelation: "properties"; referencedColumns: ["id"] },
+        ];
+      };
       campaign_audiences: {
         Row: {
           id: string;
@@ -257,6 +417,64 @@ export type Database = {
           { foreignKeyName: "campaigns_offer_product_id_fkey"; columns: ["offer_product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
         ];
       };
+      category_requirements: {
+        Row: {
+          category_id: string;
+          requirement_key: string;
+        };
+        Insert: {
+          category_id: string;
+          requirement_key: string;
+        };
+        Update: {
+          category_id?: string;
+          requirement_key?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "category_requirements_category_id_fkey"; columns: ["category_id"]; isOneToOne: false; referencedRelation: "service_categories"; referencedColumns: ["id"] },
+          { foreignKeyName: "category_requirements_requirement_key_fkey"; columns: ["requirement_key"]; isOneToOne: false; referencedRelation: "verification_requirements"; referencedColumns: ["key"] },
+        ];
+      };
+      commission_rules: {
+        Row: {
+          id: string;
+          product_id: string | null;
+          operator_id: string | null;
+          commission_bps: number;
+          effective_from: string;
+          effective_to: string | null;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id?: string | null;
+          operator_id?: string | null;
+          commission_bps: number;
+          effective_from?: string;
+          effective_to?: string | null;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string | null;
+          operator_id?: string | null;
+          commission_bps?: number;
+          effective_from?: string;
+          effective_to?: string | null;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "commission_rules_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "commission_rules_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "commission_rules_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+        ];
+      };
       consent_events: {
         Row: {
           id: string;
@@ -291,6 +509,35 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "consent_events_actor_id_fkey"; columns: ["actor_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
           { foreignKeyName: "consent_events_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      customer_mandates: {
+        Row: {
+          id: string;
+          customer_id: string;
+          gocardless_mandate_id: string;
+          status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_id: string;
+          gocardless_mandate_id: string;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          customer_id?: string;
+          gocardless_mandate_id?: string;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "customer_mandates_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
         ];
       };
       customer_notes: {
@@ -348,6 +595,33 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "customer_profiles_user_id_fkey"; columns: ["user_id"]; isOneToOne: true; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
+      };
+      demand_searches: {
+        Row: {
+          search_date: string;
+          sector: string;
+          district: string;
+          product_slug: string;
+          searches: number;
+          uncovered: number;
+        };
+        Insert: {
+          search_date?: string;
+          sector: string;
+          district: string;
+          product_slug?: string;
+          searches?: number;
+          uncovered?: number;
+        };
+        Update: {
+          search_date?: string;
+          sector?: string;
+          district?: string;
+          product_slug?: string;
+          searches?: number;
+          uncovered?: number;
+        };
+        Relationships: [];
       };
       job_proof_photos: {
         Row: {
@@ -474,6 +748,8 @@ export type Database = {
           failure_reason: string | null;
           created_at: string;
           updated_at: string;
+          request_id: string | null;
+          hold: string | null;
         };
         Insert: {
           id?: string;
@@ -501,6 +777,8 @@ export type Database = {
           failure_reason?: string | null;
           created_at?: string;
           updated_at?: string;
+          request_id?: string | null;
+          hold?: string | null;
         };
         Update: {
           id?: string;
@@ -528,12 +806,15 @@ export type Database = {
           failure_reason?: string | null;
           created_at?: string;
           updated_at?: string;
+          request_id?: string | null;
+          hold?: string | null;
         };
         Relationships: [
           { foreignKeyName: "jobs_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
           { foreignKeyName: "jobs_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
           { foreignKeyName: "jobs_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
           { foreignKeyName: "jobs_property_id_fkey"; columns: ["property_id"]; isOneToOne: false; referencedRelation: "properties"; referencedColumns: ["id"] },
+          { foreignKeyName: "jobs_request_id_fkey"; columns: ["request_id"]; isOneToOne: false; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
           { foreignKeyName: "jobs_route_id_fkey"; columns: ["route_id"]; isOneToOne: false; referencedRelation: "routes"; referencedColumns: ["id"] },
           { foreignKeyName: "jobs_service_order_id_fkey"; columns: ["service_order_id"]; isOneToOne: true; referencedRelation: "service_orders"; referencedColumns: ["id"] },
           { foreignKeyName: "jobs_subscription_id_fkey"; columns: ["subscription_id"]; isOneToOne: false; referencedRelation: "subscriptions"; referencedColumns: ["id"] },
@@ -891,6 +1172,7 @@ export type Database = {
           verified_at: string | null;
           notes: string | null;
           created_at: string;
+          requirement_key: string | null;
         };
         Insert: {
           id?: string;
@@ -903,6 +1185,7 @@ export type Database = {
           verified_at?: string | null;
           notes?: string | null;
           created_at?: string;
+          requirement_key?: string | null;
         };
         Update: {
           id?: string;
@@ -915,9 +1198,11 @@ export type Database = {
           verified_at?: string | null;
           notes?: string | null;
           created_at?: string;
+          requirement_key?: string | null;
         };
         Relationships: [
           { foreignKeyName: "operator_documents_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "operator_documents_requirement_key_fkey"; columns: ["requirement_key"]; isOneToOne: false; referencedRelation: "verification_requirements"; referencedColumns: ["key"] },
           { foreignKeyName: "operator_documents_verified_by_fkey"; columns: ["verified_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
@@ -1116,6 +1401,30 @@ export type Database = {
           approved_by: string | null;
           created_at: string;
           updated_at: string;
+          business_name: string | null;
+          legal_form: string | null;
+          company_number: string | null;
+          vat_number: string | null;
+          contact_name: string | null;
+          contact_email: string | null;
+          contact_phone: string | null;
+          address_line1: string | null;
+          address_line2: string | null;
+          town: string | null;
+          description: string | null;
+          years_experience: number | null;
+          website: string | null;
+          radius_miles: number | null;
+          working_days: number[];
+          start_time: string;
+          end_time: string;
+          max_jobs_per_day: number;
+          max_jobs_per_week: number;
+          accepting_work: boolean;
+          submitted_at: string | null;
+          review_note: string | null;
+          terms_version: string | null;
+          terms_accepted_at: string | null;
         };
         Insert: {
           user_id: string;
@@ -1133,6 +1442,30 @@ export type Database = {
           approved_by?: string | null;
           created_at?: string;
           updated_at?: string;
+          business_name?: string | null;
+          legal_form?: string | null;
+          company_number?: string | null;
+          vat_number?: string | null;
+          contact_name?: string | null;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          address_line1?: string | null;
+          address_line2?: string | null;
+          town?: string | null;
+          description?: string | null;
+          years_experience?: number | null;
+          website?: string | null;
+          radius_miles?: number | null;
+          working_days?: number[];
+          start_time?: string;
+          end_time?: string;
+          max_jobs_per_day?: number;
+          max_jobs_per_week?: number;
+          accepting_work?: boolean;
+          submitted_at?: string | null;
+          review_note?: string | null;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
         };
         Update: {
           user_id?: string;
@@ -1150,10 +1483,147 @@ export type Database = {
           approved_by?: string | null;
           created_at?: string;
           updated_at?: string;
+          business_name?: string | null;
+          legal_form?: string | null;
+          company_number?: string | null;
+          vat_number?: string | null;
+          contact_name?: string | null;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          address_line1?: string | null;
+          address_line2?: string | null;
+          town?: string | null;
+          description?: string | null;
+          years_experience?: number | null;
+          website?: string | null;
+          radius_miles?: number | null;
+          working_days?: number[];
+          start_time?: string;
+          end_time?: string;
+          max_jobs_per_day?: number;
+          max_jobs_per_week?: number;
+          accepting_work?: boolean;
+          submitted_at?: string | null;
+          review_note?: string | null;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
         };
         Relationships: [
           { foreignKeyName: "operator_profiles_approved_by_fkey"; columns: ["approved_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
           { foreignKeyName: "operator_profiles_user_id_fkey"; columns: ["user_id"]; isOneToOne: true; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      partner_areas: {
+        Row: {
+          operator_id: string;
+          code: string;
+          created_at: string;
+        };
+        Insert: {
+          operator_id: string;
+          code: string;
+          created_at?: string;
+        };
+        Update: {
+          operator_id?: string;
+          code?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "partner_areas_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+        ];
+      };
+      partner_checks: {
+        Row: {
+          operator_id: string;
+          requirement_key: string;
+          status: string;
+          expires_on: string | null;
+          document_id: string | null;
+          verified_by: string | null;
+          verified_at: string | null;
+          note: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          operator_id: string;
+          requirement_key: string;
+          status?: string;
+          expires_on?: string | null;
+          document_id?: string | null;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          operator_id?: string;
+          requirement_key?: string;
+          status?: string;
+          expires_on?: string | null;
+          document_id?: string | null;
+          verified_by?: string | null;
+          verified_at?: string | null;
+          note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "partner_checks_document_id_fkey"; columns: ["document_id"]; isOneToOne: false; referencedRelation: "operator_documents"; referencedColumns: ["id"] },
+          { foreignKeyName: "partner_checks_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "partner_checks_requirement_key_fkey"; columns: ["requirement_key"]; isOneToOne: false; referencedRelation: "verification_requirements"; referencedColumns: ["key"] },
+          { foreignKeyName: "partner_checks_verified_by_fkey"; columns: ["verified_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      partner_services: {
+        Row: {
+          id: string;
+          operator_id: string;
+          product_id: string;
+          status: string;
+          active: boolean;
+          base_price_pence: number | null;
+          unit_price_pence: number;
+          accepts_one_off: boolean;
+          accepts_recurring: boolean;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          operator_id: string;
+          product_id: string;
+          status?: string;
+          active?: boolean;
+          base_price_pence?: number | null;
+          unit_price_pence?: number;
+          accepts_one_off?: boolean;
+          accepts_recurring?: boolean;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          operator_id?: string;
+          product_id?: string;
+          status?: string;
+          active?: boolean;
+          base_price_pence?: number | null;
+          unit_price_pence?: number;
+          accepts_one_off?: boolean;
+          accepts_recurring?: boolean;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "partner_services_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "partner_services_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+          { foreignKeyName: "partner_services_reviewed_by_fkey"; columns: ["reviewed_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
       payment_adjustments: {
@@ -1215,6 +1685,7 @@ export type Database = {
           confirmed_at: string | null;
           created_at: string;
           updated_at: string;
+          job_id: string | null;
         };
         Insert: {
           id?: string;
@@ -1232,6 +1703,7 @@ export type Database = {
           confirmed_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          job_id?: string | null;
         };
         Update: {
           id?: string;
@@ -1249,9 +1721,11 @@ export type Database = {
           confirmed_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          job_id?: string | null;
         };
         Relationships: [
           { foreignKeyName: "payment_transactions_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "payment_transactions_job_id_fkey"; columns: ["job_id"]; isOneToOne: false; referencedRelation: "jobs"; referencedColumns: ["id"] },
           { foreignKeyName: "payment_transactions_service_order_id_fkey"; columns: ["service_order_id"]; isOneToOne: false; referencedRelation: "service_orders"; referencedColumns: ["id"] },
           { foreignKeyName: "payment_transactions_subscription_id_fkey"; columns: ["subscription_id"]; isOneToOne: false; referencedRelation: "subscriptions"; referencedColumns: ["id"] },
         ];
@@ -1359,6 +1833,7 @@ export type Database = {
           effective_from: string;
           effective_to: string | null;
           created_at: string;
+          unit_price_pence: number;
         };
         Insert: {
           id?: string;
@@ -1370,6 +1845,7 @@ export type Database = {
           effective_from?: string;
           effective_to?: string | null;
           created_at?: string;
+          unit_price_pence?: number;
         };
         Update: {
           id?: string;
@@ -1381,9 +1857,28 @@ export type Database = {
           effective_from?: string;
           effective_to?: string | null;
           created_at?: string;
+          unit_price_pence?: number;
         };
         Relationships: [
           { foreignKeyName: "pricing_rules_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+        ];
+      };
+      product_requirements: {
+        Row: {
+          product_id: string;
+          requirement_key: string;
+        };
+        Insert: {
+          product_id: string;
+          requirement_key: string;
+        };
+        Update: {
+          product_id?: string;
+          requirement_key?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "product_requirements_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+          { foreignKeyName: "product_requirements_requirement_key_fkey"; columns: ["requirement_key"]; isOneToOne: false; referencedRelation: "verification_requirements"; referencedColumns: ["key"] },
         ];
       };
       profiles: {
@@ -1435,6 +1930,10 @@ export type Database = {
           created_at: string;
           updated_at: string;
           deleted_at: string | null;
+          label: string | null;
+          property_type: string | null;
+          bedrooms: number | null;
+          notes: string | null;
         };
         Insert: {
           id?: string;
@@ -1454,6 +1953,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           deleted_at?: string | null;
+          label?: string | null;
+          property_type?: string | null;
+          bedrooms?: number | null;
+          notes?: string | null;
         };
         Update: {
           id?: string;
@@ -1473,6 +1976,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           deleted_at?: string | null;
+          label?: string | null;
+          property_type?: string | null;
+          bedrooms?: number | null;
+          notes?: string | null;
         };
         Relationships: [
           { foreignKeyName: "properties_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
@@ -1592,6 +2099,36 @@ export type Database = {
           { foreignKeyName: "refunds_payment_transaction_id_fkey"; columns: ["payment_transaction_id"]; isOneToOne: false; referencedRelation: "payment_transactions"; referencedColumns: ["id"] },
         ];
       };
+      regions: {
+        Row: {
+          id: string;
+          slug: string;
+          name: string;
+          districts: string[];
+          status: string;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          name: string;
+          districts?: string[];
+          status?: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          name?: string;
+          districts?: string[];
+          status?: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       reschedule_batch_items: {
         Row: {
           id: string;
@@ -1677,6 +2214,47 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "reschedule_batches_applied_by_fkey"; columns: ["applied_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
           { foreignKeyName: "reschedule_batches_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      reviews: {
+        Row: {
+          id: string;
+          job_id: string;
+          customer_id: string;
+          operator_id: string;
+          product_id: string;
+          rating: number;
+          comment: string | null;
+          status: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          job_id: string;
+          customer_id: string;
+          operator_id: string;
+          product_id: string;
+          rating: number;
+          comment?: string | null;
+          status?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          job_id?: string;
+          customer_id?: string;
+          operator_id?: string;
+          product_id?: string;
+          rating?: number;
+          comment?: string | null;
+          status?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "reviews_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "reviews_job_id_fkey"; columns: ["job_id"]; isOneToOne: true; referencedRelation: "jobs"; referencedColumns: ["id"] },
+          { foreignKeyName: "reviews_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "reviews_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
         ];
       };
       route_assignments: {
@@ -1864,6 +2442,7 @@ export type Database = {
           effective_from: string;
           effective_to: string | null;
           created_at: string;
+          unit_price_pence: number;
         };
         Insert: {
           id?: string;
@@ -1876,6 +2455,7 @@ export type Database = {
           effective_from?: string;
           effective_to?: string | null;
           created_at?: string;
+          unit_price_pence?: number;
         };
         Update: {
           id?: string;
@@ -1888,6 +2468,7 @@ export type Database = {
           effective_from?: string;
           effective_to?: string | null;
           created_at?: string;
+          unit_price_pence?: number;
         };
         Relationships: [
           { foreignKeyName: "service_area_pricing_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
@@ -1944,27 +2525,68 @@ export type Database = {
           id: string;
           slug: string;
           name: string;
-          kind: Database["public"]["Enums"]["product_kind"];
+          kind: Database["public"]["Enums"]["product_kind"] | null;
           active: boolean;
           created_at: string;
+          description: string | null;
+          icon: string;
+          sort_order: number;
         };
         Insert: {
           id?: string;
           slug: string;
           name: string;
-          kind: Database["public"]["Enums"]["product_kind"];
+          kind?: Database["public"]["Enums"]["product_kind"] | null;
           active?: boolean;
           created_at?: string;
+          description?: string | null;
+          icon?: string;
+          sort_order?: number;
         };
         Update: {
           id?: string;
           slug?: string;
           name?: string;
-          kind?: Database["public"]["Enums"]["product_kind"];
+          kind?: Database["public"]["Enums"]["product_kind"] | null;
           active?: boolean;
           created_at?: string;
+          description?: string | null;
+          icon?: string;
+          sort_order?: number;
         };
         Relationships: [];
+      };
+      service_frequencies: {
+        Row: {
+          id: string;
+          product_id: string;
+          label: string;
+          interval_days: number;
+          price_bps: number;
+          sort_order: number;
+          active: boolean;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          label: string;
+          interval_days: number;
+          price_bps?: number;
+          sort_order?: number;
+          active?: boolean;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          label?: string;
+          interval_days?: number;
+          price_bps?: number;
+          sort_order?: number;
+          active?: boolean;
+        };
+        Relationships: [
+          { foreignKeyName: "service_frequencies_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+        ];
       };
       service_orders: {
         Row: {
@@ -1984,6 +2606,7 @@ export type Database = {
           created_at: string;
           updated_at: string;
           job_id: string | null;
+          request_id: string | null;
         };
         Insert: {
           id?: string;
@@ -2002,6 +2625,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           job_id?: string | null;
+          request_id?: string | null;
         };
         Update: {
           id?: string;
@@ -2020,6 +2644,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           job_id?: string | null;
+          request_id?: string | null;
         };
         Relationships: [
           { foreignKeyName: "service_orders_campaign_fk"; columns: ["campaign_id"]; isOneToOne: false; referencedRelation: "campaigns"; referencedColumns: ["id"] },
@@ -2027,6 +2652,7 @@ export type Database = {
           { foreignKeyName: "service_orders_job_id_fkey"; columns: ["job_id"]; isOneToOne: true; referencedRelation: "jobs"; referencedColumns: ["id"] },
           { foreignKeyName: "service_orders_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
           { foreignKeyName: "service_orders_property_id_fkey"; columns: ["property_id"]; isOneToOne: false; referencedRelation: "properties"; referencedColumns: ["id"] },
+          { foreignKeyName: "service_orders_request_id_fkey"; columns: ["request_id"]; isOneToOne: true; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
         ];
       };
       service_products: {
@@ -2040,6 +2666,23 @@ export type Database = {
           season: string | null;
           active: boolean;
           created_at: string;
+          short_description: string | null;
+          image_url: string | null;
+          booking_type: string;
+          fulfilment: string;
+          pricing_source: string;
+          unit_label: string | null;
+          included_units: number;
+          distribution: string;
+          offer_expiry_hours: number;
+          lead_days: number | null;
+          cancel_cutoff_hours: number | null;
+          requires_photo: boolean;
+          includes: string[];
+          excludes: string[];
+          featured: boolean;
+          sort_order: number;
+          updated_at: string;
         };
         Insert: {
           id?: string;
@@ -2051,6 +2694,23 @@ export type Database = {
           season?: string | null;
           active?: boolean;
           created_at?: string;
+          short_description?: string | null;
+          image_url?: string | null;
+          booking_type?: string;
+          fulfilment?: string;
+          pricing_source?: string;
+          unit_label?: string | null;
+          included_units?: number;
+          distribution?: string;
+          offer_expiry_hours?: number;
+          lead_days?: number | null;
+          cancel_cutoff_hours?: number | null;
+          requires_photo?: boolean;
+          includes?: string[];
+          excludes?: string[];
+          featured?: boolean;
+          sort_order?: number;
+          updated_at?: string;
         };
         Update: {
           id?: string;
@@ -2062,9 +2722,76 @@ export type Database = {
           season?: string | null;
           active?: boolean;
           created_at?: string;
+          short_description?: string | null;
+          image_url?: string | null;
+          booking_type?: string;
+          fulfilment?: string;
+          pricing_source?: string;
+          unit_label?: string | null;
+          included_units?: number;
+          distribution?: string;
+          offer_expiry_hours?: number;
+          lead_days?: number | null;
+          cancel_cutoff_hours?: number | null;
+          requires_photo?: boolean;
+          includes?: string[];
+          excludes?: string[];
+          featured?: boolean;
+          sort_order?: number;
+          updated_at?: string;
         };
         Relationships: [
           { foreignKeyName: "service_products_category_id_fkey"; columns: ["category_id"]; isOneToOne: false; referencedRelation: "service_categories"; referencedColumns: ["id"] },
+        ];
+      };
+      service_questions: {
+        Row: {
+          id: string;
+          product_id: string;
+          key: string;
+          label: string;
+          help: string | null;
+          kind: string;
+          options: Json;
+          required: boolean;
+          min_value: number | null;
+          max_value: number | null;
+          price_role: string;
+          sort_order: number;
+          active: boolean;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          key: string;
+          label: string;
+          help?: string | null;
+          kind: string;
+          options?: Json;
+          required?: boolean;
+          min_value?: number | null;
+          max_value?: number | null;
+          price_role?: string;
+          sort_order?: number;
+          active?: boolean;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          key?: string;
+          label?: string;
+          help?: string | null;
+          kind?: string;
+          options?: Json;
+          required?: boolean;
+          min_value?: number | null;
+          max_value?: number | null;
+          price_role?: string;
+          sort_order?: number;
+          active?: boolean;
+        };
+        Relationships: [
+          { foreignKeyName: "service_questions_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
         ];
       };
       streets: {
@@ -2213,6 +2940,13 @@ export type Database = {
           activated_at: string | null;
           created_at: string;
           updated_at: string;
+          request_id: string | null;
+          operator_id: string | null;
+          commission_bps: number | null;
+          billing_mode: string;
+          visit_price_pence: number | null;
+          frequency_id: string | null;
+          cycle_base: number;
         };
         Insert: {
           id?: string;
@@ -2237,6 +2971,13 @@ export type Database = {
           activated_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          request_id?: string | null;
+          operator_id?: string | null;
+          commission_bps?: number | null;
+          billing_mode?: string;
+          visit_price_pence?: number | null;
+          frequency_id?: string | null;
+          cycle_base?: number;
         };
         Update: {
           id?: string;
@@ -2261,11 +3002,21 @@ export type Database = {
           activated_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          request_id?: string | null;
+          operator_id?: string | null;
+          commission_bps?: number | null;
+          billing_mode?: string;
+          visit_price_pence?: number | null;
+          frequency_id?: string | null;
+          cycle_base?: number;
         };
         Relationships: [
           { foreignKeyName: "subscriptions_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "subscriptions_frequency_id_fkey"; columns: ["frequency_id"]; isOneToOne: false; referencedRelation: "service_frequencies"; referencedColumns: ["id"] },
+          { foreignKeyName: "subscriptions_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
           { foreignKeyName: "subscriptions_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
           { foreignKeyName: "subscriptions_property_id_fkey"; columns: ["property_id"]; isOneToOne: false; referencedRelation: "properties"; referencedColumns: ["id"] },
+          { foreignKeyName: "subscriptions_request_id_fkey"; columns: ["request_id"]; isOneToOne: true; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
         ];
       };
       support_requests: {
@@ -2309,6 +3060,99 @@ export type Database = {
           { foreignKeyName: "support_requests_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
+      support_ticket_messages: {
+        Row: {
+          id: string;
+          ticket_id: string;
+          author_id: string;
+          from_staff: boolean;
+          internal: boolean;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          ticket_id: string;
+          author_id: string;
+          from_staff: boolean;
+          internal?: boolean;
+          body: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          ticket_id?: string;
+          author_id?: string;
+          from_staff?: boolean;
+          internal?: boolean;
+          body?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "support_ticket_messages_author_id_fkey"; columns: ["author_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "support_ticket_messages_ticket_id_fkey"; columns: ["ticket_id"]; isOneToOne: false; referencedRelation: "support_tickets"; referencedColumns: ["id"] },
+        ];
+      };
+      support_tickets: {
+        Row: {
+          id: string;
+          reference: string;
+          opened_by: string;
+          opened_as: string;
+          customer_id: string | null;
+          operator_id: string | null;
+          request_id: string | null;
+          job_id: string | null;
+          kind: string;
+          body: string;
+          status: string;
+          resolution: string | null;
+          resolved_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          reference?: string;
+          opened_by: string;
+          opened_as: string;
+          customer_id?: string | null;
+          operator_id?: string | null;
+          request_id?: string | null;
+          job_id?: string | null;
+          kind: string;
+          body: string;
+          status?: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          reference?: string;
+          opened_by?: string;
+          opened_as?: string;
+          customer_id?: string | null;
+          operator_id?: string | null;
+          request_id?: string | null;
+          job_id?: string | null;
+          kind?: string;
+          body?: string;
+          status?: string;
+          resolution?: string | null;
+          resolved_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "support_tickets_customer_id_fkey"; columns: ["customer_id"]; isOneToOne: false; referencedRelation: "customer_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "support_tickets_job_id_fkey"; columns: ["job_id"]; isOneToOne: false; referencedRelation: "jobs"; referencedColumns: ["id"] },
+          { foreignKeyName: "support_tickets_opened_by_fkey"; columns: ["opened_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "support_tickets_operator_id_fkey"; columns: ["operator_id"]; isOneToOne: false; referencedRelation: "operator_profiles"; referencedColumns: ["user_id"] },
+          { foreignKeyName: "support_tickets_request_id_fkey"; columns: ["request_id"]; isOneToOne: false; referencedRelation: "booking_requests"; referencedColumns: ["id"] },
+        ];
+      };
       user_roles: {
         Row: {
           id: string;
@@ -2336,6 +3180,36 @@ export type Database = {
           { foreignKeyName: "user_roles_user_id_fkey"; columns: ["user_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ];
       };
+      verification_requirements: {
+        Row: {
+          key: string;
+          label: string;
+          description: string | null;
+          doc_type: Database["public"]["Enums"]["document_type"];
+          expires: boolean;
+          applies_to_all: boolean;
+          sort_order: number;
+        };
+        Insert: {
+          key: string;
+          label: string;
+          description?: string | null;
+          doc_type?: Database["public"]["Enums"]["document_type"];
+          expires?: boolean;
+          applies_to_all?: boolean;
+          sort_order?: number;
+        };
+        Update: {
+          key?: string;
+          label?: string;
+          description?: string | null;
+          doc_type?: Database["public"]["Enums"]["document_type"];
+          expires?: boolean;
+          applies_to_all?: boolean;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
       waitlist_entries: {
         Row: {
           id: string;
@@ -2346,6 +3220,7 @@ export type Database = {
           wants_to_operate: boolean;
           notified_at: string | null;
           created_at: string;
+          product_id: string | null;
         };
         Insert: {
           id?: string;
@@ -2356,6 +3231,7 @@ export type Database = {
           wants_to_operate?: boolean;
           notified_at?: string | null;
           created_at?: string;
+          product_id?: string | null;
         };
         Update: {
           id?: string;
@@ -2366,8 +3242,11 @@ export type Database = {
           wants_to_operate?: boolean;
           notified_at?: string | null;
           created_at?: string;
+          product_id?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: "waitlist_entries_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "service_products"; referencedColumns: ["id"] },
+        ];
       };
       webhook_events: {
         Row: {
@@ -2435,12 +3314,32 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
       };
+      active_mandate: {
+        Args: {
+          p_customer: string | null;
+        };
+        Returns: string;
+      };
       admin_add_customer_note: {
         Args: {
           p_customer: string | null;
           p_body: string | null;
         };
         Returns: string;
+      };
+      admin_assign_booking: {
+        Args: {
+          p_request: string | null;
+          p_operator: string | null;
+          p_reason: string | null;
+        };
+        Returns: undefined;
+      };
+      admin_booking_candidates: {
+        Args: {
+          p_request: string | null;
+        };
+        Returns: Json[];
       };
       admin_create_area: {
         Args: {
@@ -2474,6 +3373,13 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["jobs"]["Row"];
       };
+      admin_return_application: {
+        Args: {
+          p_operator: string | null;
+          p_note: string | null;
+        };
+        Returns: undefined;
+      };
       admin_save_campaign: {
         Args: {
           p_id: string | null;
@@ -2488,10 +3394,62 @@ export type Database = {
         };
         Returns: string;
       };
+      admin_save_category: {
+        Args: {
+          p_id: string | null;
+          p: Json | null;
+        };
+        Returns: string;
+      };
+      admin_save_frequency: {
+        Args: {
+          p_product: string | null;
+          p_interval: number | null;
+          p_label: string | null;
+          p_price_bps: number | null;
+          p_active: boolean | null;
+        };
+        Returns: undefined;
+      };
+      admin_save_product: {
+        Args: {
+          p_id: string | null;
+          p: Json | null;
+        };
+        Returns: string;
+      };
+      admin_save_question: {
+        Args: {
+          p_id: string | null;
+          p_product: string | null;
+          p: Json | null;
+        };
+        Returns: string;
+      };
+      admin_save_region: {
+        Args: {
+          p_id: string | null;
+          p_slug: string | null;
+          p_name: string | null;
+          p_districts: string[] | null;
+          p_status: string | null;
+        };
+        Returns: undefined;
+      };
       admin_set_area_route: {
         Args: {
           p_area: string | null;
           p_route_template: string | null;
+        };
+        Returns: undefined;
+      };
+      admin_set_commission: {
+        Args: {
+          p_product: string | null;
+          p_operator: string | null;
+          p_bps: number | null;
+          p_effective_from: string | null;
+          p_note: string | null;
         };
         Returns: undefined;
       };
@@ -2511,6 +3469,24 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["operator_profiles"]["Row"];
       };
+      admin_set_partner_check: {
+        Args: {
+          p_operator: string | null;
+          p_requirement: string | null;
+          p_status: string | null;
+          p_expires: string | null;
+          p_note: string | null;
+        };
+        Returns: undefined;
+      };
+      admin_set_partner_service: {
+        Args: {
+          p_operator: string | null;
+          p_product: string | null;
+          p_status: string | null;
+        };
+        Returns: undefined;
+      };
       admin_set_price: {
         Args: {
           p_product: string | null;
@@ -2522,12 +3498,58 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["pricing_rules"]["Row"];
       };
+      admin_set_product_active: {
+        Args: {
+          p_id: string | null;
+          p_active: boolean | null;
+        };
+        Returns: undefined;
+      };
+      admin_set_requirements: {
+        Args: {
+          p_category: string | null;
+          p_product: string | null;
+          p_keys: string[] | null;
+        };
+        Returns: undefined;
+      };
+      admin_set_review_status: {
+        Args: {
+          p_review: string | null;
+          p_status: string | null;
+          p_reason: string | null;
+        };
+        Returns: undefined;
+      };
+      admin_set_service_price: {
+        Args: {
+          p_product: string | null;
+          p_base: number | null;
+          p_unit: number | null;
+        };
+        Returns: undefined;
+      };
       admin_update_settings: {
         Args: {
           p_changes: Json | null;
           p_reason?: string | null;
         };
         Returns: Database["public"]["Tables"]["platform_settings"]["Row"];
+      };
+      admin_update_ticket: {
+        Args: {
+          p_ticket: string | null;
+          p_status: string | null;
+          p_message: string | null;
+          p_internal: boolean | null;
+        };
+        Returns: undefined;
+      };
+      advance_request: {
+        Args: {
+          p_request: string | null;
+        };
+        Returns: undefined;
       };
       apply_marketing_consent: {
         Args: {
@@ -2593,6 +3615,19 @@ export type Database = {
         };
         Returns: undefined;
       };
+      booking_role: {
+        Args: {
+          p_request: string | null;
+        };
+        Returns: string;
+      };
+      cancel_booking: {
+        Args: {
+          p_request: string | null;
+          p_reason?: string | null;
+        };
+        Returns: undefined;
+      };
       cancel_service_order: {
         Args: {
           p_order: string | null;
@@ -2610,6 +3645,14 @@ export type Database = {
         Args: {
           p_sub: string | null;
           p_bins: number | null;
+        };
+        Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
+      };
+      change_subscription_frequency: {
+        Args: {
+          p_sub: string | null;
+          p_frequency: string | null;
+          p_expected_price: number | null;
         };
         Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
       };
@@ -2632,6 +3675,20 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["background_tasks"]["Row"][];
       };
+      close_unfilled: {
+        Args: {
+          p_request: string | null;
+        };
+        Returns: undefined;
+      };
+      commission_for: {
+        Args: {
+          p_product: string | null;
+          p_operator: string | null;
+          p_on?: string | null;
+        };
+        Returns: number;
+      };
       complete_job: {
         Args: {
           p_job: string | null;
@@ -2644,6 +3701,26 @@ export type Database = {
           p_captured_at?: string | null;
         };
         Returns: Json;
+      };
+      confirm_partner: {
+        Args: {
+          p_request: string | null;
+          p_operator: string | null;
+        };
+        Returns: undefined;
+      };
+      create_booking: {
+        Args: {
+          p_property: string | null;
+          p_product: string | null;
+          p_frequency: string | null;
+          p_date: string | null;
+          p_answers: Json | null;
+          p_operator: string | null;
+          p_expected_price: number | null;
+          p_approval_text: string | null;
+        };
+        Returns: Database["public"]["Tables"]["booking_requests"]["Row"];
       };
       create_pending_subscription: {
         Args: {
@@ -2663,11 +3740,30 @@ export type Database = {
         };
         Returns: Json[];
       };
+      deactivate_mandate: {
+        Args: {
+          p_mandate_id: string | null;
+          p_event: string | null;
+          p_cause: string | null;
+        };
+        Returns: number;
+      };
       e164_uk: {
         Args: {
           p: string | null;
         };
         Returns: string;
+      };
+      eligible_partners: {
+        Args: {
+          p_product: string | null;
+          p_postcode: string | null;
+          p_lat: number | null;
+          p_lng: number | null;
+          p_recurring?: boolean | null;
+          p_date?: string | null;
+        };
+        Returns: Json[];
       };
       enqueue_task: {
         Args: {
@@ -2676,6 +3772,10 @@ export type Database = {
           p_dedupe?: string | null;
           p_run_at?: string | null;
         };
+        Returns: undefined;
+      };
+      ensure_customer: {
+        Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
       ensure_route: {
@@ -2707,12 +3807,25 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["marketplace_transfers"]["Row"];
       };
+      frequency_price: {
+        Args: {
+          p_sub: string | null;
+          p_frequency: string | null;
+        };
+        Returns: number;
+      };
       generate_subscription_jobs: {
         Args: {
           p_sub: string | null;
           p_horizon_days?: number | null;
         };
         Returns: number;
+      };
+      geography_report: {
+        Args: {
+          p_days?: number | null;
+        };
+        Returns: Json[];
       };
       has_role: {
         Args: {
@@ -2732,6 +3845,29 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
+      leave_review: {
+        Args: {
+          p_job: string | null;
+          p_rating: number | null;
+          p_comment: string | null;
+        };
+        Returns: undefined;
+      };
+      marketplace_metrics: {
+        Args: {
+          p_days?: number | null;
+        };
+        Returns: Json;
+      };
+      miles_between: {
+        Args: {
+          lat1: number | null;
+          lng1: number | null;
+          lat2: number | null;
+          lng2: number | null;
+        };
+        Returns: number;
+      };
       move_route_stop: {
         Args: {
           p_stop: string | null;
@@ -2739,9 +3875,17 @@ export type Database = {
         };
         Returns: undefined;
       };
+      my_booking_partners: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json[];
+      };
       my_cleaner_names: {
         Args: Record<PropertyKey, never>;
         Returns: Json[];
+      };
+      my_partner: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database["public"]["Tables"]["operator_profiles"]["Row"];
       };
       next_weekday_on_or_after: {
         Args: {
@@ -2781,6 +3925,15 @@ export type Database = {
         };
         Returns: Json[];
       };
+      open_ticket: {
+        Args: {
+          p_request: string | null;
+          p_job: string | null;
+          p_kind: string | null;
+          p_body: string | null;
+        };
+        Returns: Database["public"]["Tables"]["support_tickets"]["Row"];
+      };
       operator_available_on: {
         Args: {
           p_operator: string | null;
@@ -2793,6 +3946,152 @@ export type Database = {
           p_property: string | null;
         };
         Returns: boolean;
+      };
+      own_subscription: {
+        Args: {
+          p_sub: string | null;
+        };
+        Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
+      };
+      partner_add_document: {
+        Args: {
+          p_requirement: string | null;
+          p_path: string | null;
+          p_expires: string | null;
+        };
+        Returns: string;
+      };
+      partner_application_gaps: {
+        Args: {
+          p_operator: string | null;
+        };
+        Returns: string[];
+      };
+      partner_covers: {
+        Args: {
+          p_operator: string | null;
+          p_postcode: string | null;
+          p_lat: number | null;
+          p_lng: number | null;
+        };
+        Returns: boolean;
+      };
+      partner_customer_names: {
+        Args: {
+          p_jobs: string[] | null;
+        };
+        Returns: Json[];
+      };
+      partner_day_on_or_after: {
+        Args: {
+          p_operator: string | null;
+          p_date: string | null;
+        };
+        Returns: string;
+      };
+      partner_free_on: {
+        Args: {
+          p_operator: string | null;
+          p_date: string | null;
+        };
+        Returns: boolean;
+      };
+      partner_jobs: {
+        Args: {
+          p_from: string | null;
+          p_to: string | null;
+        };
+        Returns: Json[];
+      };
+      partner_load: {
+        Args: {
+          p_operator: string | null;
+          p_from: string | null;
+          p_to: string | null;
+        };
+        Returns: number;
+      };
+      partner_missing_checks: {
+        Args: {
+          p_operator: string | null;
+          p_product: string | null;
+        };
+        Returns: string[];
+      };
+      partner_remove_service: {
+        Args: {
+          p_product: string | null;
+        };
+        Returns: undefined;
+      };
+      partner_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json[];
+      };
+      partner_save_availability: {
+        Args: {
+          p_days: number[] | null;
+          p_start: string | null;
+          p_end: string | null;
+          p_max_day: number | null;
+          p_max_week: number | null;
+          p_accepting: boolean | null;
+        };
+        Returns: undefined;
+      };
+      partner_save_business: {
+        Args: {
+          p: Json | null;
+        };
+        Returns: undefined;
+      };
+      partner_save_coverage: {
+        Args: {
+          p_codes: string[] | null;
+          p_radius: number | null;
+          p_base_postcode: string | null;
+          p_lat: number | null;
+          p_lng: number | null;
+        };
+        Returns: undefined;
+      };
+      partner_save_service: {
+        Args: {
+          p_product: string | null;
+          p_base: number | null;
+          p_unit: number | null;
+          p_active: boolean | null;
+          p_one_off: boolean | null;
+          p_recurring: boolean | null;
+        };
+        Returns: Database["public"]["Tables"]["partner_services"]["Row"];
+      };
+      partner_submit_application: {
+        Args: {
+          p_terms_version: string | null;
+        };
+        Returns: undefined;
+      };
+      partner_works_on: {
+        Args: {
+          p_operator: string | null;
+          p_date: string | null;
+        };
+        Returns: boolean;
+      };
+      pause_subscription: {
+        Args: {
+          p_sub: string | null;
+          p_until: string | null;
+        };
+        Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
+      };
+      platform_price: {
+        Args: {
+          p_product: string | null;
+          p_postcode: string | null;
+        };
+        Returns: Json;
       };
       platform_share: {
         Args: {
@@ -2829,6 +4128,34 @@ export type Database = {
         };
         Returns: Json[];
       };
+      public_reviews: {
+        Args: {
+          p_product?: string | null;
+          p_limit?: number | null;
+        };
+        Returns: Json[];
+      };
+      quote_service: {
+        Args: {
+          p_product: string | null;
+          p_postcode: string | null;
+          p_lat: number | null;
+          p_lng: number | null;
+          p_answers: Json | null;
+          p_frequency?: string | null;
+          p_date?: string | null;
+        };
+        Returns: Json;
+      };
+      read_answers: {
+        Args: {
+          p_product: string | null;
+          p_answers: Json | null;
+          p_strict: boolean | null;
+          p_customer: string | null;
+        };
+        Returns: Json;
+      };
       reassign_route: {
         Args: {
           p_route: string | null;
@@ -2840,6 +4167,14 @@ export type Database = {
       recalculate_route: {
         Args: {
           p_route: string | null;
+        };
+        Returns: undefined;
+      };
+      record_demand: {
+        Args: {
+          p_postcode: string | null;
+          p_product_slug: string | null;
+          p_covered: boolean | null;
         };
         Returns: undefined;
       };
@@ -2855,6 +4190,7 @@ export type Database = {
           p_charge_date: string | null;
           p_failure_reason?: string | null;
           p_description?: string | null;
+          p_job?: string | null;
         };
         Returns: Database["public"]["Tables"]["payment_transactions"]["Row"];
       };
@@ -2888,9 +4224,70 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: number;
       };
+      release_held_jobs: {
+        Args: {
+          p_sub: string | null;
+          p_hold: string | null;
+        };
+        Returns: number;
+      };
+      remove_property: {
+        Args: {
+          p_id: string | null;
+        };
+        Returns: undefined;
+      };
+      reply_ticket: {
+        Args: {
+          p_ticket: string | null;
+          p_body: string | null;
+        };
+        Returns: undefined;
+      };
       require_admin: {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
+      };
+      required_checks: {
+        Args: {
+          p_product: string | null;
+        };
+        Returns: string[];
+      };
+      reschedule_visit: {
+        Args: {
+          p_job: string | null;
+          p_date: string | null;
+          p_reason?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["jobs"]["Row"];
+      };
+      respond_to_offer: {
+        Args: {
+          p_offer: string | null;
+          p_accept: boolean | null;
+          p_reason?: string | null;
+        };
+        Returns: string;
+      };
+      resume_subscription: {
+        Args: {
+          p_sub: string | null;
+        };
+        Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
+      };
+      revenue_by_service: {
+        Args: {
+          p_days?: number | null;
+        };
+        Returns: Json[];
+      };
+      round_offers: {
+        Args: {
+          p_area: string | null;
+          p_product: string | null;
+        };
+        Returns: boolean;
       };
       route_bookable_capacity: {
         Args: {
@@ -2919,11 +4316,50 @@ export type Database = {
         };
         Returns: Json;
       };
+      save_property: {
+        Args: {
+          p_id: string | null;
+          p: Json | null;
+        };
+        Returns: string;
+      };
       schedule_service_order: {
         Args: {
           p_order: string | null;
         };
         Returns: Database["public"]["Tables"]["service_orders"]["Row"];
+      };
+      send_booking_message: {
+        Args: {
+          p_request: string | null;
+          p_body: string | null;
+        };
+        Returns: string;
+      };
+      send_offers: {
+        Args: {
+          p_request: string | null;
+        };
+        Returns: number;
+      };
+      service_dates: {
+        Args: {
+          p_product: string | null;
+          p_postcode: string | null;
+          p_lat: number | null;
+          p_lng: number | null;
+          p_recurring: boolean | null;
+          p_operator?: string | null;
+        };
+        Returns: string[];
+      };
+      services_for_postcode: {
+        Args: {
+          p_postcode: string | null;
+          p_lat?: number | null;
+          p_lng?: number | null;
+        };
+        Returns: Json[];
       };
       set_area_status: {
         Args: {
@@ -2974,6 +4410,17 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["jobs"]["Row"];
       };
+      start_subscription: {
+        Args: {
+          p_sub: string | null;
+          p_mandate_id: string | null;
+        };
+        Returns: Database["public"]["Tables"]["subscriptions"]["Row"];
+      };
+      sweep_bookings: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       uk_today: {
         Args: Record<PropertyKey, never>;
         Returns: string;
@@ -2990,6 +4437,23 @@ export type Database = {
         };
         Returns: boolean;
       };
+      use_existing_mandate: {
+        Args: {
+          p_sub: string | null;
+        };
+        Returns: undefined;
+      };
+      visit_price: {
+        Args: {
+          p_base: number | null;
+          p_unit: number | null;
+          p_included: number | null;
+          p_units: number | null;
+          p_multiplier: number | null;
+          p_freq_bps: number | null;
+        };
+        Returns: number;
+      };
     };
     Enums: {
       address_source: "provider" | "manual";
@@ -2997,7 +4461,7 @@ export type Database = {
       bin_type: "general" | "recycling" | "garden" | "food" | "other";
       campaign_status: "draft" | "scheduled" | "sending" | "sent" | "cancelled";
       collection_source: "customer_confirmed" | "council_verified" | "unknown";
-      completion_method: "photo" | "qr";
+      completion_method: "photo" | "qr" | "partner_confirmed";
       coverage_status: "inactive" | "waitlist" | "active" | "paused";
       document_status: "pending" | "verified" | "rejected" | "expired";
       document_type: "insurance" | "identity" | "right_to_work" | "waste_carrier" | "other";
@@ -3009,7 +4473,7 @@ export type Database = {
       notification_status: "queued" | "sent" | "delivered" | "failed" | "suppressed";
       operator_status: "applicant" | "approved" | "suspended" | "offboarded";
       order_payment_method: "gocardless_mandate" | "stripe_card";
-      order_status: "awaiting_approval" | "approved" | "awaiting_payment" | "scheduled" | "completed" | "cancelled";
+      order_status: "requested" | "awaiting_approval" | "approved" | "awaiting_payment" | "scheduled" | "completed" | "cancelled";
       payment_provider: "gocardless" | "stripe";
       payment_status: "pending" | "submitted" | "confirmed" | "paid_out" | "failed" | "cancelled" | "charged_back" | "refunded";
       payout_status: "pending" | "in_transit" | "paid" | "failed" | "canceled";
@@ -3017,7 +4481,7 @@ export type Database = {
       refund_status: "pending" | "succeeded" | "failed";
       reschedule_status: "previewed" | "applied" | "undone" | "discarded";
       route_status: "planned" | "in_progress" | "completed";
-      subscription_status: "pending_mandate" | "active" | "paused" | "past_due" | "cancelled";
+      subscription_status: "requested" | "pending_mandate" | "active" | "paused" | "past_due" | "cancelled";
       task_status: "pending" | "running" | "done" | "failed";
       transfer_status: "pending" | "created" | "paid" | "failed" | "reversed";
     };

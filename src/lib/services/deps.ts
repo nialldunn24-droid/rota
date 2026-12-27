@@ -18,6 +18,12 @@ export function liveTaskDeps(): TaskDeps {
       emailConfigured: isConfigured("email"),
     },
     gocardless: isConfigured("gocardless") ? liveGoCardlessApi : null,
+    refundCard: isConfigured("stripe")
+      ? async (i, key) => {
+          const r = await stripe().refunds.create({ payment_intent: i.paymentIntent, amount: i.amountPence, metadata: i.metadata }, { idempotencyKey: key });
+          return { id: r.id };
+        }
+      : null,
   };
 }
 

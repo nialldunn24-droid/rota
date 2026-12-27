@@ -25,6 +25,10 @@ export interface GoCardlessApi {
   createSubscription(input: { amountPence: number; mandateId: string; dayOfMonth: number; name: string; metadata: Record<string, string> }, idempotencyKey: string): Promise<{ id: string }>;
   updateSubscriptionAmount(gcSubscriptionId: string, amountPence: number): Promise<void>;
   cancelSubscription(gcSubscriptionId: string): Promise<void>;
+  pauseSubscription(gcSubscriptionId: string): Promise<void>;
+  resumeSubscription(gcSubscriptionId: string): Promise<void>;
+  /** Asks the bank again for a failed payment. The outcome arrives by webhook. */
+  retryPayment(paymentId: string): Promise<void>;
   createPayment(input: { amountPence: number; mandateId: string; description: string; metadata: Record<string, string> }, idempotencyKey: string): Promise<{ id: string; chargeDate: string | null }>;
   /** totalRefundedPence is GoCardless's total_amount_confirmation: every refund on the payment including this one. */
   createRefund(input: { paymentId: string; amountPence: number; totalRefundedPence: number; metadata: Record<string, string> }, idempotencyKey: string): Promise<{ id: string }>;

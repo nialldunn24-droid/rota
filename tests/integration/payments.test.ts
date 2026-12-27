@@ -27,6 +27,9 @@ class FakeGc implements GoCardlessApi {
   }
   async updateSubscriptionAmount() {}
   async cancelSubscription() {}
+  async pauseSubscription() {}
+  async resumeSubscription() {}
+  async retryPayment() {}
   async createPayment() { return { id: `PM${randomUUID().slice(0, 8)}`, chargeDate: null }; }
   async createRefund() { return { id: `RF${randomUUID().slice(0, 8)}` }; }
   refunds = new Map<string, GcRefund>();
@@ -146,7 +149,7 @@ function stripeEvent<T>(type: string, object: T, account?: string): Stripe.Event
 describe("One-off services (Stripe)", () => {
   it("is scheduled only after verified payment, once, and refunds reverse the operator's earning", async () => {
     const c = await makeCustomer(w, 1);
-    await sql(`update subscriptions set gocardless_mandate_id = null where id = $1`, [c.subscriptionId]); // no mandate → card
+    await sql(`update customer_mandates set status = 'inactive' where customer_id = $1`, [c.customerId]); // no mandate → card
     const [prod] = await sql<{ id: string }>(`select id from service_products where slug = 'gutter-clearing'`);
     const appr = await userDb(c.customerId).rpc("approve_service_order", { p_property: c.propertyId, p_product: prod!.id, p_approval_text: "I approve £95.00 for gutter clearing", p_campaign: null });
     expect(appr.error).toBeNull();
@@ -182,7 +185,7 @@ describe("One-off services (Stripe)", () => {
 
   it("an expired checkout cancels the unpaid order and never creates a job", async () => {
     const c = await makeCustomer(w, 1);
-    await sql(`update subscriptions set gocardless_mandate_id = null where id = $1`, [c.subscriptionId]);
+    await sql(`update customer_mandates set status = 'inactive' where customer_id = $1`, [c.customerId]);
     const [prod] = await sql<{ id: string }>(`select id from service_products where slug = 'driveway-cleaning'`);
     const { data: order } = await userDb(c.customerId).rpc("approve_service_order", { p_property: c.propertyId, p_product: prod!.id, p_approval_text: "I approve this one-off clean", p_campaign: null });
     await processStripeEvent(db, stripeEvent("checkout.session.expired", { metadata: { service_order_id: order!.id } }));

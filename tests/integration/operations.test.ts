@@ -44,6 +44,8 @@ describe("coverage and availability", () => {
 describe("customer self-service", () => {
   it("skips are allowed up to the yearly limit and before the cutoff", async () => {
     const c = await makeCustomer(w, 1);
+    // The first clean can fall inside the 48-hour cut-off depending on today's weekday; move it clear of it.
+    await sql(`update jobs set service_date = service_date + 7 where id = $1`, [c.firstJobId]);
     const jobs = await sql<{ id: string }>(`select id from jobs where subscription_id = $1 and status = 'scheduled' order by service_date`, [c.subscriptionId]);
     const me = userDb(c.customerId);
     expect((await me.rpc("skip_job", { p_job: jobs[0]!.id, p_reason: "Away" })).error).toBeNull();

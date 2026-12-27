@@ -88,7 +88,7 @@ export async function startCheckout(state: FunnelState, signedInUserId: string |
       p_collection_weekday: state.collectionDay ?? null, p_collection_source: state.collectionSource ?? "unknown",
     });
     if (error) {
-      if (error.message.includes("subscriptions_one_live_per_property") || error.message.includes("properties_uprn_active")) {
+      if (error.message.includes("subscriptions_one_live_per_service") || error.message.includes("properties_uprn_active")) {
         throw new BookingError("This address already has a Rota subscription. Log in to manage it.", "duplicate");
       }
       if (error.message.startsWith("not_available")) throw new BookingError("Sorry, that slot has just filled up. Please check your postcode again.", "unavailable");
@@ -103,10 +103,10 @@ export async function startCheckout(state: FunnelState, signedInUserId: string |
   return { subscriptionId, redirectUrl: flow.authorisationUrl };
 }
 
-export async function joinWaitlist(email: string, postcode: string, sector: string, wantsToOperate: boolean) {
+export async function joinWaitlist(email: string, postcode: string, sector: string, wantsToOperate: boolean, productId: string | null = null) {
   const db = createAdminClient();
   const { error } = await db.from("waitlist_entries").upsert(
-    { email, postcode, sector, district: postcode.split(" ")[0]!, wants_to_operate: wantsToOperate },
-    { onConflict: "email,postcode" });
+    { email, postcode, sector, district: postcode.split(" ")[0]!, wants_to_operate: wantsToOperate, product_id: productId },
+    { onConflict: "email,postcode,product_id" });
   if (error) throw new Error(error.message);
 }

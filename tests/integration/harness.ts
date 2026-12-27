@@ -42,20 +42,29 @@ export async function asUser<T extends pg.QueryResultRow>(userId: string, text: 
   }
 }
 
-let counter = Math.floor(Math.random() * 80) + 10;
+// Test files share one database, so sectors come from the database rather than a per-file random start.
+async function nextWorldNumber(): Promise<number> {
+  await sql(`create sequence if not exists test_world_seq start 10`).catch(() => undefined);
+  const [r] = await sql<{ n: string }>(`select nextval('test_world_seq') n`);
+  return Number(r!.n);
+}
 
 export interface World { areaId: string; sector: string; postcode: string; templateId: string; operatorId: string; otherOperatorId: string; productId: string }
 
 /** An isolated coverage area with its own route, operator and capacity. */
 export async function makeWorld(opts: { capacity?: number; weekday?: number } = {}): Promise<World> {
-  const n = counter++;
-  const sector = `ZX${n} ${n % 10}`;
+  const n = await nextWorldNumber();
+  const sector = `Z${String.fromCharCode(65 + Math.floor(n / 90) % 26)}${10 + n % 90} 4`;
   const operatorId = await makeUser(`op${n}-${randomUUID().slice(0, 6)}@test.rota`, "operator");
   const otherOperatorId = await makeUser(`op${n}b-${randomUUID().slice(0, 6)}@test.rota`, "operator");
   for (const id of [operatorId, otherOperatorId]) {
     await sql(`insert into operator_profiles (user_id, display_name, status, insurance_verified_at, identity_verified_at, right_to_work_verified_at)
                values ($1, 'Op', 'approved', now(), now(), now())`, [id]);
   }
+  await sql(`insert into partner_checks (operator_id, requirement_key, status, verified_at)
+             select o, k, 'verified', now() from unnest($1::uuid[]) o, unnest(array['identity','right_to_work','public_liability']) k`, [[operatorId, otherOperatorId]]);
+  // The round's partner is also approved for the extras customers can add to their round.
+  await sql(`insert into partner_services (operator_id, product_id, status) select $1, id, 'approved' from service_products where slug in ('gutter-clearing', 'driveway-cleaning')`, [operatorId]);
   const [t] = await sql<{ id: string }>(`insert into route_templates (name, service_weekday, default_operator_id) values ($1, $2, $3) returning id`,
     [`Test route ${n}-${randomUUID().slice(0, 4)}`, opts.weekday ?? 2, operatorId]);
   await sql(`insert into route_capacity (route_template_id, effective_from, daily_capacity) values ($1, '2026-01-01', $2)`, [t!.id, opts.capacity ?? 40]);

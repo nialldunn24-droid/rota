@@ -68,6 +68,8 @@ async function handleBillingRequestFulfilled(db: Db, api: GoCardlessApi, ev: GcE
 /** Creates the monthly GoCardless subscription once (idempotency key per subscription). */
 export async function ensureGcSubscription(db: Db, api: GoCardlessApi, subscriptionId: string): Promise<void> {
   const sub = await must(db.from("subscriptions").select("*").eq("id", subscriptionId).single());
+  // Pay-per-visit plans have no monthly subscription: each completed visit is charged by charge_visit.
+  if (sub.billing_mode === "per_visit") return;
   if (sub.gocardless_subscription_id || sub.status !== "active" || !sub.gocardless_mandate_id || !sub.anchor_date) return;
   const day = billingDayFor(sub.anchor_date);
   const created = await api.createSubscription({
@@ -82,23 +84,16 @@ export async function ensureGcSubscription(db: Db, api: GoCardlessApi, subscript
 async function handleMandate(db: Db, ev: GcEvent): Promise<string> {
   const mandate = ev.links.mandate!;
   if (!["cancelled", "failed", "expired", "blocked", "consumed"].includes(ev.action)) return "ignored";
-  const sub = await must(db.from("subscriptions").select("id,status,customer_id").eq("gocardless_mandate_id", mandate).maybeSingle());
-  if (!sub || sub.status === "cancelled") return "no_active_subscription";
-  await must(db.from("subscriptions").update({ status: "past_due" }).eq("id", sub.id));
-  await must(db.from("subscription_events").insert({ subscription_id: sub.id, event_type: `mandate_${ev.action}`, payload: { mandate, cause: ev.details?.cause ?? null } }));
-  await must(db.rpc("enqueue_task", {
-    p_type: "send_notification",
-    p_payload: { template: "payment_failed", profile_id: sub.customer_id, category: "transactional", vars: { amount_pence: 0 } },
-    p_dedupe: `mandate_${ev.action}:${mandate}`,
-  }));
-  return "subscription_past_due";
+  // One mandate can pay for several services, so every plan on it is affected.
+  const affected = await must(db.rpc("deactivate_mandate", { p_mandate_id: mandate, p_event: ev.action, p_cause: ev.details?.cause ?? null }));
+  return Number(affected) > 0 ? "subscription_past_due" : "no_active_subscription";
 }
 
 async function handlePayment(db: Db, api: GoCardlessApi, ev: GcEvent): Promise<string> {
   const status = PAYMENT_STATUS[ev.action];
   if (!status) return "ignored";
   const p = await api.getPayment(ev.links.payment!);
-  let subscriptionId: string | null = null, orderId: string | null = null, customerId: string | null = null;
+  let subscriptionId: string | null = null, orderId: string | null = null, jobId: string | null = null, customerId: string | null = null;
   if (p.links.subscription) {
     const s = await must(db.from("subscriptions").select("id,customer_id").eq("gocardless_subscription_id", p.links.subscription).maybeSingle());
     if (s) { subscriptionId = s.id; customerId = s.customer_id; }
@@ -107,12 +102,16 @@ async function handlePayment(db: Db, api: GoCardlessApi, ev: GcEvent): Promise<s
     const o = await must(db.from("service_orders").select("id,customer_id").eq("id", p.metadata.service_order_id).maybeSingle());
     if (o) { orderId = o.id; customerId = o.customer_id; }
   }
+  if (!subscriptionId && !orderId && p.metadata?.job_id) {
+    const j = await must(db.from("jobs").select("id,customer_id,subscription_id").eq("id", p.metadata.job_id).maybeSingle());
+    if (j) { jobId = j.id; subscriptionId = j.subscription_id; customerId = j.customer_id; }
+  }
   if (!subscriptionId && !orderId) throw new Error(`payment ${p.id} does not match a Rota subscription or order`);
   await must(db.rpc("record_payment", {
     p_provider: "gocardless", p_provider_id: p.id, p_status: status, p_amount: p.amount,
     p_customer: customerId, p_subscription: subscriptionId, p_order: orderId,
     p_charge_date: p.charge_date, p_failure_reason: status === "failed" ? (ev.details?.description ?? ev.details?.cause ?? null) : null,
-    p_description: p.description ?? null,
+    p_description: p.description ?? null, p_job: jobId,
   }));
   return `payment_${status}`;
 }
