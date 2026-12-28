@@ -38,7 +38,7 @@ The migrations, in order:
 | `20261227000500_lifecycle.sql` | Payment, regular visits, pauses, moves, cancellation, messages, reviews and cases |
 | `20261227000600_catalogue_data.sql` | Launch categories, services, questions, requirements, regions and messages |
 | `20261227000700_marketplace_admin.sql` | Marketplace admin functions and reports |
-| `20261227000800_function_access.sql` | Stops signed-in and signed-out users calling internal functions. **Security fix: don't skip it** |
+| `20261227000800_function_access.sql` | Stops signed-in and signed-out users calling internal functions. **Always run it after the others:** the functions they add are open to everyone until it runs |
 
 If this project already has the first twelve migrations, take a backup and try the new ones on a branch or staging copy first. They extend existing tables and keep existing subscriptions, jobs and payments.
 

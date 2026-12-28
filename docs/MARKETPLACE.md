@@ -23,7 +23,7 @@ The audit that preceded this work, the design that came out of it, and where it 
 - Commission was a single number for the whole platform.
 - Every partner needed the same checks.
 
-**Security problem found.** Postgres lets everyone run new functions by default, and the original migrations never switched that off. Signed-in users could therefore call some internal functions directly. Migration `20261227000800` closes this, and tests now fail if it reopens.
+**Function access.** Postgres lets everyone run new functions by default, and the original migrations never switched that off. On a plain Postgres install, signed-in users could therefore call some internal functions directly. The live Supabase database was checked before the upgrade and wasn't exposed: only two harmless helpers were open. The marketplace migrations add many new functions, so `20261227000800` closes them all explicitly, and tests now fail if that reopens.
 
 ## 2. How it works now
 
